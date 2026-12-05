@@ -1,0 +1,21 @@
+--- a/Modules/socketmodule.c	2026-11-22 19:27:55.992785655 +0100
++++ b/Modules/socketmodule.c	2026-11-22 19:27:56.006691457 +0100
+@@ -107,6 +107,18 @@
+ 
+ #define PY_SSIZE_T_CLEAN
+ #include "Python.h"
++
++#ifdef PY_VITA_NEWLIB
++/* RenPy-Vita: newlib on the PS Vita has BSD sockets (over SceNet) but
++ * defines neither SOMAXCONN nor h_errno; its resolver reports no detail, so
++ * a failed lookup reads as HOST_NOT_FOUND (1). TEST_REPORT 7bu. */
++#  ifndef SOMAXCONN
++#    define SOMAXCONN 128
++#  endif
++#  ifndef h_errno
++#    define h_errno 1
++#  endif
++#endif
+ #include "pycore_fileutils.h"     // _Py_set_inheritable()
+ #include "pycore_moduleobject.h"  // _PyModule_GetState
+ #include "structmember.h"         // PyMemberDef

@@ -1,0 +1,367 @@
+[    0.005] RenPy-Vita 0.1.0 (RPVT00001) starting
+[    0.006] log file: ux0:data/RenPy-Vita/log.txt
+[    0.006] build: host | host
+[    0.007] app: RenPy-Vita 0.1.0 title=RPVT00001
+[    0.012] startup: S1 ctor101-reached
+[    0.012] startup: S2 ctor65535-reached
+[    0.012] S3 main-reached (constructors: first=ran last=ran)
+[    0.013] S0 imm_anchor=0x81151779 reloc_anchor=0x81151779 delta=0
+[    0.013] S0 image loaded at its link address (or no relocations exist)
+[    0.014] S5 init_array start=0x82200000 end=0x82200024 count=9
+[    0.022] S6 modid=0x40010001 name=RenPyVita
+[    0.034] S6 seg0 vaddr=0x81077000 memsz=0x010D19E4
+[    0.045] S6 seg1 vaddr=0x82200000 memsz=0x00793E34
+[    0.056] S6 seg2 vaddr=0x00000000 memsz=0x00000000
+[    0.061] S7 firmware=3.73 code=0x03730000
+[    0.067] S8 memory available=1 size=16 ram_free=0x06100000 cdram_free=0x07000000 phycont_free=0x01A00000
+[    0.077] memory at launch: ram_free=101711872 cdram_free=117440512 phycont_free=27262976
+[    0.088] shader compiler: ur0:data/libshacccg.suprx
+[    1.080] renderer: vglInitWithCustomSizes returned 0 (0 = normal full-resolution init, 1 = resolution was clamped)
+[    1.094] renderer: VitaGL initialised, 960x544, legacy 1 MiB + ram 12 MiB + vram 96 MiB + phycont 2 MiB + cdlg 1 MiB pools
+[    1.106] GL_VENDOR: Rinnegatamante
+[    1.116] GL_RENDERER: SGX543MP4+
+[    1.122] GL_VERSION: OpenGL ES 2.0 VitaGL
+[    1.128] GL_MAX_TEXTURE_SIZE: 4096
+[    1.137] GL_MAX_RENDERBUFFER_SIZE: 4096
+[    1.147] GL_MAX_VIEWPORT_DIMS: 4096 x 4096
+[    1.157] GL_EXTENSIONS: GL_AMD_compressed_ATC_texture GL_ARB_fragment_shader GL_ARB_framebuffer_object GL_ARB_get_program_binary GL_ARB_multitexture GL_ARB_sampler_objects GL_ARB_shading_language_100 GL_ARB_texture_compression GL_ARB_texture_compression_rgtc GL_ARB_vertex_buffer_object GL_EXT_abgr GL_EXT_bgra GL_EXT_color_buffer_half_float GL_EXT_debug_marker GL_EXT_direct_state_access GL_EXT_draw_instanced GL_EXT_framebuffer_object GL_EXT_map_buffer_range GL_EXT_packed_depth_stencil GL_EXT_packed_float GL_EXT_read_format_bgra GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_dxt3 GL_EXT_texture_compression_dxt5 GL_EXT_texture_compression_s3tc GL_EXT_texture_env_add GL_EXT_texture_env_combine GL_ARB_texture_env_dot3 GL_EXT_texture_format_BGRA8888 GL_EXT_Cg_shader GL_IMG_texture_compression_pvrtc GL_IMG_user_clip_plane GL_NVX_gpu_memory_info GL_NV_fbo_color_attachments GL_OES_compressed_ETC1_RGB8_textur...
+[    2.192] renderer: proof frame drawn (clear + swap)
+[    2.383] asset: loaded app0:assets/background.jpg: 960x544, 3 source channel(s), 2088960 decoded bytes
+[    2.407] renderer: texture id=1 960x544 (2088960 bytes)
+[    2.434] asset: loaded app0:assets/sprite.png: 256x256, 4 source channel(s), 262144 decoded bytes
+[    2.444] renderer: texture id=2 256x256 (262144 bytes)
+[    2.467] asset: loaded app0:assets/sprite_opaque.png: 256x256, 4 source channel(s), 262144 decoded bytes
+[    2.480] renderer: texture id=3 256x256 (262144 bytes)
+[    2.582] asset: loaded app0:assets/photo.jpg: 512x512, 3 source channel(s), 1048576 decoded bytes
+[    2.601] renderer: texture id=4 512x512 (1048576 bytes)
+[    2.613] app: ready; controls: stick/dpad move, L/R scale, Square/Circle opacity, Select/L3 scene, R3 animation, R1 texture, L1 large texture, Triangle debug, Start exit
+[    2.624] renderer: textures=4 bytes=3661824
+[    2.629] selftest: phase 1/8 "1 layer" layers=1 opaque=0 large=0 animate_all=0
+[    2.636] selftest: automatic sequence of 8 phases; Select switches to manual, Start exits
+[    2.661] stats: fps=31.9 median=16.04ms p95=16.04ms layers=1 sprites=3 draws=15 binds=3 submit=15.54ms
+[    2.672] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[    3.677] stats: fps=61.0 median=16.66ms p95=16.71ms layers=1 sprites=3 draws=15 binds=3 submit=2.53ms
+[    3.689] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[    4.678] stats: fps=59.9 median=16.66ms p95=16.71ms layers=1 sprites=3 draws=15 binds=3 submit=2.56ms
+[    4.688] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[    5.646] selftest: result "1 layer" median=16.66ms p95=16.71ms fps=59.9 draws=15 sprites=3
+[    5.652] selftest: phase 2/8 "10 layers" layers=10 opaque=0 large=0 animate_all=0
+[    5.679] stats: fps=60.0 median=18.32ms p95=18.32ms layers=10 sprites=12 draws=15 binds=3 submit=2.42ms
+[    5.688] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[    6.680] stats: fps=59.9 median=16.66ms p95=16.71ms layers=10 sprites=12 draws=15 binds=3 submit=2.63ms
+[    6.692] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[    7.681] stats: fps=59.9 median=16.66ms p95=16.70ms layers=10 sprites=12 draws=15 binds=3 submit=2.56ms
+[    7.687] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[    8.648] selftest: result "10 layers" median=16.66ms p95=16.70ms fps=59.9 draws=15 sprites=12
+[    8.658] selftest: phase 3/8 "30 layers" layers=30 opaque=0 large=0 animate_all=0
+[    8.682] stats: fps=59.9 median=23.09ms p95=23.09ms layers=30 sprites=32 draws=15 binds=3 submit=2.51ms
+[    8.693] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[    9.683] stats: fps=56.9 median=16.66ms p95=16.71ms layers=30 sprites=32 draws=15 binds=3 submit=2.72ms
+[    9.689] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   10.684] stats: fps=59.9 median=16.66ms p95=16.70ms layers=30 sprites=32 draws=15 binds=3 submit=2.65ms
+[   10.693] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   11.652] selftest: result "30 layers" median=16.66ms p95=16.70ms fps=59.9 draws=15 sprites=32
+[   11.663] selftest: phase 4/8 "60 layers" layers=60 opaque=0 large=0 animate_all=0
+[   11.685] stats: fps=60.1 median=27.70ms p95=27.70ms layers=60 sprites=62 draws=15 binds=3 submit=2.60ms
+[   11.691] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   12.686] stats: fps=59.9 median=16.66ms p95=16.70ms layers=60 sprites=62 draws=15 binds=3 submit=2.71ms
+[   12.695] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   13.687] stats: fps=59.9 median=16.66ms p95=16.70ms layers=60 sprites=62 draws=15 binds=3 submit=2.62ms
+[   13.699] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   14.654] selftest: result "60 layers" median=16.66ms p95=16.70ms fps=59.9 draws=15 sprites=62
+[   14.661] selftest: phase 5/8 "100 layers" layers=100 opaque=0 large=0 animate_all=0
+[   14.688] stats: fps=59.9 median=16.79ms p95=16.79ms layers=100 sprites=102 draws=15 binds=3 submit=3.02ms
+[   14.697] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   15.689] stats: fps=59.9 median=16.66ms p95=16.70ms layers=100 sprites=102 draws=15 binds=3 submit=2.96ms
+[   15.701] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   16.690] stats: fps=59.9 median=16.66ms p95=16.70ms layers=100 sprites=102 draws=15 binds=3 submit=2.88ms
+[   16.696] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   17.657] selftest: result "100 layers" median=16.66ms p95=16.70ms fps=59.9 draws=15 sprites=102
+[   17.667] selftest: phase 6/8 "100 layers, opaque" layers=100 opaque=1 large=0 animate_all=0
+[   17.691] stats: fps=59.9 median=23.58ms p95=23.58ms layers=100 sprites=102 draws=15 binds=3 submit=2.87ms
+[   17.703] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   18.692] stats: fps=59.9 median=16.66ms p95=16.71ms layers=100 sprites=102 draws=15 binds=3 submit=2.87ms
+[   18.698] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   19.659] selftest: result "100 layers, opaque" median=16.66ms p95=16.71ms fps=59.9 draws=15 sprites=102
+[   19.669] selftest: phase 7/8 "100 layers, large tex" layers=100 opaque=0 large=1 animate_all=0
+[   19.693] stats: fps=60.0 median=23.27ms p95=23.27ms layers=100 sprites=102 draws=15 binds=3 submit=2.84ms
+[   19.704] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   20.727] stats: fps=26.1 median=33.35ms p95=50.03ms layers=100 sprites=102 draws=15 binds=3 submit=3.10ms
+[   20.734] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   21.678] selftest: result "100 layers, large tex" median=33.35ms p95=50.06ms fps=25.2 draws=15 sprites=102
+[   21.689] selftest: phase 8/8 "100 layers, all animated" layers=100 opaque=0 large=0 animate_all=1
+[   21.728] stats: fps=20.0 median=50.07ms p95=50.07ms layers=100 sprites=102 draws=15 binds=3 submit=2.93ms
+[   21.739] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   22.729] stats: fps=58.9 median=16.66ms p95=16.70ms layers=100 sprites=102 draws=15 binds=3 submit=3.09ms
+[   22.739] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   23.730] stats: fps=59.9 median=16.66ms p95=16.70ms layers=100 sprites=102 draws=15 binds=3 submit=3.12ms
+[   23.745] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   24.681] selftest: result "100 layers, all animated" median=16.66ms p95=16.70ms fps=59.9 draws=15 sprites=102
+[   24.689] selftest: ---- summary ----
+[   24.698] selftest: 1 layer                    median= 16.66ms p95= 16.71ms fps= 59.9 draws= 15 sprites=  3
+[   24.709] selftest: 10 layers                  median= 16.66ms p95= 16.70ms fps= 59.9 draws= 15 sprites= 12
+[   24.725] selftest: 30 layers                  median= 16.66ms p95= 16.70ms fps= 59.9 draws= 15 sprites= 32
+[   24.731] selftest: 60 layers                  median= 16.66ms p95= 16.70ms fps= 59.9 draws= 15 sprites= 62
+[   24.738] selftest: 100 layers                 median= 16.66ms p95= 16.70ms fps= 59.9 draws= 15 sprites=102
+[   24.748] selftest: 100 layers, opaque         median= 16.66ms p95= 16.71ms fps= 59.9 draws= 15 sprites=102
+[   24.759] selftest: 100 layers, large tex      median= 33.35ms p95= 50.06ms fps= 25.2 draws= 15 sprites=102
+[   24.775] selftest: 100 layers, all animated   median= 16.66ms p95= 16.70ms fps= 59.9 draws= 15 sprites=102
+[   24.785] selftest: finished, exiting
+[   24.793] app: shutting down
+[   24.803] renderer: shutdown (textures still owned by caller must be destroyed first)
+[   24.815] selftest: phase 9 python-in-app starting
+[   24.828] python: phase 9 start, user ram free=83886080
+[   24.834] python: [1/7] registered 60 upstream native modules (renpy.*, _renpy) and _renpyvita
+[   24.846] python: found stdlib app0:/python312.zip
+[   24.860] python: [2/7] config with 1 stdlib search path(s)
+[   24.874] python: found renpy package app0:/renpy.zip
+[   25.376] python: [3/7] initialised, Python 3.12.8 (main, Nov 21 2026, 13:41:38) [GCC 15.2.0] (0.49 s)
+[   25.572] python: env sys.path=['app0:/python312.zip', 'app0:/renpy.zip']
+[   25.583] python: env sys.flags.no_site=1
+[   25.593] python: env cwd='app0:'
+[   25.608] python: env stat app0:/python312.zip size=6907140
+[   25.614] python: env zipimporter app0:/python312.zip entries=1030
+[   25.621] python: env stat app0:/renpy.zip size=2611369
+[   25.631] python: env zipimporter app0:/renpy.zip entries=368
+[   25.646] python: [4/7] executed Python, text=renpy-vita-332833500
+[   27.456] python: [5/7] imported renpy.pydict in 1.79 s
+[   27.463] python: [5/7] renpy.__file__=app0:/renpy.zip/renpy/__init__.pyc
+[   27.473] python: [5/7] DictItems/find_changes check passed
+[   27.586] python: [6/7] PyMem_RawMalloc 8 MiB write-read-verified and freed
+[   27.598] python: [7/7] done, user ram 83886080 -> 83886080 bytes
+[   27.613] python: RESULT: PASS
+[   27.620] selftest: phase 10 rpyc-container starting
+[   27.628] rpyc: phase 10 start
+[   27.638] rpyc: reading app0:assets/fixture_script.rpyc (valid)
+[   27.653] rpyc: valid: format=rpyc2 size=222 slots=2 digest=1 warnings=0
+[   27.668] rpyc: valid slot 1: offset=46 length=80
+[   27.674] rpyc: valid slot 2: offset=126 length=80
+[   27.683] rpyc: valid: slot 2 decompressed to 77 bytes (trailing 0), pickle-5 header verified
+[   27.694] rpyc: reading app0:assets/fixture_script_corrupt.rpyc (corrupt)
+[   27.711] rpyc: corrupt: format=rpyc2 size=222 slots=2 digest=1 warnings=0
+[   27.774] rpyc: corrupt slot 1: offset=46 length=80
+[   27.781] rpyc: corrupt slot 2: offset=126 length=80
+[   27.792] rpyc: corrupt: rejected as expected: slot is not a valid zlib stream (-11)
+[   27.807] rpyc: RESULT: PASS
+[   27.813] selftest: phase 11 renpy-package starting
+[   27.820] renpy: phase 11 container read start
+[   27.834] renpy: ast payload 116 bytes (trailing 0)
+[   27.854] renpy: hostile payload 53 bytes (trailing 0)
+[   27.862] renpy: package check start
+[   27.869] renpy: [1/6] imported renpy from renpy.zip in 0.00 s: Ren'Py 8.5.3.26051504+unofficial (script_version=5003000)
+[   27.880] renpy: [1/6] renpy.__file__=app0:/renpy.zip/renpy/__init__.pyc
+[   27.920] renpy: [2/6] imported renpy.object
+[   28.171] renpy: [3/6] imported renpy.ast, Say and Menu are classes
+[   28.337] renpy: [4/6] loaded app0:/renpy_check.py
+[   28.351] renpy: [5/6] payload unpickled: version=5003000 types=Say,Menu
+[   28.366] renpy: [6/6] hostile payload (os.system): refused
+[   28.372] renpy: RESULT: PASS (0.50 s)
+[   28.379] renpy: phase 11 RESULT: PASS
+[   28.390] selftest: phase 12 renpy-script starting
+[   28.404] script: phase 12 container read start
+[   28.413] script: app0:assets/fixture_script_ast.rpyc 290 bytes raw
+[   28.423] script: app0:assets/fixture_script_hostile.rpyc 184 bytes raw
+[   28.952] script: renpy.script version=5003000 format=rpyc2 slot=2
+[   28.969] script: payload version=5003000 statements=2 types=Say,Menu
+[   28.975] script: hostile payload (os.system): refused
+[   28.982] script: hostile detail: blocked global os.system
+[   28.992] script: RESULT: PASS (0.56 s)
+[   29.007] renpy: phase 12 RESULT: PASS
+[   29.013] selftest: phase 13 real-script starting
+[   29.020] game: phase 13 real-script start
+[   29.036] game: app0:assets/fixture_game.rpyc 1142 bytes format=rpyc2 slots=2 digest=1
+[   29.053] game: slot 2 payload 962 bytes (trailing 0)
+[   29.206] game: slot 2 version=5003000 statements=3 labels=start,next
+[   29.215] game: slot 2 top=Label,Label,Return start=Scene,Show,TranslateSay,Menu
+[   29.226] game: slot 2 say="Hello from the fixture." menu=2 [Continue?|Stop.] jump=next
+[   29.241] game: slot 2 RESULT: PASS (0.18 s)
+[   29.247] game: slot 1 payload 923 bytes (trailing 0)
+[   29.399] game: slot 1 version=5003000 statements=3 labels=start,next
+[   29.412] game: slot 1 top=Label,Label,Return start=Scene,Show,Say,Menu
+[   29.427] game: slot 1 say="Hello from the fixture." menu=2 [Continue?|Stop.] jump=next
+[   29.433] game: slot 1 RESULT: PASS (0.18 s)
+[   29.482] game: bomb rejected as expected: slot decompresses past the safety cap (-12)
+[   29.495] game: phase 13 RESULT: PASS
+[   29.510] selftest: phase 16 boot-fixture starting (phases 14/15 covered by the boot)
+[   29.516] boot: phase 16 boot-fixture start, heap in use=4910096
+[   29.524] hangwatch: armed (timeout 45 s after the first heartbeat)
+[   30.894] boot: entering upstream renpy.py main() (live line; the full report follows when it returns)
+[   43.501] renpy: 2026-11-21 18:00:43 UTC
+[   43.515] renpy: vita-3.73-armv7l-32bit
+[   43.527] renpy: Ren'Py 8.5.3.26051504+unofficial
+[   43.543] renpy: Early init took 2995 ms
+[   44.773] renpy: Loading error handling took 1301 ms
+[   70.879] renpy: Loading script took 26107 ms
+[   71.861] renpy: Loading save slot metadata took 981 ms
+[   71.870] renpy: Loading persistent took 10 ms
+[   72.571] renpy: Failed to initialize steam: ModuleNotFoundError("No module named '_ctypes'")
+[   73.802] renpy:  - Init at renpy/common/00library.rpy:456 took 997 ms.
+[   73.834] renpy: Running init code took 1964 ms
+[   73.844] renpy: Loading analysis data took 10 ms
+[   73.942] renpy: Analyze and compile ATL took 98 ms
+[   74.007] renpy: Reloading save slot metadata took 65 ms
+[   74.025] renpy: Dump and make backups took 11 ms
+[   74.051] renpy: Cleaning cache took 20 ms
+[   74.076] renpy: Making clean stores took 31 ms
+[   75.023] renpy: Initial gc took 942 ms
+[   75.050] renpy: DPI scale factor: 1.000000
+[   75.121] renpy: Creating interface object took 99 ms
+[   75.149] renpy: Init translation took 27 ms
+[   75.173] renpy: Cleaning stores took 2 ms
+[   75.198] renpy: Load screen analysis took 21 ms
+[   75.881] renpy: Analyze screens took 686 ms
+[   76.420] renpy: Save screen analysis took 539 ms
+[   76.552] renpy: Save pyanalysis took 126 ms
+[   77.178] renpy: Save bytecode took 631 ms
+[   77.219] renpy: Running _start took 37 ms
+[   80.896] renpy: Interface start took 3678 ms
+[   80.938] renpy: Initializing gles2 renderer:
+[   80.957] renpy: primary display bounds: (0, 0, 960, 544)
+[   80.983] renpy: swap interval: 1 frames
+[   81.008] renpy: Windowed mode.
+[   81.016] glbridge: SDL_CreateWindow requested 786x442, created 960x544, flags=0x0000202a (OPENGL stripped, served by VitaGL) -> 0x82d7af58
+[   81.027] glbridge: SDL_GL_CreateContext -> VitaGL context, drawable 960x544
+[   81.056] renpy: UGUU couldn't find b'glBeginTransformFeedback': b'VitaGL does not provide glBeginTransformFeedbackNV'
+[   81.076] renpy: UGUU couldn't find b'glBlendColor': b'VitaGL does not provide glBlendColorEXT'
+[   81.097] renpy: UGUU couldn't find b'glClearBufferfi': b'VitaGL does not provide glClearBufferfi'
+[   81.115] renpy: UGUU couldn't find b'glClearBufferfv': b'VitaGL does not provide glClearBufferfv'
+[   81.138] renpy: UGUU couldn't find b'glClearBufferiv': b'VitaGL does not provide glClearBufferiv'
+[   81.157] renpy: UGUU couldn't find b'glClearBufferuiv': b'VitaGL does not provide glClearBufferuiv'
+[   81.182] renpy: UGUU couldn't find b'glCompressedTexImage3D': b'VitaGL does not provide glCompressedTexImage3DARB'
+[   81.262] renpy: UGUU couldn't find b'glCompressedTexSubImage2D': b'VitaGL does not provide glCompressedTexSubImage2DARB'
+[   81.280] renpy: UGUU couldn't find b'glCompressedTexSubImage3D': b'VitaGL does not provide glCompressedTexSubImage3DARB'
+[   81.305] renpy: UGUU couldn't find b'glCopyTexSubImage3D': b'VitaGL does not provide glCopyTexSubImage3DEXT'
+[   81.325] renpy: UGUU couldn't find b'glDetachShader': b'VitaGL does not provide glDetachShader'
+[   81.349] renpy: UGUU couldn't find b'glDrawBuffers': b'VitaGL does not provide glDrawBuffersEXT'
+[   81.372] renpy: UGUU couldn't find b'glEndTransformFeedback': b'VitaGL does not provide glEndTransformFeedbackNV'
+[   81.392] renpy: UGUU couldn't find b'glFramebufferTextureLayer': b'VitaGL does not provide glFramebufferTextureLayerEXT'
+[   81.415] renpy: UGUU couldn't find b'glGetBufferPointerv': b'VitaGL does not provide glGetBufferPointervOES'
+[   81.433] renpy: UGUU couldn't find b'glGetFragDataLocation': b'VitaGL does not provide glGetFragDataLocationEXT'
+[   81.457] renpy: UGUU couldn't find b'glGetIntegeri_v': b'VitaGL does not provide glGetIntegerIndexedvEXT'
+[   81.476] renpy: UGUU couldn't find b'glGetQueryiv': b'VitaGL does not provide glGetQueryivARB'
+[   81.501] renpy: UGUU couldn't find b'glGetRenderbufferParameteriv': b'VitaGL does not provide glGetRenderbufferParameterivEXT'
+[   81.523] renpy: UGUU couldn't find b'glGetTexParameterfv': b'VitaGL does not provide glGetTexParameterfv'
+[   81.542] renpy: UGUU couldn't find b'glGetTexParameteriv': b'VitaGL does not provide glGetTexParameteriv'
+[   81.567] renpy: UGUU couldn't find b'glGetTransformFeedbackVarying': b'VitaGL does not provide glGetTransformFeedbackVaryingEXT'
+[   81.584] renpy: UGUU couldn't find b'glGetUniformfv': b'VitaGL does not provide glGetUniformfvARB'
+[   81.607] renpy: UGUU couldn't find b'glGetUniformiv': b'VitaGL does not provide glGetUniformivARB'
+[   81.629] renpy: UGUU couldn't find b'glGetUniformuiv': b'VitaGL does not provide glGetUniformuivEXT'
+[   81.652] renpy: UGUU couldn't find b'glGetVertexAttribIiv': b'VitaGL does not provide glGetVertexAttribIivEXT'
+[   81.676] renpy: UGUU couldn't find b'glGetVertexAttribIuiv': b'VitaGL does not provide glGetVertexAttribIuivEXT'
+[   81.697] renpy: UGUU couldn't find b'glIsBuffer': b'VitaGL does not provide glIsBufferARB'
+[   81.726] renpy: UGUU couldn't find b'glIsQuery': b'VitaGL does not provide glIsQueryARB'
+[   81.749] renpy: UGUU couldn't find b'glIsShader': b'VitaGL does not provide glIsShader'
+[   81.773] renpy: UGUU couldn't find b'glIsVertexArray': b'VitaGL does not provide glIsVertexArrayOES'
+[   81.796] renpy: UGUU couldn't find b'glRenderbufferStorageMultisample': b'VitaGL does not provide glRenderbufferStorageMultisampleNV'
+[   81.819] renpy: UGUU couldn't find b'glSampleCoverage': b'VitaGL does not provide glSampleCoverageARB'
+[   81.842] renpy: UGUU couldn't find b'glTexImage3D': b'VitaGL does not provide glTexImage3DEXT'
+[   81.860] renpy: UGUU couldn't find b'glTexParameterfv': b'VitaGL does not provide glTexParameterfv'
+[   81.889] renpy: UGUU couldn't find b'glTexSubImage3D': b'VitaGL does not provide glTexSubImage3DEXT'
+[   81.910] renpy: UGUU couldn't find b'glTransformFeedbackVaryings': b'VitaGL does not provide glTransformFeedbackVaryingsEXT'
+[   81.935] renpy: UGUU couldn't find b'glUniform1ui': b'VitaGL does not provide glUniform1uiEXT'
+[   81.956] renpy: UGUU couldn't find b'glUniform1uiv': b'VitaGL does not provide glUniform1uivEXT'
+[   81.988] renpy: UGUU couldn't find b'glUniform2ui': b'VitaGL does not provide glUniform2uiEXT'
+[   82.007] renpy: UGUU couldn't find b'glUniform2uiv': b'VitaGL does not provide glUniform2uivEXT'
+[   82.035] renpy: UGUU couldn't find b'glUniform3ui': b'VitaGL does not provide glUniform3uiEXT'
+[   82.053] renpy: UGUU couldn't find b'glUniform3uiv': b'VitaGL does not provide glUniform3uivEXT'
+[   82.137] renpy: UGUU couldn't find b'glUniform4ui': b'VitaGL does not provide glUniform4uiEXT'
+[   82.156] renpy: UGUU couldn't find b'glUniform4uiv': b'VitaGL does not provide glUniform4uivEXT'
+[   82.183] renpy: UGUU couldn't find b'glUniformMatrix2x3fv': b'VitaGL does not provide glUniformMatrix2x3fvNV'
+[   82.202] renpy: UGUU couldn't find b'glUniformMatrix2x4fv': b'VitaGL does not provide glUniformMatrix2x4fvNV'
+[   82.232] renpy: UGUU couldn't find b'glUniformMatrix3x2fv': b'VitaGL does not provide glUniformMatrix3x2fvNV'
+[   82.251] renpy: UGUU couldn't find b'glUniformMatrix3x4fv': b'VitaGL does not provide glUniformMatrix3x4fvNV'
+[   82.279] renpy: UGUU couldn't find b'glUniformMatrix4x2fv': b'VitaGL does not provide glUniformMatrix4x2fvNV'
+[   82.297] renpy: UGUU couldn't find b'glUniformMatrix4x3fv': b'VitaGL does not provide glUniformMatrix4x3fvNV'
+[   82.325] renpy: UGUU couldn't find b'glValidateProgram': b'VitaGL does not provide glValidateProgramARB'
+[   82.343] renpy: UGUU couldn't find b'glVertexAttribI4i': b'VitaGL does not provide glVertexAttribI4iEXT'
+[   82.371] renpy: UGUU couldn't find b'glVertexAttribI4iv': b'VitaGL does not provide glVertexAttribI4ivEXT'
+[   82.389] renpy: UGUU couldn't find b'glVertexAttribI4ui': b'VitaGL does not provide glVertexAttribI4uiEXT'
+[   82.417] renpy: UGUU couldn't find b'glVertexAttribI4uiv': b'VitaGL does not provide glVertexAttribI4uivEXT'
+[   82.436] renpy: UGUU couldn't find b'glVertexAttribIPointer': b'VitaGL does not provide glVertexAttribIPointerEXT'
+[   82.463] renpy: Vendor: 'Rinnegatamante'
+[   82.481] renpy: Renderer: 'SGX543MP4+'
+[   82.510] renpy: Version: 'OpenGL ES 2.0 VitaGL'
+[   82.528] renpy: Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (255, 65280, 16711680, 4278190080), 'shifts': (0, 8, 16, 24), 'losses': (0, 0, 0, 0), 'current_w': 960, 'current_h': 544, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+[   82.556] renpy: Screen sizes: virtual=(1280, 720) physical=(960, 544) drawable=(960, 544)
+[   82.574] renpy: Maximum texture size: 1024x1024
+[   82.594] glbridge: colour renderbuffer 0x82777418 1024x1024 (format 0x8058) served by texture 1
+[   82.609] glbridge: colour renderbuffer 0x8277741a 1x1 (format 0x8058) served by texture 2
+[   82.637] renpy: Could not open 'cache/shaders.txt':
+[   83.279] renpy: controller: '000098d550535669746120436f6e7400' 'PSVita Controller' 1
+[   85.723] renpy: BOOT-FIXTURE: label start reached (t=86.08)
+[   88.814] renpy: BOOT-FIXTURE: scene shown (t=89.18)
+[   93.060] renpy: BOOT-FIXTURE: dialogue shown (t=93.42)
+[   93.503] boot: fixture copied to ux0:data/RenPy-Vita/games/boot_game in 0.62 s
+[   93.514] boot: boot: device paths enabled (cwd 'app0:')
+[   93.585] boot: boot: renpy.py main() for ux0:data/RenPy-Vita/games/boot_game (renderer gles2)
+[   93.593] boot: boot: stack watchdog -> ux0:data/RenPy-Vita/boot_stacks.txt
+[   93.604] boot: boot: game returned exit status 0 after 62.57 s
+[   93.615] boot: ---- log.txt (103 lines, last 60) ----
+[   93.626] boot:   UGUU couldn't find b'glCompressedTexSubImage3D': b'VitaGL does not provide glCompressedTexSubImage3DARB'
+[   93.642] boot:   UGUU couldn't find b'glCopyTexSubImage3D': b'VitaGL does not provide glCopyTexSubImage3DEXT'
+[   93.650] boot:   UGUU couldn't find b'glDetachShader': b'VitaGL does not provide glDetachShader'
+[   93.661] boot:   UGUU couldn't find b'glDrawBuffers': b'VitaGL does not provide glDrawBuffersEXT'
+[   93.677] boot:   UGUU couldn't find b'glEndTransformFeedback': b'VitaGL does not provide glEndTransformFeedbackNV'
+[   93.685] boot:   UGUU couldn't find b'glFramebufferTextureLayer': b'VitaGL does not provide glFramebufferTextureLayerEXT'
+[   93.696] boot:   UGUU couldn't find b'glGetBufferPointerv': b'VitaGL does not provide glGetBufferPointervOES'
+[   93.707] boot:   UGUU couldn't find b'glGetFragDataLocation': b'VitaGL does not provide glGetFragDataLocationEXT'
+[   93.718] boot:   UGUU couldn't find b'glGetIntegeri_v': b'VitaGL does not provide glGetIntegerIndexedvEXT'
+[   93.734] boot:   UGUU couldn't find b'glGetQueryiv': b'VitaGL does not provide glGetQueryivARB'
+[   93.742] boot:   UGUU couldn't find b'glGetRenderbufferParameteriv': b'VitaGL does not provide glGetRenderbufferParameterivEXT'
+[   93.753] boot:   UGUU couldn't find b'glGetTexParameterfv': b'VitaGL does not provide glGetTexParameterfv'
+[   93.769] boot:   UGUU couldn't find b'glGetTexParameteriv': b'VitaGL does not provide glGetTexParameteriv'
+[   93.777] boot:   UGUU couldn't find b'glGetTransformFeedbackVarying': b'VitaGL does not provide glGetTransformFeedbackVaryingEXT'
+[   93.788] boot:   UGUU couldn't find b'glGetUniformfv': b'VitaGL does not provide glGetUniformfvARB'
+[   93.799] boot:   UGUU couldn't find b'glGetUniformiv': b'VitaGL does not provide glGetUniformivARB'
+[   93.810] boot:   UGUU couldn't find b'glGetUniformuiv': b'VitaGL does not provide glGetUniformuivEXT'
+[   93.826] boot:   UGUU couldn't find b'glGetVertexAttribIiv': b'VitaGL does not provide glGetVertexAttribIivEXT'
+[   93.834] boot:   UGUU couldn't find b'glGetVertexAttribIuiv': b'VitaGL does not provide glGetVertexAttribIuivEXT'
+[   93.845] boot:   UGUU couldn't find b'glIsBuffer': b'VitaGL does not provide glIsBufferARB'
+[   93.861] boot:   UGUU couldn't find b'glIsQuery': b'VitaGL does not provide glIsQueryARB'
+[   93.869] boot:   UGUU couldn't find b'glIsShader': b'VitaGL does not provide glIsShader'
+[   93.880] boot:   UGUU couldn't find b'glIsVertexArray': b'VitaGL does not provide glIsVertexArrayOES'
+[   93.891] boot:   UGUU couldn't find b'glRenderbufferStorageMultisample': b'VitaGL does not provide glRenderbufferStorageMultisampleNV'
+[   93.902] boot:   UGUU couldn't find b'glSampleCoverage': b'VitaGL does not provide glSampleCoverageARB'
+[   93.918] boot:   UGUU couldn't find b'glTexImage3D': b'VitaGL does not provide glTexImage3DEXT'
+[   93.926] boot:   UGUU couldn't find b'glTexParameterfv': b'VitaGL does not provide glTexParameterfv'
+[   93.937] boot:   UGUU couldn't find b'glTexSubImage3D': b'VitaGL does not provide glTexSubImage3DEXT'
+[   93.952] boot:   UGUU couldn't find b'glTransformFeedbackVaryings': b'VitaGL does not provide glTransformFeedbackVaryingsEXT'
+[   93.960] boot:   UGUU couldn't find b'glUniform1ui': b'VitaGL does not provide glUniform1uiEXT'
+[   93.971] boot:   UGUU couldn't find b'glUniform1uiv': b'VitaGL does not provide glUniform1uivEXT'
+[   93.983] boot:   UGUU couldn't find b'glUniform2ui': b'VitaGL does not provide glUniform2uiEXT'
+[   93.994] boot:   UGUU couldn't find b'glUniform2uiv': b'VitaGL does not provide glUniform2uivEXT'
+[   94.010] boot:   UGUU couldn't find b'glUniform3ui': b'VitaGL does not provide glUniform3uiEXT'
+[   94.017] boot:   UGUU couldn't find b'glUniform3uiv': b'VitaGL does not provide glUniform3uivEXT'
+[   94.029] boot:   UGUU couldn't find b'glUniform4ui': b'VitaGL does not provide glUniform4uiEXT'
+[   94.041] boot:   UGUU couldn't find b'glUniform4uiv': b'VitaGL does not provide glUniform4uivEXT'
+[   94.053] boot:   UGUU couldn't find b'glUniformMatrix2x3fv': b'VitaGL does not provide glUniformMatrix2x3fvNV'
+[   94.122] boot:   UGUU couldn't find b'glUniformMatrix2x4fv': b'VitaGL does not provide glUniformMatrix2x4fvNV'
+[   94.130] boot:   UGUU couldn't find b'glUniformMatrix3x2fv': b'VitaGL does not provide glUniformMatrix3x2fvNV'
+[   94.146] boot:   UGUU couldn't find b'glUniformMatrix3x4fv': b'VitaGL does not provide glUniformMatrix3x4fvNV'
+[   94.154] boot:   UGUU couldn't find b'glUniformMatrix4x2fv': b'VitaGL does not provide glUniformMatrix4x2fvNV'
+[   94.165] boot:   UGUU couldn't find b'glUniformMatrix4x3fv': b'VitaGL does not provide glUniformMatrix4x3fvNV'
+[   94.180] boot:   UGUU couldn't find b'glValidateProgram': b'VitaGL does not provide glValidateProgramARB'
+[   94.191] boot:   UGUU couldn't find b'glVertexAttribI4i': b'VitaGL does not provide glVertexAttribI4iEXT'
+[   94.206] boot:   UGUU couldn't find b'glVertexAttribI4iv': b'VitaGL does not provide glVertexAttribI4ivEXT'
+[   94.214] boot:   UGUU couldn't find b'glVertexAttribI4ui': b'VitaGL does not provide glVertexAttribI4uiEXT'
+[   94.226] boot:   UGUU couldn't find b'glVertexAttribI4uiv': b'VitaGL does not provide glVertexAttribI4uivEXT'
+[   94.238] boot:   UGUU couldn't find b'glVertexAttribIPointer': b'VitaGL does not provide glVertexAttribIPointerEXT'
+[   94.250] boot:   Vendor: 'Rinnegatamante'
+[   94.265] boot:   Renderer: 'SGX543MP4+'
+[   94.273] boot:   Version: 'OpenGL ES 2.0 VitaGL'
+[   94.289] boot:   Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (255, 65280, 16711680, 4278190080), 'shifts': (0, 8, 16, 24), 'losses': (0, 0, 0, 0), 'current_w': 960, 'current_h': 544, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+[   94.297] boot:   Screen sizes: virtual=(1280, 720) physical=(960, 544) drawable=(960, 544)
+[   94.308] boot:   Maximum texture size: 1024x1024
+[   94.324] boot:   Could not open 'cache/shaders.txt':
+[   94.334] boot:   controller: '000098d550535669746120436f6e7400' 'PSVita Controller' 1
+[   94.350] boot:   BOOT-FIXTURE: label start reached (t=86.08)
+[   94.357] boot:   BOOT-FIXTURE: scene shown (t=89.18)
+[   94.369] boot:   BOOT-FIXTURE: dialogue shown (t=93.42)
+[   94.381] boot: mark: BOOT-FIXTURE: label start reached (t=86.08)
+[   94.393] boot: mark: BOOT-FIXTURE: scene shown (t=89.18)
+[   94.408] boot: mark: BOOT-FIXTURE: dialogue shown (t=93.42)
+[   94.416] hangwatch: disarmed (timeout 45 s after the first heartbeat)
+[   94.432] boot: heap in use=35166776 arena=36065280 (peak arena is the high-water mark); 64.92 s
+[   94.440] boot: phase 16 RESULT: PASS
+[   94.451] app: python phase 9 PASS; rpyc phase 10 PASS; renpy phase 11 PASS; script phase 12 PASS; real-script phase 13 PASS; boot-fixture phase 16 PASS; exiting
+[   94.467] platform shutdown

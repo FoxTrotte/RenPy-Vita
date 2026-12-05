@@ -1,0 +1,60 @@
+--- a/renpy/renpy/gl2/gl2texture.pyx
++++ b/renpy/renpy/gl2/gl2texture.pyx
+@@ -64,10 +64,16 @@
+     # opaque and transparent pixels four at a time (movie frames, opaque
+     # backgrounds: little more than a copy).
+     void renpyvita_premultiply(unsigned char *dst, const unsigned char *src, int w, int h, int pitch) nogil
++    # RenPy-Vita (native patch 0007, D-066): monotonic seconds, callable
++    # without the GIL.
++    double renpyvita_seconds() nogil
+ 
+ # Textures uploaded by the CPU path: [count, premultiply seconds, upload
+-# seconds, of which half-size]; read by the RenPy-Vita launcher's log.
+-_vita_upload_stats = [0, 0.0, 0.0, 0]
++# seconds, of which half-size, seconds in the premultiply loop itself];
++# read by the RenPy-Vita launcher's log. The premultiply seconds also count
++# the scratch buffer's malloc and, for half-size textures, getting the GIL
++# back (patch 0007, D-066).
++_vita_upload_stats = [0, 0.0, 0.0, 0, 0.0]
+ 
+ cdef void _vita_premultiply(unsigned char *dst, unsigned char *src, int w, int h, int pitch) noexcept nogil:
+     # dst is tight (w * 4 bytes per row); each colour byte becomes
+@@ -600,6 +606,7 @@
+         cdef int h = self.height
+         cdef int sw, sh
+         cdef double t0, t1, t2
++        cdef double loop0, loop_s
+ 
+         t0 = _vita_time.perf_counter()
+         s = PySurface_AsSurface(self.surface)
+@@ -614,11 +621,20 @@
+         if self.properties.get("renpyvita_half") and (sw != w or sh != h):
+             # RenPy-Vita (0004): half size, from 2x2 blocks.
+             with nogil:
++                loop0 = renpyvita_seconds()
+                 renpyvita_premultiply_half(buf, <unsigned char *> s.pixels, sw, sh, s.pitch, w, h)
++                loop_s = renpyvita_seconds() - loop0
+             _vita_upload_stats[3] += 1
+         else:
+-            with nogil:
+-                renpyvita_premultiply(buf, <unsigned char *> s.pixels, w, h, s.pitch)
++            # RenPy-Vita (0007, D-066): the full-size loop keeps the GIL. It
++            # is about a copy for movie frames and opaque images, and giving
++            # the GIL away can leave the main thread waiting for a busy
++            # Python thread (image prediction) to return it. The device
++            # logged ~51 ms "premultiply" per 960x540 movie frame (TEST_REPORT
++            # 7ch); the loop's own time is now counted apart to tell why.
++            loop0 = renpyvita_seconds()
++            renpyvita_premultiply(buf, <unsigned char *> s.pixels, w, h, s.pitch)
++            loop_s = renpyvita_seconds() - loop0
+ 
+         t1 = _vita_time.perf_counter()
+ 
+@@ -634,6 +650,7 @@
+         _vita_upload_stats[0] += 1
+         _vita_upload_stats[1] += t1 - t0
+         _vita_upload_stats[2] += t2 - t1
++        _vita_upload_stats[4] += loop_s
+ 
+         self.mipmap_texture(premultiplied, w, h, self.properties)
+ 

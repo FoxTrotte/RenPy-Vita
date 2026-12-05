@@ -1,0 +1,17 @@
+--- a/renpy/gl2/gl2draw.pyx	2026-12-02 22:07:46.914333362 +0100
++++ b/renpy/gl2/gl2draw.pyx	2026-12-02 22:08:04.516529573 +0100
+@@ -1312,6 +1312,14 @@
+         # Create an array that can hold densely-packed pixels.
+         raw_pixels = <unsigned char *> malloc(surf.w * surf.h * 4)
+ 
++        # RenPy-Vita (TEST_REPORT 7dl): with the heap full, malloc returned
++        # NULL and glReadPixels wrote the screen into it (data abort while
++        # saving). The screenshot is then black, as for a screen not drawn.
++        if raw_pixels == NULL:
++            full.fill((0, 0, 0, 255))
++            renpy.display.log.write("RenPy-Vita: no memory for a %dx%d screenshot; it is black", surf.w, surf.h)
++            return full
++
+         # Draw the last screen to the back buffer.
+         if render_tree is not None:
+             self.draw_screen(render_tree, flip=False, screenshot=True)

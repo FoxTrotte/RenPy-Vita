@@ -1,0 +1,64 @@
+[    0.008] RenPy-Vita 0.1.0 (RPVT00001) starting
+[    0.008] log file: ux0:data/RenPy-Vita/log.txt
+[    0.009] build: host | host
+[    0.009] app: RenPy-Vita 0.1.0 title=RPVT00001
+[    0.014] startup: S1 ctor101-reached
+[    0.015] startup: S2 ctor65535-reached
+[    0.015] S3 main-reached (constructors: first=ran last=ran)
+[    0.016] S0 imm_anchor=0x81118915 reloc_anchor=0x81118915 delta=0
+[    0.016] S0 image loaded at its link address (or no relocations exist)
+[    0.017] S5 init_array start=0x82200000 end=0x82200024 count=9
+[    0.025] S6 modid=0x40010001 name=RenPyVita
+[    0.037] S6 seg0 vaddr=0x8103E000 memsz=0x010D982C
+[    0.049] S6 seg1 vaddr=0x82200000 memsz=0x007942BC
+[    0.059] S6 seg2 vaddr=0x00000000 memsz=0x00000000
+[    0.065] S7 firmware=3.73 code=0x03730000
+[    0.071] S8 memory available=1 size=16 ram_free=0x06100000 cdram_free=0x07000000 phycont_free=0x01A00000
+[    0.081] memory at launch: ram_free=101711872 cdram_free=117440512 phycont_free=27262976
+[    0.092] shader compiler: ur0:data/libshacccg.suprx
+[    1.079] renderer: vglInitWithCustomSizes returned 0 (0 = normal full-resolution init, 1 = resolution was clamped)
+[    1.093] renderer: VitaGL initialised, 960x544, legacy 1 MiB + ram 12 MiB + vram 96 MiB + phycont 2 MiB + cdlg 1 MiB pools
+[    1.105] GL_VENDOR: Rinnegatamante
+[    1.116] GL_RENDERER: SGX543MP4+
+[    1.122] GL_VERSION: OpenGL ES 2.0 VitaGL
+[    1.128] GL_MAX_TEXTURE_SIZE: 4096
+[    1.137] GL_MAX_RENDERBUFFER_SIZE: 4096
+[    1.147] GL_MAX_VIEWPORT_DIMS: 4096 x 4096
+[    1.157] GL_EXTENSIONS: GL_AMD_compressed_ATC_texture GL_ARB_fragment_shader GL_ARB_framebuffer_object GL_ARB_get_program_binary GL_ARB_multitexture GL_ARB_sampler_objects GL_ARB_shading_language_100 GL_ARB_texture_compression GL_ARB_texture_compression_rgtc GL_ARB_vertex_buffer_object GL_EXT_abgr GL_EXT_bgra GL_EXT_color_buffer_half_float GL_EXT_debug_marker GL_EXT_direct_state_access GL_EXT_draw_instanced GL_EXT_framebuffer_object GL_EXT_map_buffer_range GL_EXT_packed_depth_stencil GL_EXT_packed_float GL_EXT_read_format_bgra GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_dxt3 GL_EXT_texture_compression_dxt5 GL_EXT_texture_compression_s3tc GL_EXT_texture_env_add GL_EXT_texture_env_combine GL_ARB_texture_env_dot3 GL_EXT_texture_format_BGRA8888 GL_EXT_Cg_shader GL_IMG_texture_compression_pvrtc GL_IMG_user_clip_plane GL_NVX_gpu_memory_info GL_NV_fbo_color_attachments GL_OES_compressed_ETC1_RGB8_textur...
+[    2.192] renderer: proof frame drawn (clear + swap)
+[    4.391] picker: [0] boot_game | title="boot_game" (folder) | playable | Ren'Py ? py0 | rpyc=1 rpy=1 rpa=0 img=0 audio=0 video=0 bytes=545407 | exe=no icon=no | played 83s | Ren'Py version unknown
+[    4.405] picker: [1] Methods-1.0-market | title="Methods" (launcher) | playable | Ren'Py 8.3.0.24082114 py3 | rpyc=33 rpy=0 rpa=1 img=2 audio=0 video=0 bytes=352523093 | exe=yes icon=no | played 0s
+[    4.413] picker: [2] Echo-1.01-pc | title="Echo" (config.name) | unsupported | Ren'Py 7.2.2 py2 | rpyc=49 rpy=48 rpa=0 img=1045 audio=305 video=1 bytes=696597604 | exe=yes icon=yes | played 0s | made with Ren'Py 7.2.2 (Python 2); needs Ren'Py 8
+[    4.419] picker: 3 entries (2 playable) in 1.11 s
+[    4.428] picker: ready (D-040); X play, Triangle options
+[    4.753] picker: slow frame 315 ms (buttons 0x000)
+[    4.933] picker: slow frame 168 ms (buttons 0x000)
+[    7.469] picker: slow frame 155 ms (buttons 0x002)
+[    8.464] picker: chose [1] Methods-1.0-market (ux0:data/RenPy-Vita/games/Methods-1.0-market)
+[    8.659] picker: textures live=23 bytes=3312300 before release
+[    8.666] game: chosen Methods-1.0-market | Methods | Ren'Py 8.3.0.24082114 | base ux0:data/RenPy-Vita/games/Methods-1.0-market
+[    8.672] renderer: shutdown (textures still owned by caller must be destroyed first)
+[    8.681] python: phase 9 start, user ram free=83886080
+[    8.691] python: [1/7] registered 60 upstream native modules (renpy.*, _renpy) and _renpyvita
+[    8.704] python: found stdlib app0:/python312.zip
+[    8.719] python: [2/7] config with 1 stdlib search path(s)
+[    8.733] python: found renpy package app0:/renpy.zip
+[    9.253] python: [3/7] initialised, Python 3.12.8 (main, Nov 21 2026, 13:41:38) [GCC 15.2.0] (0.51 s)
+[    9.451] python: env sys.path=['app0:/python312.zip', 'app0:/renpy.zip']
+[    9.459] python: env sys.flags.no_site=1
+[    9.468] python: env cwd='app0:'
+[    9.478] python: env stat app0:/python312.zip size=6907140
+[    9.488] python: env zipimporter app0:/python312.zip entries=1030
+[    9.499] python: env stat app0:/renpy.zip size=2611369
+[    9.511] python: env zipimporter app0:/renpy.zip entries=368
+[    9.582] python: [4/7] executed Python, text=renpy-vita-332833500
+[   11.421] python: [5/7] imported renpy.pydict in 1.83 s
+[   11.430] python: [5/7] renpy.__file__=app0:/renpy.zip/renpy/__init__.pyc
+[   11.443] python: [5/7] DictItems/find_changes check passed
+[   11.557] python: [6/7] PyMem_RawMalloc 8 MiB write-read-verified and freed
+[   11.569] python: [7/7] done, user ram 83886080 -> 83886080 bytes
+[   11.580] python: RESULT: PASS
+[   11.587] game: starting ux0:data/RenPy-Vita/games/Methods-1.0-market
+[   11.596] hangwatch: armed (timeout 45 s after the first heartbeat)
+[   12.555] boot: entering upstream renpy.py main() (live line; the full report follows when it returns)
+[   14.975] glbridge: SDL_CreateWindow requested 1920x1080, created 960x544, flags=0x0000001a (OPENGL stripped, served by VitaGL) -> 0x82e352b0

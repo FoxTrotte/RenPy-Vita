@@ -1,0 +1,837 @@
+[    0.040] RenPy-Vita 0.1.0 (RPVT00001) starting
+[    0.041] log file: ux0:data/RenPy-Vita/log.txt (previous run: ux0:data/RenPy-Vita/log-previous.txt)
+[    0.041] build: host | host
+[    0.042] app: RenPy-Vita 0.1.0 title=RPVT00001
+[    0.049] startup: S1 ctor101-reached
+[    0.049] startup: S2 ctor65535-reached
+[    0.050] S3 main-reached (constructors: first=ran last=ran)
+[    0.050] S0 imm_anchor=0x8111215D reloc_anchor=0x8111215D delta=0
+[    0.051] S0 image loaded at its link address (or no relocations exist)
+[    0.061] S5 init_array start=0x82500000 end=0x82500024 count=9
+[    0.067] S6 modid=0x40010001 name=RenPyVita
+[    0.072] S6 seg0 vaddr=0x81031000 memsz=0x013DAFD8
+[    0.081] S6 seg1 vaddr=0x82500000 memsz=0x008C2FBC
+[    0.090] S6 seg2 vaddr=0x00000000 memsz=0x00000000
+[    0.100] S7 firmware=3.73 code=0x03730000
+[    0.111] S8 memory available=1 size=16 ram_free=0x0A000000 cdram_free=0x07000000 phycont_free=0x01A00000
+[    0.123] heap: newlib heap 170 MiB (user RAM free before it: 330 MiB; SDK default 128 MiB) - D-042
+[    0.138] webp: libwebp (vdpm 1.6.0) lossy OK exact | alpha OK exact | lossless OK exact -> PASS
+[    0.148] webp: SDL_image IMG_Load_RW: lossy OK | alpha OK | lossless OK
+[    0.154] memory at launch: ram_free=167772160 cdram_free=117440512 phycont_free=27262976
+[    0.165] shader compiler: ur0:data/libshacccg.suprx
+[    1.505] renderer: pool probe: CDRAM pool wanted 96 MiB (+16 MiB sceGxm parameter buffer), granted 96 -> pool 96 MiB; RAM (uncached) wanted 72 MiB, largest granted 72 -> pool 68 MiB
+[    1.938] thread: created 'vitaGL Garbage Collector' prio 0x10000100 stack 64 KiB affinity 0x0 by 'RPVT00001' -> 0x4001012f
+[    3.472] thread: created 'vitaGL Splashscreen' prio 0x40 stack 64 KiB affinity 0x70000 by 'RPVT00001' -> 0x4001014f
+[    3.492] renderer: vglInitWithCustomSizes returned 0 (0 = normal full-resolution init, 1 = resolution was clamped)
+[    3.505] renderer: VitaGL initialised, 960x544, legacy 1 MiB + ram 68 MiB + vram 96 MiB + phycont 2 MiB pools (none in the system-dialog memory), no MSAA (D-044)
+[    3.511] GL_VENDOR: Rinnegatamante
+[    3.517] GL_RENDERER: SGX543MP4+
+[    3.525] GL_VERSION: OpenGL ES 2.0 VitaGL
+[    3.534] GL_MAX_TEXTURE_SIZE: 4096
+[    3.544] GL_MAX_RENDERBUFFER_SIZE: 4096
+[    3.555] GL_MAX_VIEWPORT_DIMS: 4096 x 4096
+[    3.567] GL_EXTENSIONS: GL_AMD_compressed_ATC_texture GL_ARB_fragment_shader GL_ARB_framebuffer_object GL_ARB_get_program_binary GL_ARB_multitexture GL_ARB_sampler_objects GL_ARB_shading_language_100 GL_ARB_texture_compression GL_ARB_texture_compression_rgtc GL_ARB_vertex_buffer_object GL_EXT_abgr GL_EXT_bgra GL_EXT_color_buffer_half_float GL_EXT_debug_marker GL_EXT_direct_state_access GL_EXT_draw_instanced GL_EXT_framebuffer_object GL_EXT_map_buffer_range GL_EXT_packed_depth_stencil GL_EXT_packed_float GL_EXT_read_format_bgra GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_dxt3 GL_EXT_texture_compression_dxt5 GL_EXT_texture_compression_s3tc GL_EXT_texture_env_add GL_EXT_texture_env_combine GL_ARB_texture_env_dot3 GL_EXT_texture_format_BGRA8888 GL_EXT_Cg_shader GL_IMG_texture_compression_pvrtc GL_IMG_user_clip_plane GL_NVX_gpu_memory_info GL_NV_fbo_color_attachments GL_OES_compressed_ETC1_RGB8_textur...
+[    4.588] renderer: proof frame drawn (clear + swap)
+[    4.653] asset: loaded app0:sce_sys/pic0.png: 960x544, 3 source channel(s), 2088960 decoded bytes
+[    4.673] renderer: texture id=1 960x544 (2088960 bytes)
+[    8.219] picker: [0] boot_game | title="boot_game" (folder) | playable | Ren'Py ? py0 | rpyc=1 rpy=1 rpa=0 img=0 audio=0 video=0 bytes=545407 depth=7 | exe=no icon=no | played 83s | Ren'Py version unknown
+[    8.231] picker: [1] WaniGame-1.10.2-DEMO-steam | title="I Wani Hug That Gator DEMO" (config.name) | playable | Ren'Py 8.3.7.25031702 py3 | rpyc=248 rpy=248 rpa=0 img=627 audio=161 video=9 bytes=232235719 depth=11 | exe=yes icon=yes | played 407s | some files nested too deep for the Vita: copied once, at the first start
+[    8.242] picker: [2] JustKissHerAlready-1.1-pc | title="JustKissHerAlready" (launcher) | playable | Ren'Py 8.2.3.24061702 py3 | rpyc=0 rpy=0 rpa=3 img=0 audio=0 video=0 bytes=94120765 depth=8 | exe=yes icon=no | played 1366s
+[    8.256] picker: [3] Methods-1.0-market | title="Methods" (launcher) | playable | Ren'Py 8.3.0.24082114 py3 | rpyc=33 rpy=0 rpa=1 img=2 audio=0 video=0 bytes=353055056 depth=9 | exe=yes icon=no | played 7066s
+[    8.272] picker: [4] portraitofaghost-1.2-market | title="portraitofaghost" (launcher) | playable | Ren'Py 8.2.1.24030407 py3 | rpyc=0 rpy=0 rpa=1 img=0 audio=0 video=0 bytes=116442615 depth=7 | exe=yes icon=no | played 420s
+[    8.289] picker: [5] video_game | title="video_game" (folder) | playable | Ren'Py ? py0 | rpyc=1 rpy=1 rpa=0 img=0 audio=0 video=6 bytes=10032766 depth=7 | exe=no icon=no | played 180s | Ren'Py version unknown
+[    8.298] picker: [6] Echo-1.01-pc | title="Echo" (config.name) | unsupported | Ren'Py 7.2.2 py2 | rpyc=49 rpy=48 rpa=0 img=1045 audio=305 video=1 bytes=696597604 depth=10 | exe=yes icon=yes | played 0s | made with Ren'Py 7.2.2 (Python 2); needs Ren'Py 8
+[    8.307] picker: [7] SummertimeSaga-0-20-16-pc | title="SummertimeSaga" (launcher) | unsupported | Ren'Py 7.3.5 py2 | rpyc=0 rpy=0 rpa=5 img=1 audio=0 video=1 bytes=1181908563 depth=8 | exe=yes icon=no | played 0s | made with Ren'Py 7.3.5 (Python 2); needs Ren'Py 8
+[    8.318] picker: [8] Twofold-1.0-pc | title="Twofold" (launcher) | unsupported | Ren'Py 7.5.3 py2 | rpyc=0 rpy=0 rpa=3 img=2 audio=0 video=0 bytes=384203134 depth=8 | exe=yes icon=yes | played 0s | made with Ren'Py 7.5.3 (Python 2); needs Ren'Py 8
+[    8.328] picker: 9 entries (6 playable) in 2.56 s
+[    8.340] picker: ready (D-040); X play, Triangle options
+[    8.646] picker: slow frame 291 ms (buttons 0x000)
+[    8.731] picker: slow frame 77 ms (buttons 0x000)
+[    8.928] picker: slow frame 188 ms (buttons 0x000)
+[    9.087] picker: slow frame 147 ms (buttons 0x000)
+[   14.714] picker: 342 frames in 10.0 s, mean 18.4 ms, max 291 ms
+[   21.769] picker: slow frame 198 ms (buttons 0x002)
+[   24.854] deep files: WaniGame-1.10.2-DEMO-steam: 75 entries deeper than the Vita opens
+[   24.862] deep files: probe (D-061 A) on ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calendar/calendar.rpy: sceIoGetstat 0x80010016, "ux0:/" spelling 0x80010016, _sceIoGetstat 0x80022005, _sceIoOpen 0x80022005
+[   48.452] deep files: WaniGame-1.10.2-DEMO-steam: copied in 23.5 s
+[   48.464] deep files: 229 files copied
+[   48.837] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calendar/calendar.rpy: sceIoGetstat 0x80010016
+[   48.851] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calendar/calendar.rpyc: sceIoGetstat 0x80010016
+[   48.864] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/call_functions.rpy: sceIoGetstat 0x80010016
+[   48.874] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/call_functions.rpyc: sceIoGetstat 0x80010016
+[   48.884] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/call_screen.rpy: sceIoGetstat 0x80010016
+[   48.896] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/call_screen.rpyc: sceIoGetstat 0x80010016
+[   48.910] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/quick_menu.rpy: sceIoGetstat 0x80010016
+[   48.921] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/quick_menu.rpyc: sceIoGetstat 0x80010016
+[   48.928] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/say.rpy: sceIoGetstat 0x80010016
+[   48.937] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/say.rpyc: sceIoGetstat 0x80010016
+[   53.160] movies: cache entry for images/animations/anim_incointro.webm renamed to the flat layout
+[   53.191] movies: cache entry for images/animations/ben/anim_benintro_standup.webm renamed to the flat layout
+[   53.217] movies: cache entry for images/animations/logo/anim_logo1.webm renamed to the flat layout
+[   53.245] movies: cache entry for images/animations/logo/anim_logoalt1.webm renamed to the flat layout
+[   53.272] movies: cache entry for images/animations/logo/anim_logoaltmask.webm renamed to the flat layout
+[   53.304] movies: cache entry for images/animations/logo/anim_logomask.webm renamed to the flat layout
+[   53.326] movies: cache entry for images/animations/olivia/anim_oliviaintro2.webm renamed to the flat layout
+[   53.385] movies: 7 in game/ (0 play in hardware, 7 converted, 0 to convert, 0 failed); 0 probed in 4.8 s
+[   53.400] picker: slow frame 29442 ms (buttons 0x010)
+[   53.406] picker: chose [1] WaniGame-1.10.2-DEMO-steam (ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam)
+[   53.598] picker: textures live=30 bytes=3993780 before release
+[   53.610] game: chosen WaniGame-1.10.2-DEMO-steam | I Wani Hug That Gator DEMO | Ren'Py 8.3.7.25031702 | base ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam
+[   53.622] renderer: shutdown (textures still owned by caller must be destroyed first)
+[   53.687] game: clocks CPU 444 MHz, GPU 222 MHz (set returned 0x00000000)
+[   53.694] python: phase 9 start, user ram free=91226112
+[   53.703] python: [1/7] registered 60 upstream native modules (renpy.*, _renpy) and _renpyvita
+[   53.716] python: found stdlib app0:/python312.zip
+[   53.735] python: [2/7] config with 1 stdlib search path(s)
+[   53.742] python: found renpy package app0:/renpy.zip
+[   54.158] python: [3/7] initialised, Python 3.12.8 (main, Nov 22 2026, 19:28:50) [GCC 15.2.0] (0.41 s)
+[   54.339] python: env sys.path=['app0:/python312.zip', 'app0:/renpy.zip']
+[   54.352] python: env sys.flags.no_site=1
+[   54.368] python: env cwd='app0:'
+[   54.373] python: env stat app0:/python312.zip size=6907140
+[   54.380] python: env zipimporter app0:/python312.zip entries=1030
+[   54.389] python: env stat app0:/renpy.zip size=2613534
+[   54.401] python: env zipimporter app0:/renpy.zip entries=370
+[   54.419] python: [4/7] executed Python, text=renpy-vita-332833500
+[   55.945] python: [5/7] imported renpy.pydict in 1.52 s
+[   55.954] python: [5/7] renpy.__file__=app0:/renpy.zip/renpy/__init__.pyc
+[   55.967] python: [5/7] DictItems/find_changes check passed
+[   56.084] python: [6/7] PyMem_RawMalloc 8 MiB write-read-verified and freed
+[   56.097] python: [7/7] done, user ram 91226112 -> 91226112 bytes
+[   56.103] python: RESULT: PASS
+[   56.113] thread: created 'pthread' prio 0x9f stack 128 KiB affinity 0x0 by 'RPVT00001' -> 0x401302e5
+[   56.123] game: starting ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam
+[   56.135] thread: created 'renpyvita_hangwatch' prio 0x40 stack 64 KiB affinity 0x0 by 'RPVT00001' -> 0x400c024d
+[   56.146] hangwatch: armed (timeout 45 s after the first heartbeat)
+[   57.174] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x40180291
+[   57.191] boot: entering upstream renpy.py main() (live line; the full report follows when it returns)
+[   58.017] io: SDL_RWFromFile serves read-only files from 4 cached 16 KiB blocks (D-053)
+[   58.123] glbridge: SDL_CreateWindow requested 600x600, created 960x544, flags=0x0000001a (OPENGL stripped, served by VitaGL) -> 0x8337f530
+[   58.134] glbridge: window surface 600x600 for window 0x8337f530 (presplash) -> 0x830b9df8
+[   58.146] io: thread RPVT00001: 5381 reads (7568 KiB), 352 seeks, 3218 ms reading, longest 27 ms
+[   58.306] glbridge: presplash 600x600 shown at 544x544
+[   61.161] io: thread RPVT00001: 91 reads (744 KiB), 116 seeks, 253 ms reading, longest 16 ms
+[   62.823] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x403b01e3
+[   66.235] boot: restored for older games: renpy.loader.cleardirfiles
+[   68.748] boot: 229 game files nested too deep for the Vita come from the cache (D-061)
+[   68.761] boot: image cache default 80 MB (upstream 400); config.mipmap False (upstream True)
+[   70.100] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calendar/calendar.rpy ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calendar/calendar.rpy'); skipped
+[   70.111] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calendar/calendar.rpyc ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calendar/calendar.rpyc'); skipped
+[   70.127] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/call_functions.rpy ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/call_functions.rpy'); skipped
+[   70.145] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/call_functions.rpyc ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/call_functions.rpyc'); skipped
+[   70.152] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/call_screen.rpy ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/call_screen.rpy'); skipped
+[   70.161] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/call_screen.rpyc ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/call_screen.rpyc'); skipped
+[   70.173] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/quick_menu.rpy ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/quick_menu.rpy'); skipped
+[   70.190] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/quick_menu.rpyc ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/quick_menu.rpyc'); skipped
+[   70.196] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/say.rpy ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/say.rpy'); skipped
+[   70.206] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/say.rpyc ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/say.rpyc'); skipped
+[   70.222] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/call_history/call_history.rpy ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/call_history/call_history.rpy'); skipped
+[   70.240] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/call_history/call_history.rpyc ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/call_history/call_history.rpyc'); skipped
+[   70.251] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/contacts/contacts.rpy ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/contacts/contacts.rpy'); skipped
+[   70.263] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/contacts/contacts.rpyc ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/contacts/contacts.rpyc'); skipped
+[   70.279] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/discussion/audio_messages.rpy ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/discussion/audio_messages.rpy'); skipped
+[   70.296] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/discussion/audio_messages.rpyc ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/discussion/audio_messages.rpyc'); skipped
+[   70.303] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/discussion/discussion.rpy ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/discussion/discussion.rpy'); skipped
+[   70.313] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/discussion/discussion.rpyc ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/discussion/discussion.rpyc'); skipped
+[   70.325] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/discussion/discussion_screens.rpy ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/discussion/discussion_screens.rpy'); skipped
+[   70.339] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/discussion/discussion_screens.rpyc ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/discussion/discussion_screens.rpyc'); skipped
+[   72.180] mem: heap in use 22.7 MiB (arena 23.0 of 170.0 MiB) | large blocks 0, 0.0 MiB (peak 8.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 84.0 MiB | VitaGL free: vram 79.2 MiB, ram 31.5 MiB | GIL switches -1/s
+[   75.298] renpy: 2026-11-23 18:46:12 UTC
+[   75.310] renpy: vita-3.73-armv7l-32bit
+[   75.321] renpy: Ren'Py 8.5.3.26051504+unofficial
+[   75.337] renpy: I Wani Hug That Gator DEMO
+[   75.344] renpy: 1.10.2-DEMO
+[   75.355] renpy: Built at 2026-10-04 19:13:08 UTC
+[   75.371] renpy: Early init took 9033 ms
+[   76.528] renpy: Loading error handling took 1266 ms
+[   87.206] mem: heap in use 26.2 MiB (arena 26.9 of 170.0 MiB) | large blocks 0, 0.0 MiB (peak 8.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 84.0 MiB | VitaGL free: vram 77.0 MiB, ram 31.5 MiB | GIL switches 13/s
+[  102.228] mem: heap in use 28.9 MiB (arena 29.5 of 170.0 MiB) | large blocks 0, 0.0 MiB (peak 8.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 84.0 MiB | VitaGL free: vram 78.4 MiB, ram 31.5 MiB | GIL switches 2/s
+[  117.253] mem: heap in use 34.6 MiB (arena 35.7 of 170.0 MiB) | large blocks 0, 0.0 MiB (peak 8.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 84.0 MiB | VitaGL free: vram 78.4 MiB, ram 31.5 MiB | GIL switches 4/s
+[  132.276] mem: heap in use 38.6 MiB (arena 40.0 of 170.0 MiB) | large blocks 0, 0.0 MiB (peak 8.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 84.0 MiB | VitaGL free: vram 78.4 MiB, ram 31.5 MiB | GIL switches 1/s
+[  147.340] mem: heap in use 42.2 MiB (arena 43.3 of 170.0 MiB) | large blocks 0, 0.0 MiB (peak 8.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 84.0 MiB | VitaGL free: vram 78.4 MiB, ram 31.5 MiB | GIL switches 1/s
+[  162.362] mem: heap in use 47.7 MiB (arena 49.3 of 170.0 MiB) | large blocks 0, 0.0 MiB (peak 8.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 84.0 MiB | VitaGL free: vram 78.4 MiB, ram 31.5 MiB | GIL switches 1/s
+[  177.386] mem: heap in use 47.7 MiB (arena 49.2 of 170.0 MiB) | large blocks 0, 0.0 MiB (peak 8.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 84.0 MiB | VitaGL free: vram 78.4 MiB, ram 31.5 MiB | GIL switches 1/s
+[  192.414] mem: heap in use 47.7 MiB (arena 49.2 of 170.0 MiB) | large blocks 0, 0.0 MiB (peak 8.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 84.0 MiB | VitaGL free: vram 78.4 MiB, ram 31.5 MiB | GIL switches 1/s
+[  207.437] mem: heap in use 47.7 MiB (arena 49.2 of 170.0 MiB) | large blocks 0, 0.0 MiB (peak 8.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 84.0 MiB | VitaGL free: vram 78.4 MiB, ram 31.5 MiB | GIL switches 1/s
+[  222.460] mem: heap in use 47.7 MiB (arena 49.2 of 170.0 MiB) | large blocks 0, 0.0 MiB (peak 8.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 84.0 MiB | VitaGL free: vram 77.0 MiB, ram 31.5 MiB | GIL switches 1/s
+[  234.608] renpy: 270 script files skipped.
+[  234.691] renpy: Loading script took 158163 ms
+[  235.696] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x4014049d
+[  235.709] renpy: Loading save slot metadata took 1018 ms
+[  236.091] renpy: Loading persistent took 382 ms
+[  236.966] renpy: Failed to initialize steam: ModuleNotFoundError("No module named '_ctypes'")
+[  237.074] renpy: Set script version to: (8, 3, 7)
+[  237.487] mem: heap in use 48.4 MiB (arena 49.7 of 170.0 MiB) | large blocks 0, 0.0 MiB (peak 8.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 83.0 MiB | VitaGL free: vram 78.4 MiB, ram 31.5 MiB | GIL switches 1/s
+[  242.421] renpy:  - Init at game/00src/draw.rpy:2 took 5078 ms.
+[  248.882] renpy:  - Init at game/gui.rpy:16 took 6420 ms.
+[  250.643] renpy:  - Init at game/00src/renpy-discord-presence/rich_presence.rpy:83 took 1680 ms.
+[  251.338] renpy:  - Init at game/00src/definitions/characters.rpy:427 took 270 ms.
+[  252.510] mem: heap in use 85.9 MiB (arena 87.3 of 170.0 MiB) | large blocks 2, 48.1 MiB (peak 60.2, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 35.0 MiB | VitaGL free: vram 78.4 MiB, ram 31.5 MiB | GIL switches 21/s
+[  252.953] renpy: ==PERSISTENCE DELIVERED==
+[  252.980] renpy:  - Init at game/00src/utility.rpy:3 took 461 ms.
+[  253.530] renpy: Running init code took 17428 ms
+[  256.032] renpy: Loading analysis data took 2499 ms
+[  258.284] renpy: Analyze and compile ATL took 2247 ms
+[  258.910] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x4020045d
+[  258.935] renpy: Reloading save slot metadata took 659 ms
+[  259.359] renpy: Dump and make backups took 396 ms
+[  259.742] renpy: Cleaning cache took 413 ms
+[  260.137] renpy: Making clean stores took 392 ms
+[  261.988] renpy: Initial gc took 1854 ms
+[  262.379] renpy: DPI scale factor: 1.000000
+[  262.439] renpy: Creating interface object took 451 ms
+[  262.849] renpy: Init translation took 404 ms
+[  263.237] renpy: Cleaning stores took 4 ms
+[  263.633] renpy: Load screen analysis took 394 ms
+[  264.655] renpy: Analyze screens took 1026 ms
+[  265.640] renpy: Save screen analysis took 981 ms
+[  266.865] renpy: Save pyanalysis took 1227 ms
+[  267.534] mem: heap in use 104.2 MiB (arena 106.2 of 170.0 MiB) | large blocks 3, 52.1 MiB (peak 60.2, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 31.0 MiB | VitaGL free: vram 78.4 MiB, ram 31.5 MiB | GIL switches 4/s
+[  268.356] renpy: Save bytecode took 1488 ms
+[  268.779] renpy: Running _start took 430 ms
+[  275.158] thread: created 'SDLAudioP1' prio 0x0 stack 64 KiB affinity 0x0 by 'RPVT00001' -> 0x403e0375
+[  275.176] audio: SDL_OpenAudio 48000 Hz, 2 channels, 2048-sample buffers (42 ms) -> 0
+[  275.185] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x4064025d
+[  275.225] renpy: Interface start took 6439 ms
+[  275.256] renpy: Initializing gles2 renderer:
+[  275.282] renpy: primary display bounds: (0, 0, 960, 544)
+[  275.297] renpy: swap interval: 1 frames
+[  275.320] renpy: Windowed mode.
+[  275.333] glbridge: SDL_CreateWindow requested 786x442, created 960x544, flags=0x0000202a (OPENGL stripped, served by VitaGL) -> 0x832dd718
+[  275.341] glbridge: SDL_GL_CreateContext -> VitaGL context, drawable 960x544
+[  275.368] renpy: UGUU couldn't find b'glBeginTransformFeedback': b'VitaGL does not provide glBeginTransformFeedbackNV'
+[  275.385] renpy: UGUU couldn't find b'glBlendColor': b'VitaGL does not provide glBlendColorEXT'
+[  275.408] renpy: UGUU couldn't find b'glClearBufferfi': b'VitaGL does not provide glClearBufferfi'
+[  275.428] renpy: UGUU couldn't find b'glClearBufferfv': b'VitaGL does not provide glClearBufferfv'
+[  275.450] renpy: UGUU couldn't find b'glClearBufferiv': b'VitaGL does not provide glClearBufferiv'
+[  275.509] renpy: UGUU couldn't find b'glClearBufferuiv': b'VitaGL does not provide glClearBufferuiv'
+[  275.531] renpy: UGUU couldn't find b'glCompressedTexImage3D': b'VitaGL does not provide glCompressedTexImage3DARB'
+[  275.556] renpy: UGUU couldn't find b'glCompressedTexSubImage2D': b'VitaGL does not provide glCompressedTexSubImage2DARB'
+[  275.578] renpy: UGUU couldn't find b'glCompressedTexSubImage3D': b'VitaGL does not provide glCompressedTexSubImage3DARB'
+[  275.600] renpy: UGUU couldn't find b'glCopyTexSubImage3D': b'VitaGL does not provide glCopyTexSubImage3DEXT'
+[  275.623] renpy: UGUU couldn't find b'glDetachShader': b'VitaGL does not provide glDetachShader'
+[  275.638] renpy: UGUU couldn't find b'glDrawBuffers': b'VitaGL does not provide glDrawBuffersEXT'
+[  275.656] renpy: UGUU couldn't find b'glEndTransformFeedback': b'VitaGL does not provide glEndTransformFeedbackNV'
+[  275.681] renpy: UGUU couldn't find b'glFramebufferTextureLayer': b'VitaGL does not provide glFramebufferTextureLayerEXT'
+[  275.700] renpy: UGUU couldn't find b'glGetBufferPointerv': b'VitaGL does not provide glGetBufferPointervOES'
+[  275.722] renpy: UGUU couldn't find b'glGetFragDataLocation': b'VitaGL does not provide glGetFragDataLocationEXT'
+[  275.740] renpy: UGUU couldn't find b'glGetIntegeri_v': b'VitaGL does not provide glGetIntegerIndexedvEXT'
+[  275.762] renpy: UGUU couldn't find b'glGetQueryiv': b'VitaGL does not provide glGetQueryivARB'
+[  275.780] renpy: UGUU couldn't find b'glGetRenderbufferParameteriv': b'VitaGL does not provide glGetRenderbufferParameterivEXT'
+[  275.805] renpy: UGUU couldn't find b'glGetTexParameterfv': b'VitaGL does not provide glGetTexParameterfv'
+[  275.823] renpy: UGUU couldn't find b'glGetTexParameteriv': b'VitaGL does not provide glGetTexParameteriv'
+[  275.845] renpy: UGUU couldn't find b'glGetTransformFeedbackVarying': b'VitaGL does not provide glGetTransformFeedbackVaryingEXT'
+[  275.863] renpy: UGUU couldn't find b'glGetUniformfv': b'VitaGL does not provide glGetUniformfvARB'
+[  275.885] renpy: UGUU couldn't find b'glGetUniformiv': b'VitaGL does not provide glGetUniformivARB'
+[  275.903] renpy: UGUU couldn't find b'glGetUniformuiv': b'VitaGL does not provide glGetUniformuivEXT'
+[  275.928] renpy: UGUU couldn't find b'glGetVertexAttribIiv': b'VitaGL does not provide glGetVertexAttribIivEXT'
+[  275.946] renpy: UGUU couldn't find b'glGetVertexAttribIuiv': b'VitaGL does not provide glGetVertexAttribIuivEXT'
+[  275.968] renpy: UGUU couldn't find b'glIsBuffer': b'VitaGL does not provide glIsBufferARB'
+[  275.986] renpy: UGUU couldn't find b'glIsQuery': b'VitaGL does not provide glIsQueryARB'
+[  276.008] renpy: UGUU couldn't find b'glIsShader': b'VitaGL does not provide glIsShader'
+[  276.026] renpy: UGUU couldn't find b'glIsVertexArray': b'VitaGL does not provide glIsVertexArrayOES'
+[  276.051] renpy: UGUU couldn't find b'glRenderbufferStorageMultisample': b'VitaGL does not provide glRenderbufferStorageMultisampleNV'
+[  276.069] renpy: UGUU couldn't find b'glSampleCoverage': b'VitaGL does not provide glSampleCoverageARB'
+[  276.091] renpy: UGUU couldn't find b'glTexImage3D': b'VitaGL does not provide glTexImage3DEXT'
+[  276.110] renpy: UGUU couldn't find b'glTexParameterfv': b'VitaGL does not provide glTexParameterfv'
+[  276.132] renpy: UGUU couldn't find b'glTexSubImage3D': b'VitaGL does not provide glTexSubImage3DEXT'
+[  276.155] renpy: UGUU couldn't find b'glTransformFeedbackVaryings': b'VitaGL does not provide glTransformFeedbackVaryingsEXT'
+[  276.178] renpy: UGUU couldn't find b'glUniform1ui': b'VitaGL does not provide glUniform1uiEXT'
+[  276.200] renpy: UGUU couldn't find b'glUniform1uiv': b'VitaGL does not provide glUniform1uivEXT'
+[  276.224] renpy: UGUU couldn't find b'glUniform2ui': b'VitaGL does not provide glUniform2uiEXT'
+[  276.251] renpy: UGUU couldn't find b'glUniform2uiv': b'VitaGL does not provide glUniform2uivEXT'
+[  276.269] renpy: UGUU couldn't find b'glUniform3ui': b'VitaGL does not provide glUniform3uiEXT'
+[  276.290] renpy: UGUU couldn't find b'glUniform3uiv': b'VitaGL does not provide glUniform3uivEXT'
+[  276.307] renpy: UGUU couldn't find b'glUniform4ui': b'VitaGL does not provide glUniform4uiEXT'
+[  276.330] renpy: UGUU couldn't find b'glUniform4uiv': b'VitaGL does not provide glUniform4uivEXT'
+[  276.349] renpy: UGUU couldn't find b'glUniformMatrix2x3fv': b'VitaGL does not provide glUniformMatrix2x3fvNV'
+[  276.371] renpy: UGUU couldn't find b'glUniformMatrix2x4fv': b'VitaGL does not provide glUniformMatrix2x4fvNV'
+[  276.397] renpy: UGUU couldn't find b'glUniformMatrix3x2fv': b'VitaGL does not provide glUniformMatrix3x2fvNV'
+[  276.415] renpy: UGUU couldn't find b'glUniformMatrix3x4fv': b'VitaGL does not provide glUniformMatrix3x4fvNV'
+[  276.435] renpy: UGUU couldn't find b'glUniformMatrix4x2fv': b'VitaGL does not provide glUniformMatrix4x2fvNV'
+[  276.456] renpy: UGUU couldn't find b'glUniformMatrix4x3fv': b'VitaGL does not provide glUniformMatrix4x3fvNV'
+[  276.478] renpy: UGUU couldn't find b'glValidateProgram': b'VitaGL does not provide glValidateProgramARB'
+[  276.501] renpy: UGUU couldn't find b'glVertexAttribI4i': b'VitaGL does not provide glVertexAttribI4iEXT'
+[  276.524] renpy: UGUU couldn't find b'glVertexAttribI4iv': b'VitaGL does not provide glVertexAttribI4ivEXT'
+[  276.548] renpy: UGUU couldn't find b'glVertexAttribI4ui': b'VitaGL does not provide glVertexAttribI4uiEXT'
+[  276.565] renpy: UGUU couldn't find b'glVertexAttribI4uiv': b'VitaGL does not provide glVertexAttribI4uivEXT'
+[  276.621] renpy: UGUU couldn't find b'glVertexAttribIPointer': b'VitaGL does not provide glVertexAttribIPointerEXT'
+[  276.640] renpy: Vendor: 'Rinnegatamante'
+[  276.663] renpy: Renderer: 'SGX543MP4+'
+[  276.691] renpy: Version: 'OpenGL ES 2.0 VitaGL'
+[  276.708] renpy: Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (255, 65280, 16711680, 4278190080), 'shifts': (0, 8, 16, 24), 'losses': (0, 0, 0, 0), 'current_w': 960, 'current_h': 544, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+[  276.730] renpy: Screen sizes: virtual=(1920, 1080) physical=(960, 544) drawable=(960, 544)
+[  276.748] renpy: Maximum texture size: 2048x2048
+[  276.789] glbridge: colour renderbuffer 0x82c0f858 2048x2048 (format 0x8058) served by texture 1
+[  276.797] glbridge: depth renderbuffer 2048x2048 (format 0x81a6) not allocated: Ren'Py's 2D drawing does not use depth (3D stage gl_depth unsupported, D-045)
+[  276.811] glbridge: colour renderbuffer 0x82c0f85a 1x1 (format 0x8058) served by texture 2
+[  276.835] renpy: Could not open 'cache/shaders.txt':
+[  276.872] thread: created 'SDLTimer' prio 0x0 stack 64 KiB affinity 0x0 by 'RPVT00001' -> 0x402304e7
+[  276.953] renpy: controller: '000098d550535669746120436f6e7400' 'PSVita Controller' 1
+[  276.970] files: 75 entries of the game could not be read from the memory card
+[  277.000] movies: 7 converted movies replace their originals (ux0:data/RenPy-Vita/cache/WaniGame-1.10.2-DEMO-steam)
+[  277.013] overlay: installed (Select opens the RenPy-Vita menu; Triangle opens the keyboard for text inputs)
+[  277.554] io: thread RPVT00001: 64 reads (2908 KiB), 7 seeks, 429 ms reading, longest 34 ms
+[  278.565] io: thread RPVT00001: 40 reads (1811 KiB), 1 seeks, 290 ms reading, longest 35 ms
+[  278.786] overlay: warmed up in 1757 ms (fonts, glyphs, corner images)
+[  282.587] mem: heap in use 108.0 MiB (arena 108.7 of 170.0 MiB) | large blocks 2, 48.1 MiB (peak 60.2, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 34.0 MiB | VitaGL free: vram 62.4 MiB, ram 31.5 MiB | GIL switches 35/s
+[  285.743] stall: vitagl: source/textures.c:464: _glTexParameteri set GL_INVALID_ENUM (pname: 0x813D) (x1) [thread RPVT00001]
+[  285.785] stall: vitagl: source/textures.c:464: _glTexParameteri set GL_INVALID_ENUM (pname: 0x813D) (x2) [thread RPVT00001]
+[  285.813] audio: opening audio/music/mus_startup.ogg
+[  285.813] audio: decoder threads run at priority 0xa1, below the main thread's 0xa0 (7bn): ok
+[  295.515] glbridge: 299 frames in 10.2 s (29.4 fps), longest frame 461 ms, 1 texture uploads
+[  297.083] audio: opening <loop 61.931333>audio//music//mus_titlescreen.ogg
+[  297.528] stall: vitagl: source/textures.c:464: _glTexParameteri set GL_INVALID_ENUM (pname: 0x813D) (x3) [thread RPVT00001]
+[  297.540] glbridge: pixel-unpack buffers emulated in RAM (VitaGL has none); first glTexImage2D 96x32
+[  297.551] glbridge: repacking glTexImage2D rows (row length 100 px, alignment 4) for VitaGL; first 96x32
+[  297.626] mem: heap in use 112.2 MiB (arena 112.6 of 170.0 MiB) | large blocks 2, 48.1 MiB (peak 64.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 33.0 MiB | VitaGL free: vram 42.8 MiB, ram 31.5 MiB | GIL switches 45/s
+[  297.640] io: thread RPVT00001: 34 reads (1610 KiB), 3 seeks, 307 ms reading, longest 32 ms
+[  299.649] io: thread RPVT00001: 54 reads (12241 KiB), 0 seeks, 900 ms reading, longest 368 ms
+[  299.661] freeze: no frame for 3.0 s; threads (status prio cpu/last wait-type/id, CPU ms in the last second | calls in the last second):
+[  299.676] freeze:   RPVT00001                    RUN     0x0a0 cpu 1/1 wait 0x0/0xffffffff  542 ms
+[  299.691] freeze:   vitaGL Garbage Collector     WAIT    0x0a0 cpu -1/1 wait 0x20/0x4001012b    0 ms
+[  299.707] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x20/0x403804ab   40 ms
+[  299.716] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x1/0xffffffff    0 ms
+[  299.725] freeze:   renpyvita_hangwatch          RUN     0x040 cpu 2/2 wait 0x0/0xffffffff    6 ms
+[  299.737] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x402e04a9   43 ms
+[  299.749] freeze:   SDLAudioP1                   WAIT    0x040 cpu -1/0 wait 0x10/0x88f2559    9 ms
+[  299.763] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x403a04ad   44 ms
+[  299.777] freeze:   pthread                      WAIT    0x0a1 cpu -1/2 wait 0x20/0x406e0323   54 ms
+[  299.792] freeze:   SDLTimer                     WAIT    0x0a0 cpu -1/1 wait 0x20/0x40280495    0 ms
+[  299.808] freeze:   decode: audio/music/mus_startup SUSPEND 0x09f cpu -1/2 wait 0x0/0xffffffff    0 ms
+[  299.817] freeze:   decode: <loop 61.931333>audio// WAIT    0x0a1 cpu -1/1 wait 0x20/0x402803ef    0 ms
+[  300.827] io: thread RPVT00001: 95 reads (2359 KiB), 2 seeks, 480 ms reading, longest 86 ms
+[  301.690] audio: opening <loop 61.931333>audio//music//mus_titlescreen.ogg
+[  305.961] glbridge: 91 frames in 10.4 s (8.7 fps), longest frame 5023 ms, 27 texture uploads
+[  307.777] input: mouse button 1 down at (141, 173) (from touch)
+[  307.869] input: mouse button 1 up at (141, 173) (from touch)
+[  307.924] renpy: 270 script files skipped.
+[  311.852] freeze: no frame for 4.0 s; threads (status prio cpu/last wait-type/id, CPU ms in the last second | calls in the last second):
+[  311.869] freeze:   RPVT00001                    RUN     0x0a0 cpu 2/2 wait 0x0/0xffffffff  984 ms
+[  311.875] freeze:   vitaGL Garbage Collector     WAIT    0x0a0 cpu -1/2 wait 0x20/0x4001012b    0 ms
+[  311.881] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x403804ab   38 ms
+[  311.888] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x1/0xffffffff    0 ms
+[  311.897] freeze:   renpyvita_hangwatch          RUN     0x040 cpu 2/2 wait 0x0/0xffffffff    6 ms
+[  311.907] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x405b02ab   40 ms
+[  311.918] freeze:   SDLAudioP1                   WAIT    0x040 cpu -1/1 wait 0x10/0x88f2559   30 ms
+[  311.930] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x404c0489   41 ms
+[  311.944] freeze:   pthread                      WAIT    0x0a1 cpu -1/0 wait 0x20/0x401101cd   49 ms
+[  311.950] freeze:   SDLTimer                     WAIT    0x0a0 cpu -1/1 wait 0x20/0x40280495    0 ms
+[  311.956] freeze:   decode: <loop 61.931333>audio// WAIT    0x0a1 cpu -1/0 wait 0x20/0x402803ef   50 ms | read 52x 12ms, send 52x 39ms, recv 104x 0ms, resample 52x 2ms, condwait 26x 1052ms
+[  311.963] freeze:   decode: <loop 61.931333>audio// WAIT    0x0a1 cpu -1/0 wait 0x20/0x40720323    0 ms
+[  312.974] mem: heap in use 107.4 MiB (arena 115.1 of 170.0 MiB) | large blocks 2, 48.1 MiB (peak 74.9, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 33.0 MiB | VitaGL free: vram 24.1 MiB, ram 31.5 MiB | GIL switches 37/s
+[  316.990] io: thread RPVT00001: 58 reads (1895 KiB), 8 seeks, 380 ms reading, longest 32 ms
+[  317.007] freeze: no frame for 9.1 s; threads (status prio cpu/last wait-type/id, CPU ms in the last second | calls in the last second):
+[  317.013] freeze:   RPVT00001                    RUN     0x0a0 cpu 2/2 wait 0x0/0xffffffff  724 ms
+[  317.021] freeze:   vitaGL Garbage Collector     WAIT    0x0a0 cpu -1/2 wait 0x20/0x4001012b    0 ms
+[  317.030] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x20/0x40740363   40 ms
+[  317.041] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x1/0xffffffff    0 ms
+[  317.056] freeze:   renpyvita_hangwatch          RUN     0x040 cpu 1/1 wait 0x0/0xffffffff    8 ms
+[  317.072] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x404b04d7   43 ms
+[  317.078] freeze:   SDLAudioP1                   WAIT    0x040 cpu -1/0 wait 0x10/0x88f2559   32 ms
+[  317.085] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x20/0x40520349   43 ms
+[  317.094] freeze:   pthread                      WAIT    0x0a1 cpu -1/1 wait 0x1/0xffffffff   53 ms
+[  317.105] freeze:   SDLTimer                     RUN     0x0a0 cpu 2/2 wait 0x0/0xffffffff    0 ms
+[  317.117] freeze:   decode: <loop 61.931333>audio// READY   0x0a1 cpu 32767/2 wait 0x0/0xffffffff   49 ms | read 53x 3ms, send 52x 42ms, recv 104x 0ms, resample 52x 2ms, condwait 27x 1099ms
+[  317.130] freeze:   decode: <loop 61.931333>audio// WAIT    0x0a1 cpu -1/0 wait 0x20/0x40720323    0 ms
+[  318.145] io: thread RPVT00001: 17 reads (6113 KiB), 2 seeks, 476 ms reading, longest 365 ms
+[  319.237] io: thread RPVT00001: 143 reads (3301 KiB), 2 seeks, 502 ms reading, longest 87 ms
+[  322.200] glbridge: 109 frames in 16.2 s (6.7 fps), longest frame 14335 ms, 37 texture uploads
+[  322.261] movies: playing the converted copy of images/animations/logo/anim_logo1.webm
+[  322.273] audio: opening /images/animations/logo/anim_logo1.webm
+[  322.290] movies: playing the converted copy of images/animations/logo/anim_logomask.webm
+[  322.347] audio: opening /images/animations/logo/anim_logomask.webm
+[  322.348] video: hardware H.264 decoder module not loaded (0x805a1000); software decoding
+[  322.425] video: decoding h264 604x544 yuv420p with 1 decoder thread
+[  322.469] video: decoding h264 604x544 yuv420p with 1 decoder thread
+[  325.334] stall: audio: 234 callbacks, 0 late (gap > 85 ms, worst 67 ms), 1 slow (worst 66 ms) [thread SDLAudioP1]
+[  328.265] mem: heap in use 123.1 MiB (arena 145.2 of 170.0 MiB) | large blocks 5, 61.1 MiB (peak 77.0, 0 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 20.0 MiB | VitaGL free: vram 28.2 MiB, ram 11.2 MiB | GIL switches 35/s
+[  329.280] video: last 10.0 s: decoded 10 frames (1.0/s, 27.9 ms each), shown 10 (RGBA conversion 16.5 ms each), dropped late 0; movie clock advanced 10.03 s
+[  329.347] input: mouse button 1 down at (185, 49) (from touch)
+[  329.432] input: mouse button 1 up at (185, 49) (from touch)
+[  329.481] audio: opening audio/ui/snd_ui_click.wav
+[  331.625] audio: opening audio/ambient/amb_metro_loop.ogg
+[  331.679] audio: opening audio/ambient/amb_metro_loop.ogg
+[  332.209] glbridge: 287 frames in 10.0 s (28.7 fps), longest frame 2211 ms, 22 texture uploads
+[  334.293] busy: pthread used 1388 ms of CPU in the last second (prio 0x9f, cpu 0/0)
+[  337.439] input: mouse button 1 down at (651, 199) (from touch)
+[  337.515] input: mouse button 1 up at (651, 199) (from touch)
+[  338.056] input: mouse button 1 down at (757, 177) (from touch)
+[  338.144] input: mouse button 1 up at (757, 177) (from touch)
+[  338.907] input: mouse button 1 down at (789, 158) (from touch)
+[  338.995] input: mouse button 1 up at (789, 158) (from touch)
+[  340.474] input: mouse button 1 down at (792, 168) (from touch)
+[  340.559] input: mouse button 1 up at (792, 168) (from touch)
+[  341.193] input: mouse button 1 down at (790, 168) (from touch)
+[  341.317] busy: pthread used 869 ms of CPU in the last second (prio 0x9f, cpu -1/0)
+[  341.325] input: mouse button 1 up at (789, 168) (from touch)
+[  341.961] input: mouse button 1 down at (796, 173) (from touch)
+[  342.078] input: mouse button 1 up at (796, 173) (from touch)
+[  342.221] glbridge: 386 frames in 10.0 s (38.6 fps), longest frame 497 ms, 14 texture uploads
+[  342.461] input: mouse button 1 down at (796, 175) (from touch)
+[  342.593] input: mouse button 1 up at (796, 175) (from touch)
+[  343.371] mem: heap in use 124.3 MiB (arena 145.2 of 170.0 MiB) | large blocks 6, 77.6 MiB (peak 82.2, 21 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 4.0 MiB | VitaGL free: vram 11.5 MiB, ram 25.9 MiB | GIL switches 56/s
+[  344.082] input: mouse button 1 down at (806, 174) (from touch)
+[  344.134] input: mouse button 1 up at (806, 174) (from touch)
+[  344.413] input: mouse button 1 down at (808, 169) (from touch)
+[  344.528] input: mouse button 1 up at (808, 169) (from touch)
+[  344.980] input: mouse button 1 down at (806, 163) (from touch)
+[  345.079] input: mouse button 1 up at (806, 163) (from touch)
+[  347.388] busy: pthread used 654 ms of CPU in the last second (prio 0x9f, cpu 1/1)
+[  349.402] io: thread RPVT00001: 45 reads (3257 KiB), 5 seeks, 356 ms reading, longest 60 ms
+[  352.471] glbridge: 292 frames in 10.2 s (28.5 fps), longest frame 1743 ms, 18 texture uploads
+[  357.619] audio: opening audio/sounds/snd_metro_bump.ogg
+[  358.432] mem: heap in use 128.1 MiB (arena 145.2 of 170.0 MiB) | large blocks 6, 77.6 MiB (peak 82.2, 49 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 4.0 MiB | VitaGL free: vram 3.0 MiB, ram 31.5 MiB | GIL switches 52/s
+[  360.712] audio: opening audio/sounds/snd_metro_beep.ogg
+[  361.099] audio: opening audio/sounds/snd_metro_announcer1.ogg
+[  362.893] glbridge: 191 frames in 10.4 s (18.3 fps), longest frame 1470 ms, 17 texture uploads
+[  367.459] freeze: no frame for 3.6 s; threads (status prio cpu/last wait-type/id, CPU ms in the last second | calls in the last second):
+[  367.471] freeze:   RPVT00001                    RUN     0x0a0 cpu 2/2 wait 0x0/0xffffffff  973 ms
+[  367.483] freeze:   vitaGL Garbage Collector     WAIT    0x0a0 cpu -1/1 wait 0x20/0x4001012b    0 ms
+[  367.500] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x40810457   39 ms
+[  367.506] freeze:   pthread                      WAIT    0x09f cpu -1/1 wait 0x1/0xffffffff    0 ms
+[  367.513] freeze:   renpyvita_hangwatch          RUN     0x040 cpu 1/1 wait 0x0/0xffffffff    8 ms
+[  367.524] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x40f602d5   42 ms
+[  367.536] freeze:   SDLAudioP1                   WAIT    0x040 cpu -1/1 wait 0x10/0x88f2559   35 ms
+[  367.553] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x20/0x40e50321   53 ms
+[  367.560] freeze:   pthread                      WAIT    0x0a1 cpu -1/0 wait 0x20/0x404d04b3   54 ms
+[  367.568] freeze:   SDLTimer                     WAIT    0x0a0 cpu -1/0 wait 0x20/0x40280495    1 ms
+[  367.580] freeze:   decode: audio/ambient/amb_metro WAIT    0x0a1 cpu -1/2 wait 0x20/0x406704df  106 ms | read 49x 5ms, send 49x 49ms, recv 98x 1ms, resample 49x 54ms, condwait 27x 1038ms
+[  367.592] freeze:   decode: audio/sounds/snd_metro_ SUSPEND 0x0a1 cpu -1/2 wait 0x0/0xffffffff    0 ms
+[  367.605] freeze:   decode: audio/ambient/amb_metro WAIT    0x0a1 cpu -1/0 wait 0x20/0x40860377    0 ms
+[  367.611] freeze:   decode: audio/sounds/snd_metro_ SUSPEND 0x0a1 cpu -1/2 wait 0x0/0xffffffff    0 ms
+[  369.725] audio: opening audio/sounds/snd_metro_bump.ogg
+[  372.913] glbridge: 188 frames in 10.0 s (18.8 fps), longest frame 5772 ms, 9 texture uploads
+[  373.619] audio: opening audio/sounds/snd_metro_bump.ogg
+[  373.629] mem: heap in use 123.7 MiB (arena 153.4 of 170.0 MiB) | large blocks 5, 61.1 MiB (peak 83.0, 62 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 20.0 MiB | VitaGL free: vram 2.1 MiB, ram 6.9 MiB | GIL switches 31/s
+[  381.123] audio: opening audio/ambient/amb_metro_loop.ogg
+[  381.191] audio: opening audio/sounds/snd_metro_beep.ogg
+[  381.594] audio: opening audio/sounds/snd_metro_bump.ogg
+[  382.135] audio: opening audio/sounds/snd_metro_announcer2.ogg
+[  382.931] glbridge: 416 frames in 10.0 s (41.5 fps), longest frame 431 ms, 6 texture uploads
+[  388.661] mem: heap in use 123.6 MiB (arena 153.4 of 170.0 MiB) | large blocks 5, 61.1 MiB (peak 83.0, 62 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 20.0 MiB | VitaGL free: vram 2.2 MiB, ram 6.9 MiB | GIL switches 54/s
+[  389.599] audio: opening audio/sounds/snd_metro_bump.ogg
+[  392.433] audio: opening audio/sounds/snd_metro_bump.ogg
+[  392.932] glbridge: 364 frames in 10.0 s (36.4 fps), longest frame 776 ms, 14 texture uploads
+[  397.630] audio: opening audio/sounds/snd_metro_bump.ogg
+[  399.111] audio: opening audio/sounds/snd_metro_beep.ogg
+[  400.190] audio: opening audio/sounds/snd_metro_announcer3.ogg
+[  402.946] glbridge: 404 frames in 10.0 s (40.3 fps), longest frame 344 ms, 9 texture uploads
+[  403.693] mem: heap in use 123.9 MiB (arena 153.4 of 170.0 MiB) | large blocks 5, 61.1 MiB (peak 83.0, 62 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 20.0 MiB | VitaGL free: vram 2.3 MiB, ram 6.9 MiB | GIL switches 57/s
+[  405.627] audio: opening audio/sounds/snd_metro_bump.ogg
+[  413.014] glbridge: 332 frames in 10.1 s (33.0 fps), longest frame 474 ms, 13 texture uploads
+[  418.726] mem: heap in use 124.0 MiB (arena 153.4 of 170.0 MiB) | large blocks 7, 72.9 MiB (peak 83.0, 62 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 9.0 MiB | VitaGL free: vram 37.1 MiB, ram 6.9 MiB | GIL switches 51/s
+[  419.737] busy: pthread used 1199 ms of CPU in the last second (prio 0x9f, cpu -1/1)
+[  421.574] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x410a049d
+[  423.022] glbridge: 390 frames in 10.0 s (39.0 fps), longest frame 393 ms, 16 texture uploads
+[  430.409] audio: opening audio/ambient/amb_metro_loop.ogg
+[  431.687] audio: opening audio/ambient/amb_metro_stop.ogg
+[  431.751] audio: opening audio/ui/snd_ui_click.wav
+[  431.770] audio: opening audio/ambient/amb_crowd_far_loop.ogg
+[  431.814] audio: opening audio/ambient/amb_crowd_far_loop.ogg
+[  433.030] glbridge: 351 frames in 10.0 s (35.1 fps), longest frame 212 ms, 2 texture uploads
+[  433.768] mem: heap in use 125.7 MiB (arena 153.4 of 170.0 MiB) | large blocks 5, 61.1 MiB (peak 83.0, 64 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 20.0 MiB | VitaGL free: vram 24.9 MiB, ram 6.9 MiB | GIL switches 63/s
+[  443.042] glbridge: 448 frames in 10.0 s (44.7 fps), longest frame 286 ms, 7 texture uploads
+[  443.447] audio: opening audio/ambient/amb_outdoor_nature_loop.ogg
+[  443.491] audio: opening audio/ambient/amb_outdoor_nature_loop.ogg
+[  448.834] mem: heap in use 125.4 MiB (arena 153.4 of 170.0 MiB) | large blocks 5, 61.1 MiB (peak 83.0, 64 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 20.0 MiB | VitaGL free: vram 25.0 MiB, ram 6.9 MiB | GIL switches 49/s
+[  453.052] glbridge: 436 frames in 10.0 s (43.6 fps), longest frame 274 ms, 8 texture uploads
+[  463.125] glbridge: 475 frames in 10.1 s (47.2 fps), longest frame 271 ms, 10 texture uploads
+[  463.873] mem: heap in use 126.0 MiB (arena 153.4 of 170.0 MiB) | large blocks 6, 67.0 MiB (peak 83.0, 64 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 14.0 MiB | VitaGL free: vram 24.9 MiB, ram 6.9 MiB | GIL switches 54/s
+[  464.888] busy: pthread used 826 ms of CPU in the last second (prio 0x9f, cpu -1/2)
+[  470.648] audio: opening <loop 96.052641>audio//music//mus_school2.ogg
+[  470.700] audio: opening <loop 96.052641>audio//music//mus_school2.ogg
+[  470.718] movies: playing the converted copy of images/animations/anim_incointro.webm
+[  470.752] audio: opening /images/animations/anim_incointro.webm
+[  471.027] video: decoding h264 960x540 yuv420p with 1 decoder thread
+[  471.914] busy: decode: /images/animations/anim used 790 ms of CPU in the last second (prio 0xa1, cpu 2/2) | read 20x 0ms, send 20x 590ms, recv 20x 0ms, condwait 3x 160ms
+[  473.139] glbridge: 349 frames in 10.0 s (34.9 fps), longest frame 472 ms, 13 texture uploads
+[  475.929] io: thread decode: /images/animations/anim: 2 reads (128 KiB), 0 seeks, 347 ms reading, longest 341 ms
+[  475.944] io: thread pthread: 3 reads (4750 KiB), 1 seeks, 420 ms reading, longest 409 ms
+[  476.959] busy: decode: /images/animations/anim used 946 ms of CPU in the last second (prio 0xa1, cpu 0/0) | read 17x 11ms, send 17x 790ms, recv 17x 0ms
+[  478.976] mem: heap in use 131.6 MiB (arena 153.4 of 170.0 MiB) | large blocks 5, 61.1 MiB (peak 83.0, 67 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 20.0 MiB | VitaGL free: vram 18.8 MiB, ram 6.9 MiB | GIL switches 48/s
+[  479.989] video: last 10.1 s: decoded 171 frames (17.0/s, 31.9 ms each), shown 171 (RGBA conversion 9.6 ms each), dropped late 0; movie clock advanced 10.08 s
+[  483.161] glbridge: 458 frames in 10.0 s (45.7 fps), longest frame 264 ms, 10 texture uploads
+[  493.176] glbridge: 469 frames in 10.0 s (46.8 fps), longest frame 270 ms, 9 texture uploads
+[  494.019] mem: heap in use 124.3 MiB (arena 153.4 of 170.0 MiB) | large blocks 5, 61.1 MiB (peak 83.0, 67 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 20.0 MiB | VitaGL free: vram 26.6 MiB, ram 6.9 MiB | GIL switches 50/s
+[  501.037] io: thread RPVT00001: 10 reads (14259 KiB), 3 seeks, 1233 ms reading, longest 402 ms
+[  503.059] io: thread RPVT00001: 4 reads (4766 KiB), 2 seeks, 406 ms reading, longest 399 ms
+[  503.307] glbridge: 327 frames in 10.1 s (32.3 fps), longest frame 1788 ms, 10 texture uploads
+[  504.256] io: thread decode: <loop 96.052641>audio//: 1 reads (64 KiB), 0 seeks, 367 ms reading, longest 367 ms
+[  504.264] io: thread RPVT00001: 6 reads (9500 KiB), 2 seeks, 807 ms reading, longest 398 ms
+[  505.274] io: thread RPVT00001: 4 reads (4766 KiB), 2 seeks, 408 ms reading, longest 401 ms
+[  508.469] io: thread RPVT00001: 5 reads (9484 KiB), 1 seeks, 803 ms reading, longest 401 ms
+[  509.482] mem: heap in use 124.4 MiB (arena 153.4 of 170.0 MiB) | large blocks 5, 61.1 MiB (peak 83.0, 80 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 20.0 MiB | VitaGL free: vram 25.8 MiB, ram 6.9 MiB | GIL switches 39/s
+[  510.495] busy: pthread used 731 ms of CPU in the last second (prio 0x9f, cpu 1/1)
+[  511.515] io: thread RPVT00001: 6 reads (9500 KiB), 2 seeks, 807 ms reading, longest 401 ms
+[  512.526] io: thread RPVT00001: 4 reads (4766 KiB), 2 seeks, 410 ms reading, longest 402 ms
+[  513.438] glbridge: 185 frames in 10.1 s (18.3 fps), longest frame 1569 ms, 11 texture uploads
+[  513.763] io: thread RPVT00001: 10 reads (6262 KiB), 4 seeks, 570 ms reading, longest 399 ms
+[  514.965] io: thread RPVT00001: 4 reads (4766 KiB), 2 seeks, 410 ms reading, longest 404 ms
+[  516.273] io: thread RPVT00001: 3 reads (4750 KiB), 1 seeks, 402 ms reading, longest 399 ms
+[  518.286] busy: pthread used 693 ms of CPU in the last second (prio 0x9f, cpu 0/0)
+[  520.684] stall: vitagl: source/textures.c:464: _glTexParameteri set GL_INVALID_ENUM (pname: 0x813D) (x1000) [thread RPVT00001]
+[  523.600] glbridge: 295 frames in 10.2 s (29.0 fps), longest frame 1075 ms, 12 texture uploads
+[  525.311] mem: heap in use 116.3 MiB (arena 143.9 of 170.0 MiB) | large blocks 5, 61.1 MiB (peak 83.0, 93 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 20.0 MiB | VitaGL free: vram 12.1 MiB, ram 12.7 MiB | GIL switches 42/s
+[  533.727] glbridge: 193 frames in 10.1 s (19.1 fps), longest frame 208 ms, 0 texture uploads
+[  540.347] mem: heap in use 116.3 MiB (arena 143.9 of 170.0 MiB) | large blocks 5, 61.1 MiB (peak 83.0, 93 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 20.0 MiB | VitaGL free: vram 12.1 MiB, ram 12.7 MiB | GIL switches 42/s
+[  543.856] glbridge: 229 frames in 10.1 s (22.6 fps), longest frame 206 ms, 0 texture uploads
+[  553.980] glbridge: 169 frames in 10.1 s (16.7 fps), longest frame 206 ms, 0 texture uploads
+[  555.379] mem: heap in use 116.3 MiB (arena 143.9 of 170.0 MiB) | large blocks 5, 61.1 MiB (peak 83.0, 93 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 20.0 MiB | VitaGL free: vram 12.1 MiB, ram 12.7 MiB | GIL switches 42/s
+[  564.089] glbridge: 168 frames in 10.1 s (16.6 fps), longest frame 208 ms, 0 texture uploads
+[  570.410] mem: heap in use 116.4 MiB (arena 143.9 of 170.0 MiB) | large blocks 5, 61.1 MiB (peak 83.0, 93 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 20.0 MiB | VitaGL free: vram 12.1 MiB, ram 12.7 MiB | GIL switches 42/s
+[  574.090] glbridge: 243 frames in 10.0 s (24.3 fps), longest frame 207 ms, 0 texture uploads
+[  584.212] glbridge: 273 frames in 10.1 s (27.0 fps), longest frame 207 ms, 0 texture uploads
+[  585.439] mem: heap in use 116.4 MiB (arena 143.9 of 170.0 MiB) | large blocks 5, 61.1 MiB (peak 83.0, 93 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 20.0 MiB | VitaGL free: vram 12.1 MiB, ram 12.7 MiB | GIL switches 42/s
+[  593.466] io: thread RPVT00001: 3 reads (4750 KiB), 1 seeks, 408 ms reading, longest 405 ms
+[  595.249] renpy: app0:/renpy.zip/renpy/display/pgrender.py:115: UserWarning: Memory leak via Surface in renpy.pygame.
+[  595.271] renpy:   surf = Surface((width + 4, height + 4), 0, sample)  # type:ignore
+[  596.489] io: thread RPVT00001: 2 reads (4734 KiB), 0 seeks, 402 ms reading, longest 402 ms
+[  596.498] freeze: no frame for 4.0 s; threads (status prio cpu/last wait-type/id, CPU ms in the last second | calls in the last second):
+[  596.510] freeze:   RPVT00001                    READY   0x0a0 cpu 32767/0 wait 0x0/0xffffffff  847 ms
+[  596.526] freeze:   vitaGL Garbage Collector     WAIT    0x0a0 cpu -1/1 wait 0x20/0x4001012b    0 ms
+[  596.535] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x416304a7   39 ms
+[  596.546] freeze:   pthread                      RUN     0x09f cpu 0/0 wait 0x0/0xffffffff    0 ms
+[  596.562] freeze:   renpyvita_hangwatch          RUN     0x040 cpu 1/1 wait 0x0/0xffffffff    7 ms
+[  596.570] freeze:   pthread                      READY   0x09f cpu 32767/2 wait 0x0/0xffffffff   41 ms
+[  596.609] freeze:   SDLAudioP1                   WAIT    0x040 cpu -1/0 wait 0x10/0x88f2559   32 ms
+[  596.617] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x100/0x104c3   46 ms
+[  596.633] freeze:   pthread                      READY   0x0a1 cpu 32767/1 wait 0x0/0xffffffff   52 ms
+[  596.654] freeze:   SDLTimer                     WAIT    0x0a0 cpu -1/0 wait 0x20/0x40280495    0 ms
+[  596.668] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/0 wait 0x20/0x412603dd   62 ms | read 99x 13ms, send 99x 48ms, recv 198x 1ms, resample 99x 4ms, condwait 28x 1125ms
+[  596.691] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/1 wait 0x20/0x41710477    0 ms
+[  596.703] freeze:   decode: /images/animations/anim SUSPEND 0x0a1 cpu -1/0 wait 0x0/0xffffffff    0 ms
+[  596.715] freeze:   decode: audio/ambient/amb_outdo SUSPEND 0x0a1 cpu -1/1 wait 0x0/0xffffffff    0 ms
+[  597.909] glbridge: 197 frames in 13.7 s (14.4 fps), longest frame 5367 ms, 0 texture uploads
+[  599.744] io: thread RPVT00001: 2 reads (4734 KiB), 0 seeks, 392 ms reading, longest 392 ms
+[  600.760] mem: heap in use 141.8 MiB (arena 168.6 of 170.0 MiB) | large blocks 6, 79.6 MiB (peak 83.0, 101 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 2.0 MiB | VitaGL free: vram 12.1 MiB, ram 12.7 MiB | GIL switches 24/s
+[  601.771] io: thread RPVT00001: 3 reads (4750 KiB), 1 seeks, 400 ms reading, longest 391 ms
+[  601.785] io: thread decode: <loop 96.052641>audio//: 1 reads (64 KiB), 0 seeks, 363 ms reading, longest 363 ms
+[  601.796] freeze: no frame for 3.7 s; threads (status prio cpu/last wait-type/id, CPU ms in the last second | calls in the last second):
+[  601.804] freeze:   RPVT00001                    RUN     0x0a0 cpu 0/0 wait 0x0/0xffffffff  769 ms
+[  601.819] freeze:   vitaGL Garbage Collector     WAIT    0x0a0 cpu -1/2 wait 0x20/0x4001012b    0 ms
+[  601.827] freeze:   pthread                      WAIT    0x09f cpu -1/1 wait 0x20/0x42a8049d   39 ms
+[  601.837] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x1/0xffffffff    0 ms
+[  601.853] freeze:   renpyvita_hangwatch          RUN     0x040 cpu 1/1 wait 0x0/0xffffffff    9 ms
+[  601.861] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x20/0x4236040d   42 ms
+[  601.872] freeze:   SDLAudioP1                   WAIT    0x040 cpu -1/1 wait 0x10/0x88f2559   33 ms
+[  601.888] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x42c60453   54 ms
+[  601.895] freeze:   pthread                      READY   0x0a1 cpu 32767/0 wait 0x0/0xffffffff   52 ms
+[  601.910] freeze:   SDLTimer                     WAIT    0x0a0 cpu -1/1 wait 0x20/0x40280495    0 ms
+[  601.918] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/0 wait 0x20/0x412603dd   57 ms | read 90x 371ms, send 90x 44ms, recv 180x 1ms, resample 90x 4ms, condwait 19x 728ms
+[  601.929] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/1 wait 0x20/0x41710477    0 ms
+[  601.945] freeze:   decode: /images/animations/anim SUSPEND 0x0a1 cpu -1/0 wait 0x0/0xffffffff    0 ms
+[  601.952] freeze:   decode: audio/ambient/amb_outdo SUSPEND 0x0a1 cpu -1/1 wait 0x0/0xffffffff    0 ms
+[  605.968] io: thread RPVT00001: 32 reads (2013 KiB), 2 seeks, 328 ms reading, longest 31 ms
+[  608.986] io: thread RPVT00001: 2 reads (4734 KiB), 0 seeks, 392 ms reading, longest 392 ms
+[  610.999] io: thread RPVT00001: 3 reads (4750 KiB), 1 seeks, 395 ms reading, longest 392 ms
+[  611.012] freeze: no frame for 3.5 s; threads (status prio cpu/last wait-type/id, CPU ms in the last second | calls in the last second):
+[  611.028] freeze:   RPVT00001                    READY   0x0a0 cpu 32767/1 wait 0x0/0xffffffff  799 ms
+[  611.035] freeze:   vitaGL Garbage Collector     WAIT    0x0a0 cpu -1/1 wait 0x20/0x4001012b    0 ms
+[  611.047] freeze:   pthread                      WAIT    0x09f cpu -1/1 wait 0x20/0x428a04b3   39 ms
+[  611.062] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x1/0xffffffff    0 ms
+[  611.069] freeze:   renpyvita_hangwatch          RUN     0x040 cpu 2/2 wait 0x0/0xffffffff    7 ms
+[  611.084] freeze:   pthread                      WAIT    0x09f cpu -1/1 wait 0x20/0x428603f5   42 ms
+[  611.092] freeze:   SDLAudioP1                   WAIT    0x040 cpu -1/2 wait 0x10/0x88f2559   34 ms
+[  611.103] freeze:   pthread                      WAIT    0x09f cpu -1/1 wait 0x20/0x42c70479   42 ms
+[  611.119] freeze:   pthread                      WAIT    0x0a1 cpu -1/1 wait 0x20/0x43430253   53 ms
+[  611.127] freeze:   SDLTimer                     WAIT    0x0a0 cpu -1/1 wait 0x20/0x40280495    0 ms
+[  611.138] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/1 wait 0x20/0x412603dd   62 ms | read 90x 14ms, send 90x 46ms, recv 180x 1ms, resample 90x 5ms, condwait 27x 1083ms
+[  611.153] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/1 wait 0x20/0x41710477    0 ms
+[  611.161] freeze:   decode: /images/animations/anim SUSPEND 0x0a1 cpu -1/0 wait 0x0/0xffffffff    0 ms
+[  611.175] freeze:   decode: audio/ambient/amb_outdo SUSPEND 0x0a1 cpu -1/1 wait 0x0/0xffffffff    0 ms
+[  612.869] glbridge: 25 frames in 15.0 s (1.7 fps), longest frame 8801 ms, 91 texture uploads
+[  616.191] mem: heap in use 129.6 MiB (arena 143.9 of 170.0 MiB) | large blocks 5, 61.1 MiB (peak 83.0, 111 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 20.0 MiB | VitaGL free: vram 28.5 MiB, ram 4.8 MiB | GIL switches 23/s
+[  619.351] audio: opening audio/ui/snd_ui_back.wav
+[  620.206] io: thread RPVT00001: 3 reads (4750 KiB), 1 seeks, 396 ms reading, longest 393 ms
+[  623.220] io: thread RPVT00001: 2 reads (4734 KiB), 0 seeks, 393 ms reading, longest 393 ms
+[  623.236] freeze: no frame for 3.9 s; threads (status prio cpu/last wait-type/id, CPU ms in the last second | calls in the last second):
+[  623.244] freeze:   RPVT00001                    RUN     0x0a0 cpu 2/2 wait 0x0/0xffffffff  978 ms
+[  623.256] freeze:   vitaGL Garbage Collector     WAIT    0x0a0 cpu -1/1 wait 0x20/0x4001012b    0 ms
+[  623.269] freeze:   pthread                      RUN     0x09f cpu 0/0 wait 0x0/0xffffffff   38 ms
+[  623.280] freeze:   pthread                      WAIT    0x09f cpu -1/1 wait 0x1/0xffffffff    0 ms
+[  623.296] freeze:   renpyvita_hangwatch          RUN     0x040 cpu 0/0 wait 0x0/0xffffffff    8 ms
+[  623.304] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x20/0x400305bb   51 ms
+[  623.320] freeze:   SDLAudioP1                   WAIT    0x040 cpu -1/0 wait 0x10/0x88f2559   31 ms
+[  623.328] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x4003058b   50 ms
+[  623.340] freeze:   pthread                      WAIT    0x0a1 cpu -1/0 wait 0x20/0x40040569   51 ms
+[  623.355] freeze:   SDLTimer                     WAIT    0x0a0 cpu -1/0 wait 0x20/0x40280495    0 ms
+[  623.366] freeze:   decode: audio/ui/snd_ui_back.wa WAIT    0x0a1 cpu -1/0 wait 0x20/0x430d046b    0 ms
+[  623.382] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/1 wait 0x20/0x412603dd   59 ms | read 84x 6ms, send 84x 47ms, recv 168x 1ms, resample 84x 5ms, condwait 27x 1088ms
+[  623.390] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/1 wait 0x20/0x41710477    0 ms
+[  624.726] glbridge: 153 frames in 11.9 s (12.9 fps), longest frame 5423 ms, 22 texture uploads
+[  626.405] io: thread RPVT00001: 3 reads (4750 KiB), 1 seeks, 396 ms reading, longest 392 ms
+[  628.421] io: thread RPVT00001: 3 reads (4750 KiB), 1 seeks, 397 ms reading, longest 393 ms
+[  628.431] freeze: no frame for 3.0 s; threads (status prio cpu/last wait-type/id, CPU ms in the last second | calls in the last second):
+[  628.445] freeze:   RPVT00001                    RUN     0x0a0 cpu 1/1 wait 0x0/0xffffffff  766 ms
+[  628.453] freeze:   vitaGL Garbage Collector     WAIT    0x0a0 cpu -1/2 wait 0x20/0x4001012b    0 ms
+[  628.465] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x20/0x4005055d   39 ms
+[  628.480] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x1/0xffffffff    0 ms
+[  628.488] freeze:   renpyvita_hangwatch          RUN     0x040 cpu 2/2 wait 0x0/0xffffffff    7 ms
+[  628.504] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x20/0x400705fb   51 ms
+[  628.512] freeze:   SDLAudioP1                   WAIT    0x040 cpu -1/0 wait 0x10/0x88f2559   33 ms
+[  628.524] freeze:   pthread                      WAIT    0x09f cpu -1/1 wait 0x20/0x400705c1   42 ms
+[  628.537] freeze:   pthread                      WAIT    0x0a1 cpu -1/1 wait 0x20/0x400805b1   53 ms
+[  628.549] freeze:   SDLTimer                     WAIT    0x0a0 cpu -1/0 wait 0x20/0x40280495    0 ms
+[  628.564] freeze:   decode: audio/ui/snd_ui_back.wa SUSPEND 0x0a1 cpu -1/0 wait 0x0/0xffffffff    0 ms
+[  628.572] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/2 wait 0x20/0x412603dd   63 ms | read 81x 12ms, send 81x 48ms, recv 162x 1ms, resample 81x 5ms, condwait 27x 1081ms
+[  628.587] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/1 wait 0x20/0x41710477    0 ms
+[  631.599] mem: heap in use 129.6 MiB (arena 143.9 of 170.0 MiB) | large blocks 5, 61.1 MiB (peak 83.0, 123 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 20.0 MiB | VitaGL free: vram 28.8 MiB, ram 4.8 MiB | GIL switches 19/s
+[  632.612] busy: pthread used 722 ms of CPU in the last second (prio 0x9f, cpu 2/2)
+[  634.616] io: thread RPVT00001: 3 reads (4750 KiB), 1 seeks, 398 ms reading, longest 394 ms
+[  636.620] io: thread RPVT00001: 2 reads (4734 KiB), 0 seeks, 393 ms reading, longest 393 ms
+[  636.658] glbridge: 186 frames in 11.9 s (15.6 fps), longest frame 5080 ms, 17 texture uploads
+[  638.623] io: thread RPVT00001: 2 reads (4734 KiB), 0 seeks, 399 ms reading, longest 394 ms
+[  638.624] io: thread decode: <loop 96.052641>audio//: 1 reads (64 KiB), 0 seeks, 355 ms reading, longest 355 ms
+[  640.645] io: thread RPVT00001: 3 reads (4750 KiB), 1 seeks, 398 ms reading, longest 394 ms
+[  640.657] freeze: no frame for 3.1 s; threads (status prio cpu/last wait-type/id, CPU ms in the last second | calls in the last second):
+[  640.663] freeze:   RPVT00001                    RUN     0x0a0 cpu 0/0 wait 0x0/0xffffffff  756 ms
+[  640.670] freeze:   vitaGL Garbage Collector     WAIT    0x0a0 cpu -1/1 wait 0x20/0x4001012b    0 ms
+[  640.679] freeze:   pthread                      WAIT    0x09f cpu -1/1 wait 0x20/0x400f05c3   39 ms
+[  640.689] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x1/0xffffffff    0 ms
+[  640.699] freeze:   renpyvita_hangwatch          RUN     0x040 cpu 0/0 wait 0x0/0xffffffff    6 ms
+[  640.710] freeze:   pthread                      WAIT    0x09f cpu -1/1 wait 0x20/0x4010058f   42 ms
+[  640.722] freeze:   SDLAudioP1                   WAIT    0x040 cpu -1/2 wait 0x10/0x88f2559   33 ms
+[  640.733] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x20/0x4010059d   43 ms
+[  640.739] freeze:   pthread                      WAIT    0x0a1 cpu -1/1 wait 0x20/0x4013050b   53 ms
+[  640.745] freeze:   SDLTimer                     WAIT    0x0a0 cpu -1/2 wait 0x20/0x40280495    0 ms
+[  640.754] freeze:   decode: audio/ui/snd_ui_back.wa SUSPEND 0x0a1 cpu -1/0 wait 0x0/0xffffffff    0 ms
+[  640.764] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/1 wait 0x20/0x412603dd   60 ms | read 90x 6ms, send 90x 47ms, recv 180x 1ms, resample 90x 5ms, condwait 26x 1044ms
+[  640.775] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/1 wait 0x20/0x41710477    0 ms
+[  646.662] glbridge: 265 frames in 10.0 s (26.5 fps), longest frame 5177 ms, 5 texture uploads
+[  646.795] mem: heap in use 121.2 MiB (arena 143.9 of 170.0 MiB) | large blocks 5, 61.1 MiB (peak 83.2, 134 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 20.0 MiB | VitaGL free: vram 10.0 MiB, ram 12.7 MiB | GIL switches 31/s
+[  647.803] io: thread RPVT00001: 3 reads (4750 KiB), 1 seeks, 402 ms reading, longest 393 ms
+[  647.813] io: thread decode: <loop 96.052641>audio//: 1 reads (64 KiB), 0 seeks, 263 ms reading, longest 263 ms
+[  649.826] io: thread RPVT00001: 3 reads (4750 KiB), 1 seeks, 396 ms reading, longest 392 ms
+[  649.840] freeze: no frame for 3.0 s; threads (status prio cpu/last wait-type/id, CPU ms in the last second | calls in the last second):
+[  649.852] freeze:   RPVT00001                    RUN     0x0a0 cpu 2/2 wait 0x0/0xffffffff  758 ms
+[  649.862] freeze:   vitaGL Garbage Collector     WAIT    0x0a0 cpu -1/2 wait 0x20/0x4001012b    0 ms
+[  649.868] freeze:   pthread                      WAIT    0x09f cpu -1/1 wait 0x20/0x40180537   39 ms
+[  649.874] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x1/0xffffffff    0 ms
+[  649.884] freeze:   renpyvita_hangwatch          RUN     0x040 cpu 2/2 wait 0x0/0xffffffff    6 ms
+[  649.893] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x4019056b   41 ms
+[  649.904] freeze:   SDLAudioP1                   RUN     0x040 cpu 2/2 wait 0x0/0xffffffff   33 ms
+[  649.915] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x20/0x41be02d5   42 ms
+[  649.927] freeze:   pthread                      WAIT    0x0a1 cpu -1/1 wait 0x20/0x401b0569   53 ms
+[  649.938] freeze:   SDLTimer                     WAIT    0x0a0 cpu -1/2 wait 0x20/0x40280495    0 ms
+[  649.943] freeze:   decode: audio/ui/snd_ui_back.wa SUSPEND 0x0a1 cpu -1/0 wait 0x0/0xffffffff    0 ms
+[  649.950] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/1 wait 0x20/0x412603dd   61 ms | read 84x 6ms, send 84x 48ms, recv 168x 1ms, resample 84x 5ms, condwait 27x 1087ms
+[  649.959] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/1 wait 0x20/0x41710477    0 ms
+[  652.972] io: thread RPVT00001: 3 reads (4750 KiB), 1 seeks, 396 ms reading, longest 393 ms
+[  655.991] io: thread RPVT00001: 2 reads (4734 KiB), 0 seeks, 395 ms reading, longest 395 ms
+[  656.004] freeze: no frame for 3.6 s; threads (status prio cpu/last wait-type/id, CPU ms in the last second | calls in the last second):
+[  656.010] freeze:   RPVT00001                    RUN     0x0a0 cpu 1/1 wait 0x0/0xffffffff  786 ms
+[  656.018] freeze:   vitaGL Garbage Collector     WAIT    0x0a0 cpu -1/2 wait 0x20/0x4001012b    0 ms
+[  656.028] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x401b05fd   39 ms
+[  656.039] freeze:   pthread                      WAIT    0x09f cpu -1/1 wait 0x1/0xffffffff    0 ms
+[  656.050] freeze:   renpyvita_hangwatch          RUN     0x040 cpu 0/0 wait 0x0/0xffffffff    6 ms
+[  656.061] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x401d05d9   41 ms
+[  656.067] freeze:   SDLAudioP1                   WAIT    0x040 cpu -1/0 wait 0x10/0x88f2559   31 ms
+[  656.076] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x40190509   42 ms
+[  656.085] freeze:   pthread                      WAIT    0x0a1 cpu -1/2 wait 0x20/0x41eb04a7   50 ms
+[  656.096] freeze:   SDLTimer                     WAIT    0x0a0 cpu -1/0 wait 0x20/0x40280495    0 ms
+[  656.108] freeze:   decode: audio/ui/snd_ui_back.wa SUSPEND 0x0a1 cpu -1/0 wait 0x0/0xffffffff    0 ms
+[  656.119] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/2 wait 0x20/0x412603dd   56 ms | read 95x 6ms, send 95x 42ms, recv 190x 1ms, resample 95x 4ms, condwait 26x 1050ms
+[  656.125] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/1 wait 0x20/0x41710477    0 ms
+[  658.135] io: thread RPVT00001: 3 reads (4750 KiB), 1 seeks, 398 ms reading, longest 393 ms
+[  661.148] freeze: no frame for 8.7 s; threads (status prio cpu/last wait-type/id, CPU ms in the last second | calls in the last second):
+[  661.159] freeze:   RPVT00001                    RUN     0x0a0 cpu 1/1 wait 0x0/0xffffffff  919 ms
+[  661.169] freeze:   vitaGL Garbage Collector     WAIT    0x0a0 cpu -1/2 wait 0x20/0x4001012b    0 ms
+[  661.180] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x4021056d   38 ms
+[  661.192] freeze:   pthread                      WAIT    0x09f cpu -1/1 wait 0x1/0xffffffff    0 ms
+[  661.203] freeze:   renpyvita_hangwatch          RUN     0x040 cpu 1/1 wait 0x0/0xffffffff    6 ms
+[  661.209] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x4021051f   40 ms
+[  661.217] freeze:   SDLAudioP1                   WAIT    0x040 cpu -1/1 wait 0x10/0x88f2559   33 ms
+[  661.227] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x20/0x402105f3   41 ms
+[  661.238] freeze:   pthread                      WAIT    0x0a1 cpu -1/2 wait 0x20/0x401f05a1   51 ms
+[  661.246] glbridge: 17 frames in 14.6 s (1.2 fps), longest frame 8845 ms, 8 texture uploads
+[  661.250] freeze:   SDLTimer                     WAIT    0x0a0 cpu -1/0 wait 0x20/0x40280495    1 ms
+[  661.266] freeze:   decode: audio/ui/snd_ui_back.wa SUSPEND 0x0a1 cpu -1/0 wait 0x0/0xffffffff    0 ms
+[  661.274] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/2 wait 0x20/0x412603dd   63 ms | read 82x 114ms, send 82x 47ms, recv 164x 1ms, resample 82x 5ms, condwait 24x 936ms
+[  661.284] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/1 wait 0x20/0x41710477    0 ms
+[  662.296] mem: heap in use 139.5 MiB (arena 162.4 of 170.0 MiB) | large blocks 6, 65.7 MiB (peak 83.2, 154 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 16.0 MiB | VitaGL free: vram 13.0 MiB, ram 8.8 MiB | GIL switches 6/s
+[  662.310] io: thread RPVT00001: 3 reads (4750 KiB), 1 seeks, 397 ms reading, longest 393 ms
+[  664.324] io: thread RPVT00001: 3 reads (4750 KiB), 1 seeks, 396 ms reading, longest 393 ms
+[  664.336] freeze: no frame for 3.1 s; threads (status prio cpu/last wait-type/id, CPU ms in the last second | calls in the last second):
+[  664.347] freeze:   RPVT00001                    RUN     0x0a0 cpu 2/2 wait 0x0/0xffffffff  764 ms
+[  664.362] freeze:   vitaGL Garbage Collector     WAIT    0x0a0 cpu -1/1 wait 0x20/0x4001012b    0 ms
+[  664.368] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x4021056d   40 ms
+[  664.376] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x1/0xffffffff    0 ms
+[  664.385] freeze:   renpyvita_hangwatch          RUN     0x040 cpu 2/2 wait 0x0/0xffffffff    7 ms
+[  664.396] freeze:   pthread                      READY   0x09f cpu 32767/2 wait 0x0/0xffffffff   42 ms
+[  664.412] freeze:   SDLAudioP1                   WAIT    0x040 cpu -1/0 wait 0x10/0x88f2559   34 ms
+[  664.418] freeze:   pthread                      WAIT    0x09f cpu -1/1 wait 0x20/0x402105fb   42 ms
+[  664.425] freeze:   pthread                      WAIT    0x0a1 cpu -1/2 wait 0x20/0x41c802d5   53 ms
+[  664.435] freeze:   SDLTimer                     WAIT    0x0a0 cpu -1/0 wait 0x20/0x40280495    0 ms
+[  664.447] freeze:   decode: audio/ui/snd_ui_back.wa SUSPEND 0x0a1 cpu -1/0 wait 0x0/0xffffffff    0 ms
+[  664.463] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/2 wait 0x20/0x412603dd   66 ms | read 113x 9ms, send 113x 50ms, recv 226x 1ms, resample 113x 6ms, condwait 27x 1081ms
+[  664.469] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/1 wait 0x20/0x41710477    0 ms
+[  667.480] io: thread RPVT00001: 4 reads (4751 KiB), 2 seeks, 397 ms reading, longest 393 ms
+[  670.498] io: thread RPVT00001: 2 reads (4734 KiB), 0 seeks, 394 ms reading, longest 393 ms
+[  670.507] freeze: no frame for 3.8 s; threads (status prio cpu/last wait-type/id, CPU ms in the last second | calls in the last second):
+[  670.516] freeze:   RPVT00001                    RUN     0x0a0 cpu 0/0 wait 0x0/0xffffffff  895 ms
+[  670.533] freeze:   vitaGL Garbage Collector     WAIT    0x0a0 cpu -1/1 wait 0x20/0x4001012b    0 ms
+[  670.545] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x20/0x402305d3   40 ms
+[  670.556] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x1/0xffffffff    0 ms
+[  670.564] freeze:   renpyvita_hangwatch          RUN     0x040 cpu 2/2 wait 0x0/0xffffffff    7 ms
+[  670.575] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x20/0x402a0555   42 ms
+[  670.586] freeze:   SDLAudioP1                   WAIT    0x040 cpu -1/2 wait 0x10/0x88f2559   31 ms
+[  670.603] freeze:   pthread                      WAIT    0x09f cpu -1/1 wait 0x20/0x40260517   43 ms
+[  670.610] freeze:   pthread                      WAIT    0x0a1 cpu -1/2 wait 0x20/0x424e0377   52 ms
+[  670.618] freeze:   SDLTimer                     WAIT    0x0a0 cpu -1/1 wait 0x20/0x40280495    0 ms
+[  670.627] freeze:   decode: audio/ui/snd_ui_back.wa SUSPEND 0x0a1 cpu -1/0 wait 0x0/0xffffffff    0 ms
+[  670.639] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/0 wait 0x20/0x412603dd   52 ms | read 57x 13ms, send 57x 41ms, recv 114x 0ms, resample 57x 4ms, condwait 26x 1048ms
+[  670.689] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/1 wait 0x20/0x41710477    0 ms
+[  671.856] glbridge: 11 frames in 10.6 s (1.0 fps), longest frame 5244 ms, 2 texture uploads
+[  677.706] mem: heap in use 121.0 MiB (arena 143.9 of 170.0 MiB) | large blocks 5, 61.1 MiB (peak 83.2, 165 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 20.0 MiB | VitaGL free: vram 10.2 MiB, ram 12.7 MiB | GIL switches 23/s
+[  681.864] glbridge: 393 frames in 10.0 s (39.3 fps), longest frame 207 ms, 2 texture uploads
+[  686.728] io: thread RPVT00001: 2 reads (4734 KiB), 0 seeks, 395 ms reading, longest 394 ms
+[  688.749] io: thread RPVT00001: 3 reads (4750 KiB), 1 seeks, 396 ms reading, longest 392 ms
+[  688.759] freeze: no frame for 3.4 s; threads (status prio cpu/last wait-type/id, CPU ms in the last second | calls in the last second):
+[  688.770] freeze:   RPVT00001                    RUN     0x0a0 cpu 0/0 wait 0x0/0xffffffff  761 ms
+[  688.782] freeze:   vitaGL Garbage Collector     WAIT    0x0a0 cpu -1/2 wait 0x20/0x4001012b    0 ms
+[  688.795] freeze:   pthread                      RUN     0x09f cpu 1/1 wait 0x0/0xffffffff   39 ms
+[  688.802] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x1/0xffffffff    0 ms
+[  688.811] freeze:   renpyvita_hangwatch          RUN     0x040 cpu 1/1 wait 0x0/0xffffffff    6 ms
+[  688.823] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x402e05b5   42 ms
+[  688.839] freeze:   SDLAudioP1                   WAIT    0x040 cpu -1/1 wait 0x10/0x88f2559   33 ms
+[  688.847] freeze:   pthread                      WAIT    0x09f cpu -1/1 wait 0x20/0x40380523   46 ms
+[  688.856] freeze:   pthread                      WAIT    0x0a1 cpu -1/0 wait 0x20/0x403805a3   52 ms
+[  688.861] freeze:   SDLTimer                     WAIT    0x0a0 cpu -1/2 wait 0x20/0x40280495    0 ms
+[  688.877] freeze:   decode: audio/ui/snd_ui_back.wa SUSPEND 0x0a1 cpu -1/0 wait 0x0/0xffffffff    0 ms
+[  688.883] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/2 wait 0x20/0x412603dd   60 ms | read 98x 7ms, send 98x 45ms, recv 196x 1ms, resample 98x 5ms, condwait 27x 1088ms
+[  688.891] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/1 wait 0x20/0x41710477    0 ms
+[  691.874] glbridge: 184 frames in 10.0 s (18.4 fps), longest frame 5176 ms, 1 texture uploads
+[  692.909] mem: heap in use 139.6 MiB (arena 162.4 of 170.0 MiB) | large blocks 6, 65.7 MiB (peak 83.2, 172 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 16.0 MiB | VitaGL free: vram 13.5 MiB, ram 12.7 MiB | GIL switches 30/s
+[  692.917] io: thread RPVT00001: 3 reads (4750 KiB), 1 seeks, 398 ms reading, longest 394 ms
+[  695.930] io: thread RPVT00001: 2 reads (4734 KiB), 0 seeks, 394 ms reading, longest 394 ms
+[  695.948] freeze: no frame for 3.8 s; threads (status prio cpu/last wait-type/id, CPU ms in the last second | calls in the last second):
+[  695.954] freeze:   RPVT00001                    RUN     0x0a0 cpu 0/0 wait 0x0/0xffffffff  827 ms
+[  695.964] freeze:   vitaGL Garbage Collector     WAIT    0x0a0 cpu -1/0 wait 0x20/0x4001012b    0 ms
+[  695.975] freeze:   pthread                      WAIT    0x09f cpu -1/1 wait 0x20/0x433403cb   39 ms
+[  695.990] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x1/0xffffffff    0 ms
+[  696.010] freeze:   renpyvita_hangwatch          RUN     0x040 cpu 1/1 wait 0x0/0xffffffff    7 ms
+[  696.019] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x20/0x40340533   41 ms
+[  696.030] freeze:   SDLAudioP1                   WAIT    0x040 cpu -1/2 wait 0x10/0x88f2559   32 ms
+[  696.046] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x20/0x4035057d   42 ms
+[  696.053] freeze:   pthread                      WAIT    0x0a1 cpu -1/2 wait 0x20/0x438d0253   51 ms
+[  696.062] freeze:   SDLTimer                     WAIT    0x0a0 cpu -1/1 wait 0x20/0x40280495    0 ms
+[  696.073] freeze:   decode: audio/ui/snd_ui_back.wa SUSPEND 0x0a1 cpu -1/0 wait 0x0/0xffffffff    0 ms
+[  696.089] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/2 wait 0x20/0x412603dd   61 ms | read 114x 8ms, send 114x 46ms, recv 228x 1ms, resample 114x 4ms, condwait 27x 1087ms
+[  696.095] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/1 wait 0x20/0x41710477    0 ms
+[  698.107] io: thread RPVT00001: 3 reads (4750 KiB), 1 seeks, 397 ms reading, longest 394 ms
+[  701.124] io: thread RPVT00001: 2 reads (4734 KiB), 0 seeks, 394 ms reading, longest 394 ms
+[  701.134] freeze: no frame for 3.7 s; threads (status prio cpu/last wait-type/id, CPU ms in the last second | calls in the last second):
+[  701.143] freeze:   RPVT00001                    RUN     0x0a0 cpu 2/2 wait 0x0/0xffffffff  865 ms
+[  701.155] freeze:   vitaGL Garbage Collector     WAIT    0x0a0 cpu -1/1 wait 0x20/0x4001012b    0 ms
+[  701.168] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x403605c3   38 ms
+[  701.175] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x1/0xffffffff    0 ms
+[  701.185] freeze:   renpyvita_hangwatch          RUN     0x040 cpu 2/2 wait 0x0/0xffffffff    7 ms
+[  701.197] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x20/0x433503cb   41 ms
+[  701.210] freeze:   SDLAudioP1                   WAIT    0x040 cpu -1/2 wait 0x10/0x88f2559   30 ms
+[  701.217] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x403705e1   41 ms
+[  701.229] freeze:   pthread                      WAIT    0x0a1 cpu -1/1 wait 0x20/0x40470525   50 ms
+[  701.247] freeze:   SDLTimer                     WAIT    0x0a0 cpu -1/0 wait 0x20/0x40280495    0 ms
+[  701.256] freeze:   decode: audio/ui/snd_ui_back.wa SUSPEND 0x0a1 cpu -1/0 wait 0x0/0xffffffff    0 ms
+[  701.267] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/1 wait 0x20/0x412603dd   64 ms | read 120x 14ms, send 120x 45ms, recv 240x 1ms, resample 120x 5ms, condwait 26x 1039ms
+[  701.279] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/1 wait 0x20/0x41710477    0 ms
+[  702.510] glbridge: 18 frames in 10.6 s (1.7 fps), longest frame 5244 ms, 0 texture uploads
+[  705.295] io: thread RPVT00001: 2 reads (4734 KiB), 0 seeks, 395 ms reading, longest 395 ms
+[  707.313] io: thread RPVT00001: 3 reads (4750 KiB), 1 seeks, 396 ms reading, longest 392 ms
+[  707.323] freeze: no frame for 3.5 s; threads (status prio cpu/last wait-type/id, CPU ms in the last second | calls in the last second):
+[  707.334] freeze:   RPVT00001                    RUN     0x0a0 cpu 1/1 wait 0x0/0xffffffff  806 ms
+[  707.350] freeze:   vitaGL Garbage Collector     WAIT    0x0a0 cpu -1/1 wait 0x20/0x4001012b    0 ms
+[  707.357] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x404405b1   39 ms
+[  707.367] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x1/0xffffffff    0 ms
+[  707.379] freeze:   renpyvita_hangwatch          RUN     0x040 cpu 2/2 wait 0x0/0xffffffff    7 ms
+[  707.390] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x42db031b   41 ms
+[  707.397] freeze:   SDLAudioP1                   WAIT    0x040 cpu -1/0 wait 0x10/0x88f2559    9 ms
+[  707.408] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x20/0x40440535   42 ms
+[  707.424] freeze:   pthread                      WAIT    0x0a1 cpu -1/2 wait 0x20/0x40460561   52 ms
+[  707.432] freeze:   SDLTimer                     WAIT    0x0a0 cpu -1/2 wait 0x20/0x40280495    1 ms
+[  707.442] freeze:   decode: audio/ui/snd_ui_back.wa SUSPEND 0x0a1 cpu -1/0 wait 0x0/0xffffffff    0 ms
+[  707.458] freeze:   decode: <loop 96.052641>audio// WAIT    0x0a1 cpu -1/2 wait 0x20/0x412603dd    0 ms
+[  707.464] freeze:   decode: <loop 96.052641>audio// SUSPEND 0x0a1 cpu -1/1 wait 0x0/0xffffffff    0 ms
+[  708.473] mem: heap in use 139.2 MiB (arena 162.4 of 170.0 MiB) | large blocks 6, 79.6 MiB (peak 83.2, 187 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 2.0 MiB | VitaGL free: vram 11.5 MiB, ram 12.7 MiB | GIL switches 10/s
+[  710.487] io: thread RPVT00001: 2 reads (4734 KiB), 0 seeks, 393 ms reading, longest 393 ms
+[  712.501] freeze: no frame for 8.7 s; threads (status prio cpu/last wait-type/id, CPU ms in the last second | calls in the last second):
+[  712.526] freeze:   RPVT00001                    RUN     0x0a0 cpu 1/1 wait 0x0/0xffffffff  911 ms
+[  712.543] freeze:   vitaGL Garbage Collector     WAIT    0x0a0 cpu -1/1 wait 0x20/0x4001012b    0 ms
+[  712.551] freeze:   pthread                      WAIT    0x09f cpu -1/1 wait 0x20/0x404005bf   40 ms
+[  712.563] freeze:   pthread                      WAIT    0x09f cpu -1/1 wait 0x1/0xffffffff    0 ms
+[  712.579] freeze:   renpyvita_hangwatch          RUN     0x040 cpu 2/2 wait 0x0/0xffffffff    8 ms
+[  712.585] freeze:   pthread                      RUN     0x09f cpu 0/0 wait 0x0/0xffffffff   42 ms
+[  712.595] freeze:   SDLAudioP1                   WAIT    0x040 cpu -1/2 wait 0x10/0x88f2559   11 ms
+[  712.607] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x404705fd   43 ms
+[  712.620] freeze:   pthread                      WAIT    0x0a1 cpu -1/1 wait 0x20/0x404a05ad   54 ms
+[  712.628] freeze:   SDLTimer                     WAIT    0x0a0 cpu -1/2 wait 0x20/0x40280495    1 ms
+[  712.638] freeze:   decode: audio/ui/snd_ui_back.wa SUSPEND 0x0a1 cpu -1/0 wait 0x0/0xffffffff    0 ms
+[  712.654] freeze:   decode: <loop 96.052641>audio// SUSPEND 0x0a1 cpu -1/0 wait 0x0/0xffffffff    0 ms
+[  712.662] freeze:   decode: <loop 96.052641>audio// SUSPEND 0x0a1 cpu -1/1 wait 0x0/0xffffffff    0 ms
+[  713.068] glbridge: 77 frames in 10.6 s (7.3 fps), longest frame 9281 ms, 11 texture uploads
+[  713.673] io: thread RPVT00001: 15 reads (2282 KiB), 0 seeks, 275 ms reading, longest 124 ms
+[  715.738] busy: pthread used 615 ms of CPU in the last second (prio 0x9f, cpu 2/2)
+[  718.751] io: thread RPVT00001: 2 reads (4734 KiB), 0 seeks, 394 ms reading, longest 394 ms
+[  720.768] io: thread RPVT00001: 3 reads (4750 KiB), 1 seeks, 398 ms reading, longest 394 ms
+[  720.777] freeze: no frame for 3.5 s; threads (status prio cpu/last wait-type/id, CPU ms in the last second | calls in the last second):
+[  720.788] freeze:   RPVT00001                    RUN     0x0a0 cpu 0/0 wait 0x0/0xffffffff  757 ms
+[  720.802] freeze:   vitaGL Garbage Collector     WAIT    0x0a0 cpu -1/1 wait 0x20/0x4001012b    0 ms
+[  720.809] freeze:   pthread                      RUN     0x09f cpu 1/1 wait 0x0/0xffffffff   40 ms
+[  720.820] freeze:   pthread                      WAIT    0x09f cpu -1/1 wait 0x1/0xffffffff    0 ms
+[  720.833] freeze:   renpyvita_hangwatch          RUN     0x040 cpu 0/0 wait 0x0/0xffffffff    7 ms
+[  720.841] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x403f05b3   42 ms
+[  720.852] freeze:   SDLAudioP1                   WAIT    0x040 cpu -1/2 wait 0x10/0x88f2559    9 ms
+[  720.865] freeze:   pthread                      WAIT    0x09f cpu -1/1 wait 0x20/0x40450533   43 ms
+[  720.872] freeze:   pthread                      RUN     0x0a1 cpu 1/1 wait 0x0/0xffffffff   51 ms
+[  720.883] freeze:   SDLTimer                     WAIT    0x0a0 cpu -1/2 wait 0x20/0x40280495    0 ms
+[  720.897] freeze:   decode: audio/ui/snd_ui_back.wa SUSPEND 0x0a1 cpu -1/0 wait 0x0/0xffffffff    0 ms
+[  720.904] freeze:   decode: <loop 96.052641>audio// SUSPEND 0x0a1 cpu -1/0 wait 0x0/0xffffffff    0 ms
+[  720.915] freeze:   decode: <loop 96.052641>audio// SUSPEND 0x0a1 cpu -1/1 wait 0x0/0xffffffff    0 ms
+[  723.153] glbridge: 222 frames in 10.1 s (22.0 fps), longest frame 5468 ms, 7 texture uploads
+[  723.932] mem: heap in use 120.3 MiB (arena 143.9 of 170.0 MiB) | large blocks 5, 61.1 MiB (peak 83.2, 202 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 20.0 MiB | VitaGL free: vram 8.3 MiB, ram 18.4 MiB | GIL switches 27/s
+[  726.954] io: thread RPVT00001: 3 reads (4750 KiB), 1 seeks, 400 ms reading, longest 397 ms
+[  727.965] io: thread RPVT00001: 3 reads (4750 KiB), 1 seeks, 398 ms reading, longest 395 ms
+[  728.614] audio: opening <loop 45>audio//music//mus_happy1.ogg
+[  728.979] freeze: no frame for 3.1 s; threads (status prio cpu/last wait-type/id, CPU ms in the last second | calls in the last second):
+[  729.061] stall: avformat_open_input took 429 ms; inside: probe_buf 1x 6ms avio_seek 45x 0ms avio_size 1x 0ms avio_skip 1x 0ms avio_read 59x 426ms vorbis_parse 35x 0ms [thread decode: <loop 45>audio//music//]
+[  729.070] freeze:   RPVT00001                    RUN     0x0a0 cpu 1/1 wait 0x0/0xffffffff  785 ms
+[  729.098] freeze:   vitaGL Garbage Collector     WAIT    0x0a0 cpu -1/0 wait 0x20/0x4001012b    0 ms
+[  729.107] freeze:   pthread                      WAIT    0x09f cpu -1/1 wait 0x20/0x405b051d   43 ms
+[  729.133] freeze:   pthread                      WAIT    0x09f cpu -1/1 wait 0x1/0xffffffff    0 ms
+[  729.141] freeze:   renpyvita_hangwatch          RUN     0x040 cpu 2/2 wait 0x0/0xffffffff    7 ms
+[  729.152] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x20/0x41140457   39 ms
+[  729.168] freeze:   SDLAudioP1                   WAIT    0x040 cpu -1/2 wait 0x10/0x88f2559   10 ms
+[  729.175] freeze:   pthread                      RUN     0x09f cpu 0/0 wait 0x0/0xffffffff   38 ms
+[  729.186] freeze:   pthread                      WAIT    0x0a1 cpu -1/0 wait 0x20/0x434b03cb   65 ms
+[  729.206] freeze:   SDLTimer                     WAIT    0x0a0 cpu -1/2 wait 0x20/0x40280495    0 ms
+[  729.214] freeze:   decode: <loop 45>audio//music// WAIT    0x0a1 cpu -1/0 wait 0x20/0x4051051f    0 ms | open 1x 429ms, probe 1x 8ms, read 21x 2ms, send 22x 8ms, recv 42x 0ms, resample 20x 0ms
+[  730.225] io: thread RPVT00001: 6 reads (4784 KiB), 2 seeks, 456 ms reading, longest 400 ms
+[  730.244] io: thread decode: <loop 45>audio//music//: 1 reads (64 KiB), 0 seeks, 399 ms reading, longest 399 ms
+[  732.465] stall: vitagl: source/misc.c:831: glHint set GL_INVALID_ENUM (target: 0x8192) (x1) [thread RPVT00001]
+[  732.607] stall: vitagl: source/misc.c:831: glHint set GL_INVALID_ENUM (target: 0x8192) (x2) [thread RPVT00001]
+[  733.480] glbridge: glLinkProgram 7 took 702 ms (shader work so far: 21 calls, 0.8 s)
+[  733.502] glbridge: 115 frames in 10.3 s (11.1 fps), longest frame 7644 ms, 15 texture uploads
+[  734.258] io: thread RPVT00001: 4 reads (4766 KiB), 2 seeks, 402 ms reading, longest 394 ms
+[  734.732] audio: opening <loop 45>audio//music//mus_happy1.ogg
+[  734.790] audio: opening audio/ambient/amb_crowd_far_loop.ogg
+[  735.126] stall: vitagl: source/misc.c:831: glHint set GL_INVALID_ENUM (target: 0x8192) (x3) [thread RPVT00001]
+[  735.214] stall: vitagl: source/utils/gpu_utils.c:253 gpu_alloc_mapped_aligned_for_gpu failed with a requested size of 5592544 bytes, attempting to forcefully free required memory. (x1) [thread RPVT00001]
+[  735.230] stall: sceKernelDelayThread(1000 ms) #1 [thread RPVT00001]
+[  736.237] stall: sceKernelDelayThread(1000 ms) #2 [thread RPVT00001]
+[  736.621] freeze: no frame for 3.1 s; threads (status prio cpu/last wait-type/id, CPU ms in the last second | calls in the last second):
+[  736.629] freeze:   RPVT00001                    WAIT    0x0a0 cpu -1/2 wait 0x1/0xffffffff    1 ms
+[  736.640] freeze:   vitaGL Garbage Collector     WAIT    0x0a0 cpu -1/1 wait 0x20/0x4001012b    0 ms
+[  736.656] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x20/0x405905f3   38 ms
+[  736.663] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x1/0xffffffff    0 ms
+[  736.674] freeze:   renpyvita_hangwatch          RUN     0x040 cpu 0/0 wait 0x0/0xffffffff    6 ms
+[  736.690] freeze:   pthread                      WAIT    0x09f cpu -1/2 wait 0x20/0x4188042b   41 ms
+[  736.697] freeze:   SDLAudioP1                   WAIT    0x040 cpu -1/2 wait 0x10/0x88f2559    7 ms
+[  736.712] freeze:   pthread                      WAIT    0x09f cpu -1/1 wait 0x20/0x40590541   42 ms
+[  736.720] freeze:   pthread                      WAIT    0x0a1 cpu -1/1 wait 0x20/0x401101cd   50 ms
+[  736.731] freeze:   SDLTimer                     WAIT    0x0a0 cpu -1/1 wait 0x20/0x40280495    0 ms
+[  736.747] freeze:   decode: <loop 45>audio//music// WAIT    0x0a1 cpu -1/1 wait 0x20/0x4053057d    0 ms
+[  736.754] freeze:   decode: audio/ambient/amb_crowd WAIT    0x0a1 cpu -1/2 wait 0x20/0x4055058d    0 ms
+[  736.765] freeze:   decode: <loop 45>audio//music// WAIT    0x0a1 cpu -1/0 wait 0x20/0x4051051f    0 ms
+[  737.252] stall: sceKernelDelayThread(1000 ms) #3 [thread RPVT00001]
+[  738.260] stall: sceKernelDelayThread(1000 ms) #4 [thread RPVT00001]
+[  739.275] stall: vitagl: source/utils/gpu_utils.c:260 gpu_alloc_mapped_aligned_unsafe_for_gpu failed with a requested size of 5592544 bytes. (x1) [thread RPVT00001]

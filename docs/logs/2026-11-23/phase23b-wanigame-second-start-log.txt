@@ -1,0 +1,243 @@
+[    0.033] RenPy-Vita 0.1.0 (RPVT00001) starting
+[    0.034] log file: ux0:data/RenPy-Vita/log.txt (previous run: ux0:data/RenPy-Vita/log-previous.txt)
+[    0.034] build: host | host
+[    0.035] app: RenPy-Vita 0.1.0 title=RPVT00001
+[    0.041] startup: S1 ctor101-reached
+[    0.041] startup: S2 ctor65535-reached
+[    0.042] S3 main-reached (constructors: first=ran last=ran)
+[    0.042] S0 imm_anchor=0x8110F0B9 reloc_anchor=0x8110F0B9 delta=0
+[    0.042] S0 image loaded at its link address (or no relocations exist)
+[    0.051] S5 init_array start=0x82500000 end=0x82500024 count=9
+[    0.061] S6 modid=0x40010001 name=RenPyVita
+[    0.072] S6 seg0 vaddr=0x8102E000 memsz=0x013D9708
+[    0.084] S6 seg1 vaddr=0x82500000 memsz=0x008C2FBC
+[    0.094] S6 seg2 vaddr=0x00000000 memsz=0x00000000
+[    0.100] S7 firmware=3.73 code=0x03730000
+[    0.106] S8 memory available=1 size=16 ram_free=0x0A000000 cdram_free=0x07000000 phycont_free=0x01A00000
+[    0.115] heap: newlib heap 170 MiB (user RAM free before it: 330 MiB; SDK default 128 MiB) - D-042
+[    0.128] webp: libwebp (vdpm 1.6.0) lossy OK exact | alpha OK exact | lossless OK exact -> PASS
+[    0.142] webp: SDL_image IMG_Load_RW: lossy OK | alpha OK | lossless OK
+[    0.154] memory at launch: ram_free=167772160 cdram_free=117440512 phycont_free=27262976
+[    0.169] shader compiler: ur0:data/libshacccg.suprx
+[    1.514] renderer: pool probe: CDRAM pool wanted 96 MiB (+16 MiB sceGxm parameter buffer), granted 96 -> pool 96 MiB; RAM (uncached) wanted 72 MiB, largest granted 72 -> pool 68 MiB
+[    1.940] thread: created 'vitaGL Garbage Collector' prio 0x10000100 stack 64 KiB affinity 0x0 by 'RPVT00001' -> 0x4001012f
+[    3.471] thread: created 'vitaGL Splashscreen' prio 0x40 stack 64 KiB affinity 0x70000 by 'RPVT00001' -> 0x4001014f
+[    3.489] renderer: vglInitWithCustomSizes returned 0 (0 = normal full-resolution init, 1 = resolution was clamped)
+[    3.499] renderer: VitaGL initialised, 960x544, legacy 1 MiB + ram 68 MiB + vram 96 MiB + phycont 2 MiB pools (none in the system-dialog memory), no MSAA (D-044)
+[    3.509] GL_VENDOR: Rinnegatamante
+[    3.521] GL_RENDERER: SGX543MP4+
+[    3.532] GL_VERSION: OpenGL ES 2.0 VitaGL
+[    3.543] GL_MAX_TEXTURE_SIZE: 4096
+[    3.549] GL_MAX_RENDERBUFFER_SIZE: 4096
+[    3.555] GL_MAX_VIEWPORT_DIMS: 4096 x 4096
+[    3.564] GL_EXTENSIONS: GL_AMD_compressed_ATC_texture GL_ARB_fragment_shader GL_ARB_framebuffer_object GL_ARB_get_program_binary GL_ARB_multitexture GL_ARB_sampler_objects GL_ARB_shading_language_100 GL_ARB_texture_compression GL_ARB_texture_compression_rgtc GL_ARB_vertex_buffer_object GL_EXT_abgr GL_EXT_bgra GL_EXT_color_buffer_half_float GL_EXT_debug_marker GL_EXT_direct_state_access GL_EXT_draw_instanced GL_EXT_framebuffer_object GL_EXT_map_buffer_range GL_EXT_packed_depth_stencil GL_EXT_packed_float GL_EXT_read_format_bgra GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_dxt3 GL_EXT_texture_compression_dxt5 GL_EXT_texture_compression_s3tc GL_EXT_texture_env_add GL_EXT_texture_env_combine GL_ARB_texture_env_dot3 GL_EXT_texture_format_BGRA8888 GL_EXT_Cg_shader GL_IMG_texture_compression_pvrtc GL_IMG_user_clip_plane GL_NVX_gpu_memory_info GL_NV_fbo_color_attachments GL_OES_compressed_ETC1_RGB8_textur...
+[    4.585] renderer: proof frame drawn (clear + swap)
+[    7.854] picker: [0] boot_game | title="boot_game" (folder) | playable | Ren'Py ? py0 | rpyc=1 rpy=1 rpa=0 img=0 audio=0 video=0 bytes=545407 | exe=no icon=no | played 83s | Ren'Py version unknown
+[    7.870] picker: [1] WaniGame-1.10.2-DEMO-steam | title="I Wani Hug That Gator DEMO" (config.name) | playable | Ren'Py 8.3.7.25031702 py3 | rpyc=248 rpy=248 rpa=0 img=627 audio=161 video=9 bytes=233848291 | exe=yes icon=yes | played 14s | has 9 movie files; movies do not play yet
+[    7.883] picker: [2] JustKissHerAlready-1.1-pc | title="JustKissHerAlready" (launcher) | playable | Ren'Py 8.2.3.24061702 py3 | rpyc=0 rpy=0 rpa=3 img=0 audio=0 video=0 bytes=94120765 | exe=yes icon=no | played 1366s
+[    7.896] picker: [3] Methods-1.0-market | title="Methods" (launcher) | playable | Ren'Py 8.3.0.24082114 py3 | rpyc=33 rpy=0 rpa=1 img=2 audio=0 video=0 bytes=353055056 | exe=yes icon=no | played 7066s
+[    7.903] picker: [4] portraitofaghost-1.2-market | title="portraitofaghost" (launcher) | playable | Ren'Py 8.2.1.24030407 py3 | rpyc=0 rpy=0 rpa=1 img=0 audio=0 video=0 bytes=116442615 | exe=yes icon=no | played 420s
+[    7.912] picker: [5] video_game | title="video_game" (folder) | playable | Ren'Py ? py0 | rpyc=1 rpy=1 rpa=0 img=0 audio=0 video=6 bytes=10032766 | exe=no icon=no | played 180s | Ren'Py version unknown
+[    7.927] picker: [6] Echo-1.01-pc | title="Echo" (config.name) | unsupported | Ren'Py 7.2.2 py2 | rpyc=49 rpy=48 rpa=0 img=1045 audio=305 video=1 bytes=696597604 | exe=yes icon=yes | played 0s | made with Ren'Py 7.2.2 (Python 2); needs Ren'Py 8
+[    7.939] picker: [7] SummertimeSaga-0-20-16-pc | title="SummertimeSaga" (launcher) | unsupported | Ren'Py 7.3.5 py2 | rpyc=0 rpy=0 rpa=5 img=1 audio=0 video=1 bytes=1181908563 | exe=yes icon=no | played 0s | made with Ren'Py 7.3.5 (Python 2); needs Ren'Py 8
+[    7.952] picker: [8] Twofold-1.0-pc | title="Twofold" (launcher) | unsupported | Ren'Py 7.5.3 py2 | rpyc=0 rpy=0 rpa=3 img=2 audio=0 video=0 bytes=384203134 | exe=yes icon=yes | played 0s | made with Ren'Py 7.5.3 (Python 2); needs Ren'Py 8
+[    7.967] picker: 9 entries (6 playable) in 2.29 s
+[    7.973] picker: ready (D-040); X play, Triangle options
+[    8.279] picker: slow frame 298 ms (buttons 0x000)
+[    8.368] picker: slow frame 78 ms (buttons 0x000)
+[    8.569] picker: slow frame 189 ms (buttons 0x000)
+[    8.731] picker: slow frame 148 ms (buttons 0x000)
+[   14.628] picker: 359 frames in 10.0 s, mean 18.3 ms, max 298 ms
+[   15.331] picker: slow frame 186 ms (buttons 0x002)
+[   20.462] movies: 7 in game/ (0 play in hardware, 7 converted, 0 to convert, 0 failed); 0 probed in 4.2 s
+[   20.476] picker: slow frame 4297 ms (buttons 0x010)
+[   20.489] picker: chose [1] WaniGame-1.10.2-DEMO-steam (ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam)
+[   20.676] picker: textures live=30 bytes=3994056 before release
+[   20.684] game: chosen WaniGame-1.10.2-DEMO-steam | I Wani Hug That Gator DEMO | Ren'Py 8.3.7.25031702 | base ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam
+[   20.694] renderer: shutdown (textures still owned by caller must be destroyed first)
+[   20.751] game: clocks CPU 444 MHz, GPU 222 MHz (set returned 0x00000000)
+[   20.762] python: phase 9 start, user ram free=91226112
+[   20.775] python: [1/7] registered 60 upstream native modules (renpy.*, _renpy) and _renpyvita
+[   20.783] python: found stdlib app0:/python312.zip
+[   20.794] python: [2/7] config with 1 stdlib search path(s)
+[   20.805] python: found renpy package app0:/renpy.zip
+[   21.225] python: [3/7] initialised, Python 3.12.8 (main, Nov 22 2026, 19:28:50) [GCC 15.2.0] (0.41 s)
+[   21.398] python: env sys.path=['app0:/python312.zip', 'app0:/renpy.zip']
+[   21.413] python: env sys.flags.no_site=1
+[   21.419] python: env cwd='app0:'
+[   21.425] python: env stat app0:/python312.zip size=6907140
+[   21.434] python: env zipimporter app0:/python312.zip entries=1030
+[   21.444] python: env stat app0:/renpy.zip size=2613534
+[   21.456] python: env zipimporter app0:/renpy.zip entries=370
+[   21.472] python: [4/7] executed Python, text=renpy-vita-332833500
+[   23.005] python: [5/7] imported renpy.pydict in 1.53 s
+[   23.013] python: [5/7] renpy.__file__=app0:/renpy.zip/renpy/__init__.pyc
+[   23.025] python: [5/7] DictItems/find_changes check passed
+[   23.140] python: [6/7] PyMem_RawMalloc 8 MiB write-read-verified and freed
+[   23.152] python: [7/7] done, user ram 91226112 -> 91226112 bytes
+[   23.164] python: RESULT: PASS
+[   23.171] thread: created 'pthread' prio 0x9f stack 128 KiB affinity 0x0 by 'RPVT00001' -> 0x401302e5
+[   23.177] game: starting ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam
+[   23.187] thread: created 'renpyvita_hangwatch' prio 0x40 stack 64 KiB affinity 0x0 by 'RPVT00001' -> 0x400c024d
+[   23.197] hangwatch: armed (timeout 45 s after the first heartbeat)
+[   24.256] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x40180291
+[   24.267] boot: entering upstream renpy.py main() (live line; the full report follows when it returns)
+[   25.085] io: SDL_RWFromFile serves read-only files from 4 cached 16 KiB blocks (D-053)
+[   25.196] glbridge: SDL_CreateWindow requested 600x600, created 960x544, flags=0x0000001a (OPENGL stripped, served by VitaGL) -> 0x83041b20
+[   25.197] io: thread RPVT00001: 3225 reads (5665 KiB), 350 seeks, 1958 ms reading, longest 27 ms
+[   25.210] glbridge: window surface 600x600 for window 0x83041b20 (presplash) -> 0x832bcd90
+[   25.391] glbridge: presplash 600x600 shown at 544x544
+[   28.225] io: thread RPVT00001: 92 reads (752 KiB), 116 seeks, 263 ms reading, longest 17 ms
+[   29.864] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x401a03f9
+[   33.301] boot: restored for older games: renpy.loader.cleardirfiles
+[   33.312] boot: image cache default 80 MB (upstream 400); config.mipmap False (upstream True)
+[   34.789] renpy: 2026-11-22 23:06:16 UTC
+[   34.809] renpy: vita-3.73-armv7l-32bit
+[   34.816] renpy: Ren'Py 8.5.3.26051504+unofficial
+[   34.825] renpy: Full traceback:
+[   34.836] renpy:   File "renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+[   34.848] renpy:   File "renpy.zip/renpy/main.py", line 367, in main
+[   34.861] renpy:   File "renpy.zip/renpy/loader.py", line 252, in index_files
+[   34.867] renpy:   File "renpy.zip/renpy/loader.py", line 485, in listdirfiles
+[   34.877] renpy:   File "renpy.zip/renpy/loader.py", line 374, in scandirfiles
+[   34.888] renpy:   File "renpy.zip/renpy/loader.py", line 446, in scandirfiles_from_filesystem
+[   34.908] renpy:   File "renpy.zip/renpy/loader.py", line 300, in walkdir
+[   34.922] renpy:   File "renpy.zip/renpy/loader.py", line 300, in walkdir
+[   34.941] renpy:   File "renpy.zip/renpy/loader.py", line 300, in walkdir
+[   34.965] renpy: [Previous line repeated 2 more times]
+[   34.978] renpy:   File "renpy.zip/renpy/loader.py", line 299, in walkdir
+[   34.997] renpy: OSError: [Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calendar/calendar.rpy'
+[   35.027] renpy: Before loading the script.
+[   35.044] renpy: OSError: [Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calendar/calendar.rpy'
+[   35.152] renpy: Traceback (most recent call last):
+[   35.172] renpy:   File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+[   35.191] renpy:     renpy.main.main()
+[   35.215] renpy:   File "app0:/renpy.zip/renpy/main.py", line 367, in main
+[   35.228] renpy:     renpy.loader.index_files()
+[   35.247] renpy:   File "app0:/renpy.zip/renpy/loader.py", line 252, in index_files
+[   35.271] renpy:     for _dir, fn in listdirfiles():
+[   35.284] renpy:                     ^^^^^^^^^^^^^^
+[   35.303] renpy:   File "app0:/renpy.zip/renpy/loader.py", line 485, in listdirfiles
+[   35.327] renpy:     scandirfiles()
+[   35.340] renpy:   File "app0:/renpy.zip/renpy/loader.py", line 374, in scandirfiles
+[   35.360] renpy:     i(add, seen)
+[   35.383] renpy:   File "app0:/renpy.zip/renpy/loader.py", line 446, in scandirfiles_from_filesystem
+[   35.396] renpy:     for j in walkdir(i):
+[   35.415] renpy:              ^^^^^^^^^^
+[   35.439] renpy:   File "app0:/renpy.zip/renpy/loader.py", line 300, in walkdir
+[   35.452] renpy:     yield from walkdir(de.path, elide)
+[   35.471] renpy:   File "app0:/renpy.zip/renpy/loader.py", line 300, in walkdir
+[   35.495] renpy:     yield from walkdir(de.path, elide)
+[   35.508] renpy:   File "app0:/renpy.zip/renpy/loader.py", line 300, in walkdir
+[   35.527] renpy:     yield from walkdir(de.path, elide)
+[   35.551] renpy:   [Previous line repeated 2 more times]
+[   35.564] renpy:   File "app0:/renpy.zip/renpy/loader.py", line 299, in walkdir
+[   35.583] renpy:     if de.is_dir():
+[   35.607] renpy:        ^^^^^^^^^^^
+[   35.620] renpy: OSError: [Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calendar/calendar.rpy'
+[   35.650] renpy: During handling of the above exception, another exception occurred:
+[   35.677] renpy: Traceback (most recent call last):
+[   35.696] renpy:   File "app0:/renpy.zip/renpy/editor.py", line 103, in open
+[   35.718] renpy:     subprocess.call(["xdg-open", filename])
+[   35.735] renpy:   File "app0:/python312.zip/subprocess.py", line 392, in call
+[   35.752] renpy:     with Popen(*popenargs, **kwargs) as p:
+[   35.774] renpy:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[   35.791] renpy:   File "app0:/python312.zip/subprocess.py", line 821, in __init__
+[   35.810] renpy:     raise OSError(
+[   35.832] renpy: OSError: [Errno 134] linux does not support processes.
+[   35.873] game: boot: device paths enabled (cwd 'app0:')
+[   35.884] game: boot: renpy.py main() for ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam (renderer gles2)
+[   35.898] game: boot: no console: sys.stderr and sys.stdout discard writes (as upstream null_files)
+[   35.904] game: boot: stack watchdog -> ux0:data/RenPy-Vita/boot_stacks.txt
+[   35.911] game: boot: game returned exit status 1 after 11.58 s
+[   35.921] game: boot: image cache limit in effect: 0.0 MB
+[   35.936] game: ---- log.txt (59 lines, last 59) ----
+[   35.942] game:   2026-11-22 23:06:16 UTC
+[   35.949] game:   vita-3.73-armv7l-32bit
+[   35.959] game:   Ren'Py 8.5.3.26051504+unofficial
+[   35.973] game:   
+[   35.979] game:   
+[   35.986] game:   Full traceback:
+[   35.996] game:     File "renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+[   36.011] game:     File "renpy.zip/renpy/main.py", line 367, in main
+[   36.017] game:     File "renpy.zip/renpy/loader.py", line 252, in index_files
+[   36.023] game:     File "renpy.zip/renpy/loader.py", line 485, in listdirfiles
+[   36.034] game:     File "renpy.zip/renpy/loader.py", line 374, in scandirfiles
+[   36.048] game:     File "renpy.zip/renpy/loader.py", line 446, in scandirfiles_from_filesystem
+[   36.055] game:     File "renpy.zip/renpy/loader.py", line 300, in walkdir
+[   36.061] game:     File "renpy.zip/renpy/loader.py", line 300, in walkdir
+[   36.072] game:     File "renpy.zip/renpy/loader.py", line 300, in walkdir
+[   36.086] game:   [Previous line repeated 2 more times]
+[   36.092] game:     File "renpy.zip/renpy/loader.py", line 299, in walkdir
+[   36.099] game:   OSError: [Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calendar/calendar.rpy'
+[   36.110] game:   
+[   36.124] game:   Before loading the script.
+[   36.180] game:   OSError: [Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calendar/calendar.rpy'
+[   36.187] game:   Traceback (most recent call last):
+[   36.196] game:     File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+[   36.208] game:       renpy.main.main()
+[   36.221] game:     File "app0:/renpy.zip/renpy/main.py", line 367, in main
+[   36.228] game:       renpy.loader.index_files()
+[   36.237] game:     File "app0:/renpy.zip/renpy/loader.py", line 252, in index_files
+[   36.249] game:       for _dir, fn in listdirfiles():
+[   36.262] game:                       ^^^^^^^^^^^^^^
+[   36.269] game:     File "app0:/renpy.zip/renpy/loader.py", line 485, in listdirfiles
+[   36.278] game:       scandirfiles()
+[   36.290] game:     File "app0:/renpy.zip/renpy/loader.py", line 374, in scandirfiles
+[   36.302] game:       i(add, seen)
+[   36.310] game:     File "app0:/renpy.zip/renpy/loader.py", line 446, in scandirfiles_from_filesystem
+[   36.319] game:       for j in walkdir(i):
+[   36.330] game:                ^^^^^^^^^^
+[   36.343] game:     File "app0:/renpy.zip/renpy/loader.py", line 300, in walkdir
+[   36.350] game:       yield from walkdir(de.path, elide)
+[   36.359] game:     File "app0:/renpy.zip/renpy/loader.py", line 300, in walkdir
+[   36.371] game:       yield from walkdir(de.path, elide)
+[   36.384] game:     File "app0:/renpy.zip/renpy/loader.py", line 300, in walkdir
+[   36.391] game:       yield from walkdir(de.path, elide)
+[   36.400] game:     [Previous line repeated 2 more times]
+[   36.411] game:     File "app0:/renpy.zip/renpy/loader.py", line 299, in walkdir
+[   36.424] game:       if de.is_dir():
+[   36.431] game:          ^^^^^^^^^^^
+[   36.440] game:   OSError: [Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calendar/calendar.rpy'
+[   36.452] game:   
+[   36.464] game:   During handling of the above exception, another exception occurred:
+[   36.471] game:   
+[   36.482] game:   Traceback (most recent call last):
+[   36.498] game:     File "app0:/renpy.zip/renpy/editor.py", line 103, in open
+[   36.504] game:       subprocess.call(["xdg-open", filename])
+[   36.513] game:     File "app0:/python312.zip/subprocess.py", line 392, in call
+[   36.524] game:       with Popen(*popenargs, **kwargs) as p:
+[   36.537] game:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[   36.544] game:     File "app0:/python312.zip/subprocess.py", line 821, in __init__
+[   36.555] game:       raise OSError(
+[   36.571] game:   OSError: [Errno 134] linux does not support processes.
+[   36.578] game: ---- traceback.txt (25 lines, last 25) ----
+[   36.587] game:   ﻿I'm sorry, but an uncaught exception occurred.
+[   36.599] game:   
+[   36.610] game:   Before loading the script.
+[   36.617] game:   OSError: [Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calendar/calendar.rpy'
+[   36.628] game:   
+[   36.636] game:   -- Full Traceback ------------------------------------------------------------
+[   36.642] game:   
+[   36.651] game:   Traceback (most recent call last):
+[   36.663] game:     File "renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+[   36.676] game:     File "renpy.zip/renpy/main.py", line 367, in main
+[   36.683] game:     File "renpy.zip/renpy/loader.py", line 252, in index_files
+[   36.693] game:     File "renpy.zip/renpy/loader.py", line 485, in listdirfiles
+[   36.709] game:     File "renpy.zip/renpy/loader.py", line 374, in scandirfiles
+[   36.716] game:     File "renpy.zip/renpy/loader.py", line 446, in scandirfiles_from_filesystem
+[   36.726] game:     File "renpy.zip/renpy/loader.py", line 300, in walkdir
+[   36.738] game:     File "renpy.zip/renpy/loader.py", line 300, in walkdir
+[   36.748] game:     File "renpy.zip/renpy/loader.py", line 300, in walkdir
+[   36.755] game:   [Previous line repeated 2 more times]
+[   36.766] game:     File "renpy.zip/renpy/loader.py", line 299, in walkdir
+[   36.782] game:   OSError: [Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calendar/calendar.rpy'
+[   36.789] game:   
+[   36.799] game:   vita-3.73-armv7l-32bit armv7l
+[   36.814] game:   Ren'Py 8.5.3.26051504+unofficial
+[   36.820] game:    
+[   36.828] game:   Mon Nov 23 00:06:16 2026
+[   36.839] hangwatch: disarmed (timeout 45 s after the first heartbeat)
+[   36.854] game: ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam RESULT: FAIL
+[   37.181] game: heap in use=23719008 arena=24236032; 16.50 s since launch from the picker
+[   42.513] platform shutdown

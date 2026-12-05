@@ -1,0 +1,47 @@
+[    0.010] RenPy-Vita 0.1.0 (RPVT00001) starting
+[    0.011] log file: ux0:data/RenPy-Vita/log.txt
+[    0.011] build: host | host
+[    0.012] app: RenPy-Vita 0.1.0 title=RPVT00001
+[    0.015] startup: S1 ctor101-reached
+[    0.016] startup: S2 ctor65535-reached
+[    0.016] S3 main-reached (constructors: first=ran last=ran)
+[    0.016] S0 imm_anchor=0x810EB9CD reloc_anchor=0x810EB9CD delta=0
+[    0.017] S0 image loaded at its link address (or no relocations exist)
+[    0.017] S5 init_array start=0x82200000 end=0x82200024 count=9
+[    0.023] S6 modid=0x40010001 name=RenPyVita
+[    0.029] S6 seg0 vaddr=0x81011000 memsz=0x010EE66C
+[    0.050] S6 seg1 vaddr=0x82200000 memsz=0x007AB2F4
+[    0.059] S6 seg2 vaddr=0x00000000 memsz=0x00000000
+[    0.069] S7 firmware=3.73 code=0x03730000
+[    0.080] S8 memory available=1 size=16 ram_free=0x0A000000 cdram_free=0x07000000 phycont_free=0x01A00000
+[    0.092] heap: newlib heap 174 MiB (user RAM free before it: 334 MiB; SDK default 128 MiB) - D-042
+[    0.161] webp: libwebp (vdpm 1.6.0) lossy OK exact | alpha OK exact | lossless OK exact -> PASS
+[    0.170] webp: SDL_image IMG_Load_RW: lossy OK | alpha OK | lossless OK
+[    0.176] memory at launch: ram_free=167772160 cdram_free=117440512 phycont_free=27262976
+[    0.188] shader compiler: ur0:data/libshacccg.suprx
+[    1.521] renderer: pool probe: CDRAM pool wanted 96 MiB (+16 MiB sceGxm parameter buffer), granted 96 -> pool 96 MiB; RAM (uncached) wanted 72 MiB, largest granted 72 -> pool 68 MiB
+[    1.942] thread: created 'vitaGL Garbage Collector' prio 0x10000100 stack 64 KiB affinity 0x0 by 'RPVT00001' -> 0x4001012f
+[    3.487] thread: created 'vitaGL Splashscreen' prio 0x40 stack 64 KiB affinity 0x70000 by 'RPVT00001' -> 0x40010153
+[    3.507] renderer: vglInitWithCustomSizes returned 0 (0 = normal full-resolution init, 1 = resolution was clamped)
+[    3.520] renderer: VitaGL initialised, 960x544, legacy 1 MiB + ram 68 MiB + vram 96 MiB + phycont 2 MiB + cdlg 1 MiB pools, no MSAA (D-044)
+[    3.526] GL_VENDOR: Rinnegatamante
+[    3.532] GL_RENDERER: SGX543MP4+
+[    3.540] GL_VERSION: OpenGL ES 2.0 VitaGL
+[    3.550] GL_MAX_TEXTURE_SIZE: 4096
+[    3.559] GL_MAX_RENDERBUFFER_SIZE: 4096
+[    3.571] GL_MAX_VIEWPORT_DIMS: 4096 x 4096
+[    3.582] GL_EXTENSIONS: GL_AMD_compressed_ATC_texture GL_ARB_fragment_shader GL_ARB_framebuffer_object GL_ARB_get_program_binary GL_ARB_multitexture GL_ARB_sampler_objects GL_ARB_shading_language_100 GL_ARB_texture_compression GL_ARB_texture_compression_rgtc GL_ARB_vertex_buffer_object GL_EXT_abgr GL_EXT_bgra GL_EXT_color_buffer_half_float GL_EXT_debug_marker GL_EXT_direct_state_access GL_EXT_draw_instanced GL_EXT_framebuffer_object GL_EXT_map_buffer_range GL_EXT_packed_depth_stencil GL_EXT_packed_float GL_EXT_read_format_bgra GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_dxt3 GL_EXT_texture_compression_dxt5 GL_EXT_texture_compression_s3tc GL_EXT_texture_env_add GL_EXT_texture_env_combine GL_ARB_texture_env_dot3 GL_EXT_texture_format_BGRA8888 GL_EXT_Cg_shader GL_IMG_texture_compression_pvrtc GL_IMG_user_clip_plane GL_NVX_gpu_memory_info GL_NV_fbo_color_attachments GL_OES_compressed_ETC1_RGB8_textur...
+[    4.614] renderer: proof frame drawn (clear + swap)
+[    6.563] picker: [0] boot_game | title="boot_game" (folder) | playable | Ren'Py ? py0 | rpyc=1 rpy=1 rpa=0 img=0 audio=0 video=0 bytes=545407 | exe=no icon=no | played 83s | Ren'Py version unknown
+[    6.573] picker: [1] Methods-1.0-market | title="Methods" (launcher) | playable | Ren'Py 8.3.0.24082114 py3 | rpyc=33 rpy=0 rpa=1 img=2 audio=0 video=0 bytes=353054670 | exe=yes icon=no | played 6826s
+[    6.583] picker: [2] Echo-1.01-pc | title="Echo" (config.name) | unsupported | Ren'Py 7.2.2 py2 | rpyc=49 rpy=48 rpa=0 img=1045 audio=305 video=1 bytes=696597604 | exe=yes icon=yes | played 0s | made with Ren'Py 7.2.2 (Python 2); needs Ren'Py 8
+[    6.592] picker: 3 entries (2 playable) in 0.90 s
+[    6.602] picker: ready (D-040); X play, Triangle options
+[    6.917] picker: slow frame 302 ms (buttons 0x000)
+[    7.091] picker: slow frame 160 ms (buttons 0x000)
+[    9.142] picker: slow frame 158 ms (buttons 0x002)
+[    9.725] picker: slow frame 173 ms (buttons 0x002)
+[   10.709] picker: slow frame 156 ms (buttons 0x001)
+[   10.914] picker: slow frame 61 ms (buttons 0x001)
+[   11.793] picker: slow frame 155 ms (buttons 0x002)
+[   14.640] picker: 426 frames in 10.0 s, mean 18.7 ms, max 302 ms

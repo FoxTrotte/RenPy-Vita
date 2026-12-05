@@ -1,0 +1,169 @@
+=== THREADS ===
+    RPVT00001
+        ID: 0x40010003
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe0007764 (SceLibKernel@1 + 0x6304)
+    SceCommonDialogWorker
+        ID: 0x400100c3
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe0007764 (SceLibKernel@1 + 0x6304)
+    vitaGL Garbage Collector
+        ID: 0x4001011b
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe0007764 (SceLibKernel@1 + 0x6304)
+    SceGxmDisplayQueue
+        ID: 0x40010127
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe0007b74 (SceLibKernel@1 + 0x6714)
+    pthread
+        ID: 0x403e026d
+        Stop reason: 0x0 (No reason)
+        Status: 0x1 (Running)
+        PC: 0xe0007764 (SceLibKernel@1 + 0x6304)
+    pthread
+        ID: 0x401b0281
+        Stop reason: 0x0 (No reason)
+        Status: 0x2 ()
+        PC: 0xe0007764 (SceLibKernel@1 + 0x6304)
+    renpyvita_hangwatch
+        ID: 0x401002a1
+        Stop reason: 0x30002 (Undefined instruction exception)
+        Status: 0x1 (Running)
+        PC: 0x8112795c (RenPyVita@1 + 0xdc95c)
+    pthread
+        ID: 0x402b02b9
+        Stop reason: 0x0 (No reason)
+        Status: 0x1 (Running)
+        PC: 0xe0007ad4 (SceLibKernel@1 + 0x6674)
+    SDLTimer
+        ID: 0x402a03a9
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe0007764 (SceLibKernel@1 + 0x6304)
+    pthread
+        ID: 0x402903f9
+        Stop reason: 0x0 (No reason)
+        Status: 0x2 ()
+        PC: 0xe0007764 (SceLibKernel@1 + 0x6304)
+    SDLAudioP1
+        ID: 0x400d04d1
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0x81bc5e68 (RenPyVita@1 + 0xb7ae68)
+
+=== THREAD "renpyvita_hangwatch" <0x401002a1> CRASHED (Undefined instruction exception) ===
+
+DISASSEMBLY AROUND PC: 0x8112795c (ARM):
+
+810dc94c <pyhost_hangwatch_main+0x64>:
+        if (!g_hangwatch_armed || g_heartbeat_count == 0) {
+            continue;
+        }
+        age = sceKernelGetProcessTimeLow() - g_heartbeat_us;
+        if (age > PYHOST_HANG_TIMEOUT_US) {
+            platform_log("hangwatch: no Python heartbeat for %.1f s (after %u beats): a thread is holding "
+810dc94c:	0ba1      	lsrs	r1, r4, #14
+810dc94e:	9100      	str	r1, [sp, #0]
+810dc950:	ec53 2b30 	vmov	r2, r3, d16
+810dc954:	f7fe f84c 	bl	810da9f0 <platform_log>
+                         "the GIL inside C or the scheduler starves Python threads; trapping deliberately so "
+                         "the core dump records every thread's PC/LR",
+                         (double)age / 1e6, g_heartbeat_count);
+            platform_log_flush();
+810dc958:	f7fe f92e 	bl	810dabb8 <platform_log_flush>
+            __builtin_trap();
+!!! 		deff      	udf	#255	@ 0xff !!!
+810dc95e:	bf00      	nop
+810dc960:	00000000 	.word	0x00000000
+810dc964:	412e8480 	.word	0x412e8480
+
+810dc968 <pyhost_log_python_error.isra.0>:
+        ++depth;
+    }
+    Py_XDECREF(tb);
+}
+
+static int pyhost_log_python_error(const char *where)
+810dc968:	e92d 4ff0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+
+
+DISASSEMBLY AROUND LR: 0x8112795c (Thumb):
+
+810dc94c <pyhost_hangwatch_main+0x64>:
+        if (!g_hangwatch_armed || g_heartbeat_count == 0) {
+            continue;
+        }
+        age = sceKernelGetProcessTimeLow() - g_heartbeat_us;
+        if (age > PYHOST_HANG_TIMEOUT_US) {
+            platform_log("hangwatch: no Python heartbeat for %.1f s (after %u beats): a thread is holding "
+810dc94c:	0ba1      	lsrs	r1, r4, #14
+810dc94e:	9100      	str	r1, [sp, #0]
+810dc950:	ec53 2b30 	vmov	r2, r3, d16
+810dc954:	f7fe f84c 	bl	810da9f0 <platform_log>
+                         "the GIL inside C or the scheduler starves Python threads; trapping deliberately so "
+                         "the core dump records every thread's PC/LR",
+                         (double)age / 1e6, g_heartbeat_count);
+            platform_log_flush();
+810dc958:	f7fe f92e 	bl	810dabb8 <platform_log_flush>
+            __builtin_trap();
+!!! 		deff      	udf	#255	@ 0xff !!!
+810dc95e:	bf00      	nop
+810dc960:	00000000 	.word	0x00000000
+810dc964:	412e8480 	.word	0x412e8480
+
+810dc968 <pyhost_log_python_error.isra.0>:
+        ++depth;
+    }
+    Py_XDECREF(tb);
+}
+
+static int pyhost_log_python_error(const char *where)
+810dc968:	e92d 4ff0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+
+REGISTERS:
+    R0: 0xda
+    R1: 0xdeadbeef
+    R2: 0x4c5ec779
+    R3: 0x4c5ec779
+    R4: 0x8251126c
+    R5: 0xf4240
+    R6: 0x82511270
+    R7: 0x82511274
+    R8: 0x2aea540
+    R9: 0xdeadbeef
+    R10: 0xdeadbeef
+    R11: 0xdeadbeef
+    R12: 0xdeadbeef
+    SP: 0x821e0fe0
+    PC: 0x8112795c (RenPyVita@1 + 0xdc95c)
+    LR: 0x8112795d (RenPyVita@1 + 0xdc95d)
+
+STACK CONTENTS AROUND SP:
+          0x821e0fa0: 0xffffffff
+          0x821e0fa4: 0xffffffff
+          0x821e0fa8: 0xffffffff
+          0x821e0fac: 0xffffffff
+          0x821e0fb0: 0xffffffff
+          0x821e0fb4: 0xffffffff
+          0x821e0fb8: 0xffffffff
+          0x821e0fbc: 0xffffffff
+          0x821e0fc0: 0xffffffff
+          0x821e0fc4: 0xffffffff
+          0x821e0fc8: 0xffffffff
+          0x821e0fcc: 0x81127959 (RenPyVita@1 + 0xdc959)
+          0x821e0fd0: 0x81bc8764 (RenPyVita@1 + 0xb7d764)
+          0x821e0fd4: 0xb
+          0x821e0fd8: 0xba6efc37
+          0x821e0fdc: 0x4046f365
+    SP => 0x821e0fe0: 0xb
+          0x821e0fe4: 0xffffffff
+          0x821e0fe8: 0xdeadbeef
+          0x821e0fec: 0xdeadbeef
+          0x821e0ff0: 0xdeadbeef
+          0x821e0ff4: 0xdeadbeef
+          0x821e0ff8: 0xdeadbeef
+          0x821e0ffc: 0xe0001b9d (SceLibKernel@1 + 0x73d)

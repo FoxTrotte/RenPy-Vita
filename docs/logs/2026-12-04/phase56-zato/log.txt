@@ -1,0 +1,274 @@
+[    0.043] RenPy-Vita 0.1.0 (RPVT00001) starting
+[    0.043] log file: ux0:data/RenPy-Vita/log.txt (previous run: ux0:data/RenPy-Vita/log-previous.txt)
+[    0.044] build: host | host
+[    0.044] app: RenPy-Vita 0.1.0 title=RPVT00001
+[    0.050] startup: S1 ctor101-reached
+[    0.051] startup: S2 ctor65535-reached
+[    0.051] S3 main-reached (constructors: first=ran last=ran)
+[    0.051] S0 imm_anchor=0x811264A1 reloc_anchor=0x811264A1 delta=0
+[    0.052] S0 image loaded at its link address (or no relocations exist)
+[    0.060] S5 init_array start=0x82500000 end=0x82500024 count=9
+[    0.073] S6 modid=0x40010001 name=RenPyVita
+[    0.086] S6 seg0 vaddr=0x81045000 memsz=0x013E3ED8
+[    0.100] S6 seg1 vaddr=0x82500000 memsz=0x008C304C
+[    0.107] S6 seg2 vaddr=0x00000000 memsz=0x00000000
+[    0.114] S7 firmware=3.73 code=0x03730000
+[    0.123] S8 memory available=1 size=16 ram_free=0x0A000000 cdram_free=0x07000000 phycont_free=0x01A00000
+[    0.134] heap: newlib heap 170 MiB (user RAM free before it: 330 MiB; SDK default 128 MiB) - D-042
+[    0.149] webp: libwebp (vdpm 1.6.0) lossy OK exact | alpha OK exact | lossless OK exact -> PASS
+[    0.165] webp: SDL_image IMG_Load_RW: lossy OK | alpha OK | lossless OK
+[    0.178] memory at launch: ram_free=167772160 cdram_free=117440512 phycont_free=27262976
+[    0.248] shader compiler: ur0:data/libshacccg.suprx
+[    1.706] renderer: pool probe: CDRAM pool wanted 96 MiB (+16 MiB sceGxm parameter buffer), granted 96 -> pool 96 MiB; RAM (uncached) wanted 72 MiB, largest granted 72 -> pool 68 MiB
+[    1.715] renderer: VitaGL boot logo off (blank splash)
+[    2.140] thread: created 'vitaGL Garbage Collector' prio 0x10000100 stack 64 KiB affinity 0x0 by 'RPVT00001' -> 0x4001012f
+[    3.665] thread: created 'vitaGL Splashscreen' prio 0x40 stack 64 KiB affinity 0x70000 by 'RPVT00001' -> 0x4001014f
+[    3.685] renderer: vglInitWithCustomSizes returned 0 (0 = normal full-resolution init, 1 = resolution was clamped)
+[    3.698] renderer: VitaGL initialised, 960x544, legacy 1 MiB + ram 68 MiB + vram 96 MiB + phycont 2 MiB pools (none in the system-dialog memory), no MSAA (D-044)
+[    3.714] GL_VENDOR: Rinnegatamante
+[    3.721] GL_RENDERER: SGX543MP4+
+[    3.728] GL_VERSION: OpenGL ES 2.0 VitaGL
+[    3.737] GL_MAX_TEXTURE_SIZE: 4096
+[    3.748] GL_MAX_RENDERBUFFER_SIZE: 4096
+[    3.758] GL_MAX_VIEWPORT_DIMS: 4096 x 4096
+[    3.771] GL_EXTENSIONS: GL_AMD_compressed_ATC_texture GL_ARB_fragment_shader GL_ARB_framebuffer_object GL_ARB_get_program_binary GL_ARB_multitexture GL_ARB_sampler_objects GL_ARB_shading_language_100 GL_ARB_texture_compression GL_ARB_texture_compression_rgtc GL_ARB_vertex_buffer_object GL_EXT_abgr GL_EXT_bgra GL_EXT_color_buffer_half_float GL_EXT_debug_marker GL_EXT_direct_state_access GL_EXT_draw_instanced GL_EXT_framebuffer_object GL_EXT_map_buffer_range GL_EXT_packed_depth_stencil GL_EXT_packed_float GL_EXT_read_format_bgra GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_dxt3 GL_EXT_texture_compression_dxt5 GL_EXT_texture_compression_s3tc GL_EXT_texture_env_add GL_EXT_texture_env_combine GL_ARB_texture_env_dot3 GL_EXT_texture_format_BGRA8888 GL_EXT_Cg_shader GL_IMG_texture_compression_pvrtc GL_IMG_user_clip_plane GL_NVX_gpu_memory_info GL_NV_fbo_color_attachments GL_OES_compressed_ETC1_RGB8_textur...
+[    3.812] renderer: proof frame drawn (clear + swap)
+[    3.889] asset: loaded app0:assets/splash.png: 960x544, 3 source channel(s), 2088960 decoded bytes
+[    3.909] renderer: texture id=1 960x544 (2088960 bytes)
+[   10.315] picker: [0] boot_game | title="boot_game" (folder) | playable | Ren'Py ? py0 | rpyc=1 rpy=1 rpa=0 img=0 audio=0 video=0 bytes=545407 depth=7 | exe=no icon=no | played 0s | Ren'Py version unknown
+[   10.327] picker: [1] ButterflySoup-2.20-pc | title="ButterflySoup" (launcher) | playable | Ren'Py 7.3.5 py2 | rpyc=0 rpy=0 rpa=1 img=0 audio=0 video=0 bytes=188132832 depth=8 | exe=yes icon=no | played 0s | made with Ren'Py 7.3.5: runs on this app's Ren'Py 7.8.7
+[   10.342] picker: [2] Echo-1.01-pc | title="Echo" (config.name) | playable | Ren'Py 7.2.2 py2 | rpyc=49 rpy=48 rpa=0 img=1045 audio=305 video=1 bytes=695852672 depth=10 | exe=yes icon=yes | played 0s | made with Ren'Py 7.2.2: runs on this app's Ren'Py 7.8.7
+[   10.357] picker: [3] WaniGame-1.10.2-DEMO-steam | title="I Wani Hug That Gator DEMO" (config.name) | playable | Ren'Py 8.3.7.25031702 py3 | rpyc=248 rpy=248 rpa=0 img=627 audio=161 video=9 bytes=234788884 depth=11 | exe=yes icon=yes | played 0s | some files nested too deep for the Vita: copied once, at the first start
+[   10.373] picker: [4] JustKissHerAlready-1.1-pc | title="JustKissHerAlready" (launcher) | playable | Ren'Py 8.2.3.24061702 py3 | rpyc=0 rpy=0 rpa=3 img=0 audio=0 video=0 bytes=94120765 depth=8 | exe=yes icon=no | played 0s
+[   10.390] picker: [5] Lake-of-Voices-1.1-pc | title="Lake-of-Voices" (launcher) | playable | Ren'Py 7.0.0 py2 | rpyc=0 rpy=0 rpa=1 img=0 audio=0 video=0 bytes=468903968 depth=8 | exe=yes icon=no | played 0s | made with Ren'Py 7.0.0: runs on this app's Ren'Py 7.8.7
+[   10.408] picker: [6] Methods-1.0-market | title="Methods" (launcher) | playable | Ren'Py 8.3.0.24082114 py3 | rpyc=33 rpy=0 rpa=1 img=2 audio=0 video=0 bytes=353163754 depth=9 | exe=yes icon=no | played 0s
+[   10.419] picker: [7] Naughty Doug_b23840619_ElEnemigos | title="Naughty Doug" (config.name) | playable | Ren'Py 8.5.3.26051504 py3 | rpyc=20 rpy=20 rpa=0 img=1656 audio=4889 video=78 bytes=1636245522 depth=11 | exe=yes icon=yes | played 0s | some files nested too deep for the Vita: copied once, at the first start
+[   10.432] picker: [8] portraitofaghost-1.2-market | title="portraitofaghost" (launcher) | playable | Ren'Py 8.2.1.24030407 py3 | rpyc=0 rpy=0 rpa=1 img=0 audio=0 video=0 bytes=116442615 depth=7 | exe=yes icon=no | played 0s
+[   10.446] picker: [9] SummertimeSaga-0-20-16-pc | title="SummertimeSaga" (launcher) | playable | Ren'Py 7.3.5 py2 | rpyc=0 rpy=0 rpa=5 img=1 audio=0 video=1 bytes=1193785040 depth=8 | exe=yes icon=no | played 0s | made with Ren'Py 7.3.5: runs on this app's Ren'Py 7.8.7
+[   10.462] picker: [10] summertimesaga-21.0.0-wip.8194-pc | title="summertimesaga" (launcher) | playable | Ren'Py ? py3 | rpyc=0 rpy=0 rpa=5 img=2 audio=0 video=0 bytes=1396747785 depth=7 | exe=yes icon=no | played 1978s | Ren'Py version unknown
+[   10.479] picker: [11] Twofold-1.0-pc | title="Twofold" (launcher) | playable | Ren'Py 7.5.3 py2 | rpyc=0 rpy=0 rpa=3 img=2 audio=0 video=0 bytes=384203134 depth=8 | exe=yes icon=yes | played 0s | made with Ren'Py 7.5.3: runs on this app's Ren'Py 7.8.7
+[   10.497] picker: [12] video_game | title="video_game" (folder) | playable | Ren'Py ? py0 | rpyc=1 rpy=1 rpa=0 img=0 audio=0 video=6 bytes=10032766 depth=7 | exe=no icon=no | played 0s | Ren'Py version unknown
+[   10.508] picker: [13] ZATO | title="ZATO" (launcher) | playable | Ren'Py 7.5.3 py2 | rpyc=0 rpy=0 rpa=4 img=0 audio=0 video=0 bytes=306354341 depth=6 | exe=yes icon=no | played 0s | made with Ren'Py 7.5.3: runs on this app's Ren'Py 7.8.7
+[   10.521] picker: [14] SouthScrimshaw-1.0-pc | title="SouthScrimshaw" (launcher) | unsupported | Ren'Py ? py2 | rpyc=0 rpy=0 rpa=1 img=0 audio=0 video=3 bytes=1599655497 depth=9 | exe=yes icon=no | played 0s | made with Ren'Py 7 or older (Python 2); not supported yet
+[   10.532] picker: 15 entries (14 playable) in 5.53 s
+[   10.544] picker: ready (D-040); X play, Triangle options
+[   10.888] picker: slow frame 328 ms (buttons 0x000)
+[   11.120] picker: slow frame 160 ms (buttons 0x000)
+[   11.273] picker: slow frame 145 ms (buttons 0x000)
+[   11.359] picker: slow frame 76 ms (buttons 0x000)
+[   13.956] picker: 161 frames in 10.0 s, mean 20.4 ms, max 328 ms
+[   22.129] picker: slow frame 182 ms (buttons 0x002)
+[   22.502] picker: slow frame 171 ms (buttons 0x002)
+[   22.704] picker: slow frame 188 ms (buttons 0x002)
+[   22.871] picker: slow frame 159 ms (buttons 0x002)
+[   23.032] picker: slow frame 153 ms (buttons 0x002)
+[   23.385] picker: slow frame 342 ms (buttons 0x002)
+[   23.690] picker: slow frame 292 ms (buttons 0x002)
+[   24.013] picker: slow frame 309 ms (buttons 0x002)
+[   24.398] picker: slow frame 370 ms (buttons 0x002)
+[   24.406] picker: 501 frames in 10.1 s, mean 20.6 ms, max 370 ms
+[   25.385] picker: slow frame 335 ms (buttons 0x002)
+[   25.810] picker: slow frame 309 ms (buttons 0x002)
+[   26.052] picker: slow frame 68 ms (buttons 0x002)
+[   28.263] picker: slow frame 344 ms (buttons 0x002)
+[   29.838] picker: chose ZATO (ux0:data/RenPy-Vita/games/ZATO, Ren'Py 7.5.3): renpy7.bin
+[   30.100] handoff: ux0:data/RenPy-Vita/handoff-to-renpy7.txt -> app0:/renpy7.bin (request: game ux0:data/RenPy-Vita/games/ZATO)
+[    0.002] RenPy-Vita 0.1.0 (RPVT00001) renpy7.bin continues the session
+[    0.017] build: host | host
+[    0.025] renpy7: Ren'Py 7 runtime with CPython 2.7.18 and Ren'Py 7.8.7 (D-068); argc 2; main stack 4096 KiB
+[    0.033] renpy7: argv[0] = 
+[    0.044] renpy7: argv[1] = --handoff
+[    0.069] renpy7: request "game ux0:data/RenPy-Vita/games/ZATO
+folder ZATO"
+[    0.084] renpy7: Python heap 173 MiB
+[    1.536] renderer: pool probe: CDRAM pool wanted 96 MiB (+16 MiB sceGxm parameter buffer), granted 96 -> pool 96 MiB; RAM (uncached) wanted 72 MiB, largest granted 72 -> pool 68 MiB
+[    1.546] renderer: VitaGL boot logo off (blank splash)
+[    1.972] thread: created 'vitaGL Garbage Collector' prio 0x10000100 stack 64 KiB affinity 0x0 by 'RPVT00001' -> 0x4001011b
+[    3.501] thread: created 'vitaGL Splashscreen' prio 0x40 stack 64 KiB affinity 0x70000 by 'RPVT00001' -> 0x4001013b
+[    3.521] renderer: vglInitWithCustomSizes returned 0 (0 = normal full-resolution init, 1 = resolution was clamped)
+[    3.530] renderer: VitaGL initialised, 960x544, legacy 1 MiB + ram 68 MiB + vram 96 MiB + phycont 2 MiB pools (none in the system-dialog memory), no MSAA (D-044)
+[    3.541] GL_VENDOR: Rinnegatamante
+[    3.553] GL_RENDERER: SGX543MP4+
+[    3.569] GL_VERSION: OpenGL ES 2.0 VitaGL
+[    3.577] GL_MAX_TEXTURE_SIZE: 4096
+[    3.585] GL_MAX_RENDERBUFFER_SIZE: 4096
+[    3.596] GL_MAX_VIEWPORT_DIMS: 4096 x 4096
+[    3.609] GL_EXTENSIONS: GL_AMD_compressed_ATC_texture GL_ARB_fragment_shader GL_ARB_framebuffer_object GL_ARB_get_program_binary GL_ARB_multitexture GL_ARB_sampler_objects GL_ARB_shading_language_100 GL_ARB_texture_compression GL_ARB_texture_compression_rgtc GL_ARB_vertex_buffer_object GL_EXT_abgr GL_EXT_bgra GL_EXT_color_buffer_half_float GL_EXT_debug_marker GL_EXT_direct_state_access GL_EXT_draw_instanced GL_EXT_framebuffer_object GL_EXT_map_buffer_range GL_EXT_packed_depth_stencil GL_EXT_packed_float GL_EXT_read_format_bgra GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_dxt3 GL_EXT_texture_compression_dxt5 GL_EXT_texture_compression_s3tc GL_EXT_texture_env_add GL_EXT_texture_env_combine GL_ARB_texture_env_dot3 GL_EXT_texture_format_BGRA8888 GL_EXT_Cg_shader GL_IMG_texture_compression_pvrtc GL_IMG_user_clip_plane GL_NVX_gpu_memory_info GL_NV_fbo_color_attachments GL_OES_compressed_ETC1_RGB8_textur...
+[    3.711] renderer: proof frame drawn (clear + swap)
+[    4.546] renderer: texture id=1 171x42 (28728 bytes)
+[    4.654] renderer: texture id=2 592x397 (940096 bytes)
+[    4.682] renderer: texture id=3 565x68 (153680 bytes)
+[    4.711] renderer: texture id=4 565x68 (153680 bytes)
+[    4.729] renderer: texture id=5 21x21 (1764 bytes)
+[    4.737] renderer: texture id=6 21x21 (1764 bytes)
+[    4.747] renderer: texture id=7 21x21 (1764 bytes)
+[    4.766] renderer: texture id=8 71x23 (6532 bytes)
+[    4.783] renderer: texture id=9 42x23 (3864 bytes)
+[    4.802] renderer: texture id=10 47x23 (4324 bytes)
+[    4.814] renderer: texture id=11 57x23 (5244 bytes)
+[    4.826] renderer: texture id=12 32x23 (2944 bytes)
+[    4.840] renderer: texture id=13 45x23 (4140 bytes)
+[    4.893] renderer: texture id=14 459x22 (40392 bytes)
+[    4.995] renderer: texture id=15 552x220 (485760 bytes)
+[    5.350] renderer: texture id=16 600x420 (1008000 bytes)
+[    5.371] renpy7: starting screen shown for ZATO
+[    5.384] renderer: shutdown (textures still owned by caller must be destroyed first)
+[    5.401] renpy7: image cache 64 MB (VitaGL free: vram 81.2 MiB, ram 31.5 MiB)
+[    5.463] renpy7: clocks CPU 444 MHz, GPU 222 MHz (set returned 0x00000000)
+[    5.824] python2: initialised 2.7.18 (default, Nov 28 2026, 20:51:54) 
+[GCC 15.2.0] in 0.35 s; sys.path = [app0:/renpy7.zip, app0:/python27.zip]; 63 native modules; default encoding utf-8
+[    5.836] thread: created 'pthread' prio 0x9f stack 128 KiB affinity 0x0 by 'RPVT00001' -> 0x40020139
+[    5.875] thread: created 'renpyvita_hangwatch' prio 0x40 stack 64 KiB affinity 0x0 by 'RPVT00001' -> 0x40020141
+[    5.946] hangwatch: armed (timeout 45 s after the first heartbeat)
+[    8.122] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x40010229
+[    8.132] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x4001026d
+[    8.152] boot: entering upstream renpy.py main() (live line; the full report follows when it returns)
+[    8.946] io: thread RPVT00001: 3620 reads (3600 KiB), 374 seeks, 1817 ms reading, longest 19 ms
+[    9.869] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x40010307
+[    9.956] io: thread RPVT00001: 515 reads (515 KiB), 137 seeks, 356 ms reading, longest 19 ms
+[   10.811] boot: restored for older games: renpy.loadsave.dumps
+[   10.825] boot: frames are clipped to the game's screen when it has bars around it, as OpenGL's viewport does on a PC (TEST_REPORT 7dh)
+[   10.835] boot: Ren'Py 7 file walk takes entry types from the listing (TEST_REPORT 7cq)
+[   10.875] boot: images of games drawn at twice the screen's size or more: half size (D-063, D-064; Ren'Py 7 since TEST_REPORT 7cv)
+[   10.888] boot: Ren'Py 7: config.max_mipmap_level 0 (upstream 1000)
+[   10.901] boot: timers of games made before Ren'Py 7.5 start at their first event, as there (TEST_REPORT 7df)
+[   10.910] boot: renpy.free_memory keeps up to 64 MB of images and collects garbage fully only when the heap grew (TEST_REPORT 7db)
+[   10.922] boot: names that are not loose files are not looked for on the memory card (TEST_REPORT 7db)
+[   10.940] boot: round() without decimal in 134 engine modules (TEST_REPORT 7db)
+[   10.955] boot: screens are prepared once, at the first interaction (TEST_REPORT 7db)
+[   10.964] boot: Ren'Py 7.8.7.25031702+unofficial: RenPy-Vita's other engine hooks (converted movies, deep files, FontGroup ranges, presplash throttle, tolerant file walk) are not ported to Ren'Py 7 yet (R7-4); upstream behaviour
+[   10.970] io: thread RPVT00001: 322 reads (322 KiB), 131 seeks, 276 ms reading, longest 19 ms
+[   10.976] boot: image cache default 64 MB (upstream 400); config.mipmap False (upstream True)
+[   13.096] renpy: 2026-12-04 01:17:24 UTC
+[   13.111] renpy: vita-3.73-armv7l-32bit
+[   13.132] renpy: Ren'Py 7.8.7.25031702+unofficial
+[   13.142] renpy: Full traceback:
+[   13.152] renpy:   File "app0:/renpy7.zip/renpy/bootstrap.py", line 359, in bootstrap
+[   13.164] renpy:   File "app0:/renpy7.zip/renpy/main.py", line 403, in main
+[   13.185] renpy:   File "app0:/renpy7.zip/renpy/loader.py", line 265, in index_archives
+[   13.194] renpy:   File "app0:/renpy7.zip/renpy/loader.py", line 137, in read_index
+[   13.203] renpy:   File "app0:/renpy7.zip/renpy/compat/pickle.py", line 45, in loads
+[   13.216] renpy: ValueError: unsupported pickle protocol: 5
+[   13.235] renpy: Before loading the script.
+[   13.249] renpy: ValueError: unsupported pickle protocol: 5
+[   13.303] renpy: Traceback (most recent call last):
+[   13.323] renpy:   File "app0:/renpy7.zip/renpy/editor.py", line 107, in open
+[   13.346] renpy:   File "app0:/python27.zip/subprocess.py", line 177, in call
+[   13.429] renpy:   File "app0:/renpy7.zip/renpy/compat/__init__.py", line 191, in __init__
+[   13.448] renpy:   File "app0:/python27.zip/subprocess.py", line 399, in __init__
+[   13.473] renpy:   File "app0:/python27.zip/subprocess.py", line 933, in _execute_child
+[   13.498] renpy:   File "app0:/python27.zip/subprocess.py", line 871, in pipe_cloexec
+[   13.522] renpy:   File "app0:/python27.zip/subprocess.py", line 857, in _set_cloexec_flag
+[   13.547] renpy: AttributeError: 'NoneType' object has no attribute 'fcntl'
+[   13.990] io: thread 0x40010229: 240 reads (235 KiB), 1 seeks, 412 ms reading, longest 68 ms
+[   14.449] hangwatch: disarmed (timeout 45 s after the first heartbeat)
+[   14.466] game: boot: device paths enabled (cwd 'app0:')
+[   14.473] game: boot: renpy.py main() for ux0:data/RenPy-Vita/games/ZATO (renderer gles2)
+[   14.481] game: boot: stack watchdog -> ux0:data/RenPy-Vita/boot_stacks.txt
+[   14.492] game: boot: freeze watch: the main thread's stack goes to the log after 2 s without a frame (D-067)
+[   14.508] game: boot: game returned exit status 1 after 6.24 s
+[   14.515] game: boot: image cache limit in effect: 0.0 MB
+[   14.525] game: ---- log.txt (24 lines, last 24) ----
+[   14.536] game:   2026-12-04 01:17:24 UTC
+[   14.609] game:   vita-3.73-armv7l-32bit
+[   14.618] game:   Ren'Py 7.8.7.25031702+unofficial
+[   14.630] game:   
+[   14.647] game:   
+[   14.654] game:   Full traceback:
+[   14.665] game:     File "app0:/renpy7.zip/renpy/bootstrap.py", line 359, in bootstrap
+[   14.677] game:     File "app0:/renpy7.zip/renpy/main.py", line 403, in main
+[   14.692] game:     File "app0:/renpy7.zip/renpy/loader.py", line 265, in index_archives
+[   14.700] game:     File "app0:/renpy7.zip/renpy/loader.py", line 137, in read_index
+[   14.712] game:     File "app0:/renpy7.zip/renpy/compat/pickle.py", line 45, in loads
+[   14.729] game:   ValueError: unsupported pickle protocol: 5
+[   14.738] game:   
+[   14.748] game:   Before loading the script.
+[   14.761] game:   ValueError: unsupported pickle protocol: 5
+[   14.774] game:   Traceback (most recent call last):
+[   14.782] game:     File "app0:/renpy7.zip/renpy/editor.py", line 107, in open
+[   14.794] game:     File "app0:/python27.zip/subprocess.py", line 177, in call
+[   14.864] game:     File "app0:/renpy7.zip/renpy/compat/__init__.py", line 191, in __init__
+[   14.873] game:     File "app0:/python27.zip/subprocess.py", line 399, in __init__
+[   14.885] game:     File "app0:/python27.zip/subprocess.py", line 933, in _execute_child
+[   14.901] game:     File "app0:/python27.zip/subprocess.py", line 871, in pipe_cloexec
+[   14.908] game:     File "app0:/python27.zip/subprocess.py", line 857, in _set_cloexec_flag
+[   14.918] game:   AttributeError: 'NoneType' object has no attribute 'fcntl'
+[   14.930] game: ---- traceback.txt (19 lines, last 19) ----
+[   14.947] game:   ﻿I'm sorry, but an uncaught exception occurred.
+[   14.955] game:   
+[   14.967] game:   Before loading the script.
+[   14.984] game:   ValueError: unsupported pickle protocol: 5
+[   14.992] game:   
+[   15.002] game:   -- Full Traceback ------------------------------------------------------------
+[   15.015] game:   
+[   15.029] game:   Full traceback:
+[   15.037] game:     File "app0:/renpy7.zip/renpy/bootstrap.py", line 359, in bootstrap
+[   15.049] game:     File "app0:/renpy7.zip/renpy/main.py", line 403, in main
+[   15.122] game:     File "app0:/renpy7.zip/renpy/loader.py", line 265, in index_archives
+[   15.131] game:     File "app0:/renpy7.zip/renpy/loader.py", line 137, in read_index
+[   15.142] game:     File "app0:/renpy7.zip/renpy/compat/pickle.py", line 45, in loads
+[   15.155] game:   ValueError: unsupported pickle protocol: 5
+[   15.168] game:   
+[   15.176] game:   vita-3.73-armv7l-32bit armv7l
+[   15.188] game:   Ren'Py 7.8.7.25031702+unofficial
+[   15.205] game:    
+[   15.213] game:   Fri Dec  4 02:17:24 2026
+[   15.850] renpy7: ux0:data/RenPy-Vita/games/ZATO RESULT: FAIL
+[   15.858] renpy7: back to the picker
+[   15.967] handoff: ux0:data/RenPy-Vita/handoff-to-picker.txt -> app0:/eboot.bin (request: game FAIL 10.0 ux0:data/RenPy-Vita/games/ZATO)
+[    0.005] RenPy-Vita 0.1.0 (RPVT00001) eboot.bin continues the session
+[    0.025] build: host | host
+[    0.042] app: RenPy-Vita 0.1.0 title=RPVT00001
+[    0.053] startup: S1 ctor101-reached
+[    0.066] startup: S2 ctor65535-reached
+[    0.082] S3 main-reached (constructors: first=ran last=ran)
+[    0.090] S0 imm_anchor=0x8112E4A1 reloc_anchor=0x8112E4A1 delta=0
+[    0.100] S0 image loaded at its link address (or no relocations exist)
+[    0.112] S5 init_array start=0x82500000 end=0x82500024 count=9
+[    0.129] S6 modid=0x40010001 name=RenPyVita
+[    0.138] S6 seg0 vaddr=0x8104D000 memsz=0x013E3ED8
+[    0.150] S6 seg1 vaddr=0x82500000 memsz=0x008C304C
+[    0.224] S6 seg2 vaddr=0x00000000 memsz=0x00000000
+[    0.232] S7 firmware=3.73 code=0x03730000
+[    0.242] S8 memory available=1 size=16 ram_free=0x0A000000 cdram_free=0x07000000 phycont_free=0x01A00000
+[    0.255] heap: newlib heap 170 MiB (user RAM free before it: 330 MiB; SDK default 128 MiB) - D-042
+[    0.273] webp: libwebp (vdpm 1.6.0) lossy OK exact | alpha OK exact | lossless OK exact -> PASS
+[    0.281] webp: SDL_image IMG_Load_RW: lossy OK | alpha OK | lossless OK
+[    0.294] memory at launch: ram_free=167772160 cdram_free=117440512 phycont_free=27262976
+[    0.303] shader compiler: ur0:data/libshacccg.suprx
+[    1.766] renderer: pool probe: CDRAM pool wanted 96 MiB (+16 MiB sceGxm parameter buffer), granted 96 -> pool 96 MiB; RAM (uncached) wanted 72 MiB, largest granted 72 -> pool 68 MiB
+[    1.775] renderer: VitaGL boot logo off (blank splash)
+[    2.201] thread: created 'vitaGL Garbage Collector' prio 0x10000100 stack 64 KiB affinity 0x0 by 'RPVT00001' -> 0x4001012f
+[    3.723] thread: created 'vitaGL Splashscreen' prio 0x40 stack 64 KiB affinity 0x70000 by 'RPVT00001' -> 0x4001014f
+[    3.744] renderer: vglInitWithCustomSizes returned 0 (0 = normal full-resolution init, 1 = resolution was clamped)
+[    3.753] renderer: VitaGL initialised, 960x544, legacy 1 MiB + ram 68 MiB + vram 96 MiB + phycont 2 MiB pools (none in the system-dialog memory), no MSAA (D-044)
+[    3.766] GL_VENDOR: Rinnegatamante
+[    3.775] GL_RENDERER: SGX543MP4+
+[    3.845] GL_VERSION: OpenGL ES 2.0 VitaGL
+[    3.853] GL_MAX_TEXTURE_SIZE: 4096
+[    3.866] GL_MAX_RENDERBUFFER_SIZE: 4096
+[    3.875] GL_MAX_VIEWPORT_DIMS: 4096 x 4096
+[    3.888] GL_EXTENSIONS: GL_AMD_compressed_ATC_texture GL_ARB_fragment_shader GL_ARB_framebuffer_object GL_ARB_get_program_binary GL_ARB_multitexture GL_ARB_sampler_objects GL_ARB_shading_language_100 GL_ARB_texture_compression GL_ARB_texture_compression_rgtc GL_ARB_vertex_buffer_object GL_EXT_abgr GL_EXT_bgra GL_EXT_color_buffer_half_float GL_EXT_debug_marker GL_EXT_direct_state_access GL_EXT_draw_instanced GL_EXT_framebuffer_object GL_EXT_map_buffer_range GL_EXT_packed_depth_stencil GL_EXT_packed_float GL_EXT_read_format_bgra GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_dxt3 GL_EXT_texture_compression_dxt5 GL_EXT_texture_compression_s3tc GL_EXT_texture_env_add GL_EXT_texture_env_combine GL_ARB_texture_env_dot3 GL_EXT_texture_format_BGRA8888 GL_EXT_Cg_shader GL_IMG_texture_compression_pvrtc GL_IMG_user_clip_plane GL_NVX_gpu_memory_info GL_NV_fbo_color_attachments GL_OES_compressed_ETC1_RGB8_textur...
+[    3.924] renderer: proof frame drawn (clear + swap)
+[    3.998] asset: loaded app0:assets/splash.png: 960x544, 3 source channel(s), 2088960 decoded bytes
+[    4.019] renderer: texture id=1 960x544 (2088960 bytes)
+[    9.485] picker: [0] boot_game | title="boot_game" (folder) | playable | Ren'Py ? py0 | rpyc=1 rpy=1 rpa=0 img=0 audio=0 video=0 bytes=545407 depth=7 | exe=no icon=no | played 0s | Ren'Py version unknown
+[    9.498] picker: [1] ButterflySoup-2.20-pc | title="ButterflySoup" (launcher) | playable | Ren'Py 7.3.5 py2 | rpyc=0 rpy=0 rpa=1 img=0 audio=0 video=0 bytes=188132832 depth=8 | exe=yes icon=no | played 0s | made with Ren'Py 7.3.5: runs on this app's Ren'Py 7.8.7
+[    9.515] picker: [2] Echo-1.01-pc | title="Echo" (config.name) | playable | Ren'Py 7.2.2 py2 | rpyc=49 rpy=48 rpa=0 img=1045 audio=305 video=1 bytes=695852672 depth=10 | exe=yes icon=yes | played 0s | made with Ren'Py 7.2.2: runs on this app's Ren'Py 7.8.7
+[    9.527] picker: [3] WaniGame-1.10.2-DEMO-steam | title="I Wani Hug That Gator DEMO" (config.name) | playable | Ren'Py 8.3.7.25031702 py3 | rpyc=248 rpy=248 rpa=0 img=627 audio=161 video=9 bytes=234788884 depth=11 | exe=yes icon=yes | played 0s | some files nested too deep for the Vita: copied once, at the first start
+[    9.544] picker: [4] JustKissHerAlready-1.1-pc | title="JustKissHerAlready" (launcher) | playable | Ren'Py 8.2.3.24061702 py3 | rpyc=0 rpy=0 rpa=3 img=0 audio=0 video=0 bytes=94120765 depth=8 | exe=yes icon=no | played 0s
+[    9.557] picker: [5] Lake-of-Voices-1.1-pc | title="Lake-of-Voices" (launcher) | playable | Ren'Py 7.0.0 py2 | rpyc=0 rpy=0 rpa=1 img=0 audio=0 video=0 bytes=468903968 depth=8 | exe=yes icon=no | played 0s | made with Ren'Py 7.0.0: runs on this app's Ren'Py 7.8.7
+[    9.574] picker: [6] Methods-1.0-market | title="Methods" (launcher) | playable | Ren'Py 8.3.0.24082114 py3 | rpyc=33 rpy=0 rpa=1 img=2 audio=0 video=0 bytes=353163754 depth=9 | exe=yes icon=no | played 0s
+[    9.588] picker: [7] Naughty Doug_b23840619_ElEnemigos | title="Naughty Doug" (config.name) | playable | Ren'Py 8.5.3.26051504 py3 | rpyc=20 rpy=20 rpa=0 img=1656 audio=4889 video=78 bytes=1636245522 depth=11 | exe=yes icon=yes | played 0s | some files nested too deep for the Vita: copied once, at the first start
+[    9.662] picker: [8] portraitofaghost-1.2-market | title="portraitofaghost" (launcher) | playable | Ren'Py 8.2.1.24030407 py3 | rpyc=0 rpy=0 rpa=1 img=0 audio=0 video=0 bytes=116442615 depth=7 | exe=yes icon=no | played 0s
+[    9.675] picker: [9] SummertimeSaga-0-20-16-pc | title="SummertimeSaga" (launcher) | playable | Ren'Py 7.3.5 py2 | rpyc=0 rpy=0 rpa=5 img=1 audio=0 video=1 bytes=1193785040 depth=8 | exe=yes icon=no | played 0s | made with Ren'Py 7.3.5: runs on this app's Ren'Py 7.8.7
+[    9.691] picker: [10] summertimesaga-21.0.0-wip.8194-pc | title="summertimesaga" (launcher) | playable | Ren'Py ? py3 | rpyc=0 rpy=0 rpa=5 img=2 audio=0 video=0 bytes=1396747785 depth=7 | exe=yes icon=no | played 1978s | Ren'Py version unknown
+[    9.723] picker: [11] Twofold-1.0-pc | title="Twofold" (launcher) | playable | Ren'Py 7.5.3 py2 | rpyc=0 rpy=0 rpa=3 img=2 audio=0 video=0 bytes=384203134 depth=8 | exe=yes icon=yes | played 0s | made with Ren'Py 7.5.3: runs on this app's Ren'Py 7.8.7
+[    9.740] picker: [12] video_game | title="video_game" (folder) | playable | Ren'Py ? py0 | rpyc=1 rpy=1 rpa=0 img=0 audio=0 video=6 bytes=10032766 depth=7 | exe=no icon=no | played 0s | Ren'Py version unknown
+[    9.753] picker: [13] ZATO | title="ZATO" (launcher) | playable | Ren'Py 7.5.3 py2 | rpyc=0 rpy=0 rpa=4 img=0 audio=0 video=0 bytes=306354341 depth=6 | exe=yes icon=no | played 9s | made with Ren'Py 7.5.3: runs on this app's Ren'Py 7.8.7
+[    9.769] picker: [14] SouthScrimshaw-1.0-pc | title="SouthScrimshaw" (launcher) | unsupported | Ren'Py ? py2 | rpyc=0 rpy=0 rpa=1 img=0 audio=0 video=3 bytes=1599655497 depth=9 | exe=yes icon=no | played 0s | made with Ren'Py 7 or older (Python 2); not supported yet
+[    9.779] picker: 15 entries (14 playable) in 4.66 s
+[    9.792] picker: ready (D-040); X play, Triangle options
+[    9.812] picker: back from renpy7.bin: "game FAIL 10.0 ux0:data/RenPy-Vita/games/ZATO"
+[   15.207] picker: chose ZATO (ux0:data/RenPy-Vita/games/ZATO, Ren'Py 7.5.3): renpy7.bin
+[   15.470] handoff: ux0:data/RenPy-Vita/handoff-to-renpy7.txt -> app0:/renpy7.bin (request: game ux0:data/RenPy-Vita/games/ZATO)

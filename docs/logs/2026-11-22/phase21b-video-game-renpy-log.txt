@@ -1,0 +1,121 @@
+2026-11-22 19:42:44 UTC
+vita-3.73-armv7l-32bit
+Ren'Py 8.5.3.26051504+unofficial
+
+Early init took 2434 ms
+Loading error handling took 996 ms
+Loading script took 20004 ms
+Loading save slot metadata took 927 ms
+Loading persistent took 154 ms
+Failed to initialize steam: ModuleNotFoundError("No module named '_ctypes'")
+ - Init at renpy/common/00library.rpy:456 took 704 ms.
+Running init code took 1403 ms
+Loading analysis data took 9 ms
+Analyze and compile ATL took 72 ms
+Reloading save slot metadata took 329 ms
+Backing up script files to 'ux0:data/RenPy-Vita/saves/backups/video_game':
+Dump and make backups took 554 ms
+Cleaning cache took 19 ms
+Making clean stores took 28 ms
+Initial gc took 760 ms
+DPI scale factor: 1.000000
+Creating interface object took 94 ms
+Init translation took 18 ms
+Cleaning stores took 2 ms
+Load screen analysis took 29 ms
+Analyze screens took 489 ms
+Save screen analysis took 410 ms
+Save pyanalysis took 109 ms
+Save bytecode took 526 ms
+Running _start took 36 ms
+Interface start took 2719 ms
+
+Initializing gles2 renderer:
+primary display bounds: (0, 0, 960, 544)
+swap interval: 1 frames
+Windowed mode.
+UGUU couldn't find b'glBeginTransformFeedback': b'VitaGL does not provide glBeginTransformFeedbackNV'
+UGUU couldn't find b'glBlendColor': b'VitaGL does not provide glBlendColorEXT'
+UGUU couldn't find b'glClearBufferfi': b'VitaGL does not provide glClearBufferfi'
+UGUU couldn't find b'glClearBufferfv': b'VitaGL does not provide glClearBufferfv'
+UGUU couldn't find b'glClearBufferiv': b'VitaGL does not provide glClearBufferiv'
+UGUU couldn't find b'glClearBufferuiv': b'VitaGL does not provide glClearBufferuiv'
+UGUU couldn't find b'glCompressedTexImage3D': b'VitaGL does not provide glCompressedTexImage3DARB'
+UGUU couldn't find b'glCompressedTexSubImage2D': b'VitaGL does not provide glCompressedTexSubImage2DARB'
+UGUU couldn't find b'glCompressedTexSubImage3D': b'VitaGL does not provide glCompressedTexSubImage3DARB'
+UGUU couldn't find b'glCopyTexSubImage3D': b'VitaGL does not provide glCopyTexSubImage3DEXT'
+UGUU couldn't find b'glDetachShader': b'VitaGL does not provide glDetachShader'
+UGUU couldn't find b'glDrawBuffers': b'VitaGL does not provide glDrawBuffersEXT'
+UGUU couldn't find b'glEndTransformFeedback': b'VitaGL does not provide glEndTransformFeedbackNV'
+UGUU couldn't find b'glFramebufferTextureLayer': b'VitaGL does not provide glFramebufferTextureLayerEXT'
+UGUU couldn't find b'glGetBufferPointerv': b'VitaGL does not provide glGetBufferPointervOES'
+UGUU couldn't find b'glGetFragDataLocation': b'VitaGL does not provide glGetFragDataLocationEXT'
+UGUU couldn't find b'glGetIntegeri_v': b'VitaGL does not provide glGetIntegerIndexedvEXT'
+UGUU couldn't find b'glGetQueryiv': b'VitaGL does not provide glGetQueryivARB'
+UGUU couldn't find b'glGetRenderbufferParameteriv': b'VitaGL does not provide glGetRenderbufferParameterivEXT'
+UGUU couldn't find b'glGetTexParameterfv': b'VitaGL does not provide glGetTexParameterfv'
+UGUU couldn't find b'glGetTexParameteriv': b'VitaGL does not provide glGetTexParameteriv'
+UGUU couldn't find b'glGetTransformFeedbackVarying': b'VitaGL does not provide glGetTransformFeedbackVaryingEXT'
+UGUU couldn't find b'glGetUniformfv': b'VitaGL does not provide glGetUniformfvARB'
+UGUU couldn't find b'glGetUniformiv': b'VitaGL does not provide glGetUniformivARB'
+UGUU couldn't find b'glGetUniformuiv': b'VitaGL does not provide glGetUniformuivEXT'
+UGUU couldn't find b'glGetVertexAttribIiv': b'VitaGL does not provide glGetVertexAttribIivEXT'
+UGUU couldn't find b'glGetVertexAttribIuiv': b'VitaGL does not provide glGetVertexAttribIuivEXT'
+UGUU couldn't find b'glIsBuffer': b'VitaGL does not provide glIsBufferARB'
+UGUU couldn't find b'glIsQuery': b'VitaGL does not provide glIsQueryARB'
+UGUU couldn't find b'glIsShader': b'VitaGL does not provide glIsShader'
+UGUU couldn't find b'glIsVertexArray': b'VitaGL does not provide glIsVertexArrayOES'
+UGUU couldn't find b'glRenderbufferStorageMultisample': b'VitaGL does not provide glRenderbufferStorageMultisampleNV'
+UGUU couldn't find b'glSampleCoverage': b'VitaGL does not provide glSampleCoverageARB'
+UGUU couldn't find b'glTexImage3D': b'VitaGL does not provide glTexImage3DEXT'
+UGUU couldn't find b'glTexParameterfv': b'VitaGL does not provide glTexParameterfv'
+UGUU couldn't find b'glTexSubImage3D': b'VitaGL does not provide glTexSubImage3DEXT'
+UGUU couldn't find b'glTransformFeedbackVaryings': b'VitaGL does not provide glTransformFeedbackVaryingsEXT'
+UGUU couldn't find b'glUniform1ui': b'VitaGL does not provide glUniform1uiEXT'
+UGUU couldn't find b'glUniform1uiv': b'VitaGL does not provide glUniform1uivEXT'
+UGUU couldn't find b'glUniform2ui': b'VitaGL does not provide glUniform2uiEXT'
+UGUU couldn't find b'glUniform2uiv': b'VitaGL does not provide glUniform2uivEXT'
+UGUU couldn't find b'glUniform3ui': b'VitaGL does not provide glUniform3uiEXT'
+UGUU couldn't find b'glUniform3uiv': b'VitaGL does not provide glUniform3uivEXT'
+UGUU couldn't find b'glUniform4ui': b'VitaGL does not provide glUniform4uiEXT'
+UGUU couldn't find b'glUniform4uiv': b'VitaGL does not provide glUniform4uivEXT'
+UGUU couldn't find b'glUniformMatrix2x3fv': b'VitaGL does not provide glUniformMatrix2x3fvNV'
+UGUU couldn't find b'glUniformMatrix2x4fv': b'VitaGL does not provide glUniformMatrix2x4fvNV'
+UGUU couldn't find b'glUniformMatrix3x2fv': b'VitaGL does not provide glUniformMatrix3x2fvNV'
+UGUU couldn't find b'glUniformMatrix3x4fv': b'VitaGL does not provide glUniformMatrix3x4fvNV'
+UGUU couldn't find b'glUniformMatrix4x2fv': b'VitaGL does not provide glUniformMatrix4x2fvNV'
+UGUU couldn't find b'glUniformMatrix4x3fv': b'VitaGL does not provide glUniformMatrix4x3fvNV'
+UGUU couldn't find b'glValidateProgram': b'VitaGL does not provide glValidateProgramARB'
+UGUU couldn't find b'glVertexAttribI4i': b'VitaGL does not provide glVertexAttribI4iEXT'
+UGUU couldn't find b'glVertexAttribI4iv': b'VitaGL does not provide glVertexAttribI4ivEXT'
+UGUU couldn't find b'glVertexAttribI4ui': b'VitaGL does not provide glVertexAttribI4uiEXT'
+UGUU couldn't find b'glVertexAttribI4uiv': b'VitaGL does not provide glVertexAttribI4uivEXT'
+UGUU couldn't find b'glVertexAttribIPointer': b'VitaGL does not provide glVertexAttribIPointerEXT'
+Vendor: 'Rinnegatamante'
+Renderer: 'SGX543MP4+'
+Version: 'OpenGL ES 2.0 VitaGL'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (255, 65280, 16711680, 4278190080), 'shifts': (0, 8, 16, 24), 'losses': (0, 0, 0, 0), 'current_w': 960, 'current_h': 544, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(960, 544) drawable=(960, 544)
+Maximum texture size: 2048x2048
+Could not open 'cache/shaders.txt':
+controller: '000098d550535669746120436f6e7400' 'PSVita Controller' 1
+VIDEO-TEST: ready, 6 clips
+VIDEO-TEST: VP9 1920x1080: displayed 2/180 frames; decoded 31, converted 2, dropped 29; decode 190.9 ms/frame (max 5.2 fps), RGBA 35.5 ms/frame; screen 40.1 fps
+VIDEO-TEST: VP9 1280x720: displayed 3/180 frames; decoded 73, converted 3, dropped 70; decode 95.2 ms/frame (max 10.5 fps), RGBA 16.8 ms/frame; screen 52.5 fps
+VIDEO-TEST: VP9 960x540: displayed 6/180 frames; decoded 127, converted 6, dropped 121; decode 48.7 ms/frame (max 20.5 fps), RGBA 10.3 ms/frame; screen 54.5 fps
+VIDEO-TEST: VP8 960x540: displayed 11/180 frames; decoded 138, converted 11, dropped 127; decode 42.5 ms/frame (max 23.5 fps), RGBA 10.1 ms/frame; screen 56.5 fps
+VIDEO-TEST: Theora 960x540: displayed 64/180 frames; decoded 180, converted 64, dropped 116; decode 27.5 ms/frame (max 36.4 fps), RGBA 10.1 ms/frame; screen 44.7 fps
+VIDEO-TEST: H.264 960x540: displayed 7/180 frames; decoded 130, converted 7, dropped 123; decode 46.4 ms/frame (max 21.5 fps), RGBA 10.0 ms/frame; screen 56.0 fps
+VIDEO-TEST: done
+Cleaning stores took 2 ms
+Load screen analysis took 308 ms
+Analyze screens took 31 ms
+Running _start took 38 ms
+VIDEO-TEST: ready, 6 clips
+VIDEO-TEST: VP9 1920x1080: displayed 2/180 frames; decoded 33, converted 2, dropped 31; decode 202.1 ms/frame (max 4.9 fps), RGBA 36.0 ms/frame; screen 43.8 fps
+VIDEO-TEST: VP9 1280x720: displayed 3/180 frames; decoded 73, converted 3, dropped 70; decode 92.1 ms/frame (max 10.9 fps), RGBA 18.9 ms/frame; screen 52.1 fps
+VIDEO-TEST: VP9 960x540: displayed 7/180 frames; decoded 125, converted 7, dropped 118; decode 49.2 ms/frame (max 20.3 fps), RGBA 7.9 ms/frame; screen 55.2 fps
+VIDEO-TEST: VP8 960x540: displayed 12/180 frames; decoded 137, converted 12, dropped 125; decode 42.7 ms/frame (max 23.4 fps), RGBA 10.1 ms/frame; screen 56.7 fps
+VIDEO-TEST: Theora 960x540: displayed 62/180 frames; decoded 180, converted 62, dropped 118; decode 27.5 ms/frame (max 36.3 fps), RGBA 10.5 ms/frame; screen 43.8 fps
+VIDEO-TEST: H.264 960x540: displayed 7/180 frames; decoded 130, converted 7, dropped 123; decode 46.4 ms/frame (max 21.6 fps), RGBA 8.6 ms/frame; screen 56.0 fps
+VIDEO-TEST: done

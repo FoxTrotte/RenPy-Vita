@@ -1,0 +1,24 @@
+2026-12-04 01:17:24 UTC
+vita-3.73-armv7l-32bit
+Ren'Py 7.8.7.25031702+unofficial
+
+
+Full traceback:
+  File "app0:/renpy7.zip/renpy/bootstrap.py", line 359, in bootstrap
+  File "app0:/renpy7.zip/renpy/main.py", line 403, in main
+  File "app0:/renpy7.zip/renpy/loader.py", line 265, in index_archives
+  File "app0:/renpy7.zip/renpy/loader.py", line 137, in read_index
+  File "app0:/renpy7.zip/renpy/compat/pickle.py", line 45, in loads
+ValueError: unsupported pickle protocol: 5
+
+Before loading the script.
+ValueError: unsupported pickle protocol: 5
+Traceback (most recent call last):
+  File "app0:/renpy7.zip/renpy/editor.py", line 107, in open
+  File "app0:/python27.zip/subprocess.py", line 177, in call
+  File "app0:/renpy7.zip/renpy/compat/__init__.py", line 191, in __init__
+  File "app0:/python27.zip/subprocess.py", line 399, in __init__
+  File "app0:/python27.zip/subprocess.py", line 933, in _execute_child
+  File "app0:/python27.zip/subprocess.py", line 871, in pipe_cloexec
+  File "app0:/python27.zip/subprocess.py", line 857, in _set_cloexec_flag
+AttributeError: 'NoneType' object has no attribute 'fcntl'

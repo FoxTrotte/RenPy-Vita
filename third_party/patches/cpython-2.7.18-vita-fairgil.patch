@@ -1,0 +1,137 @@
+--- a/Python/ceval.c
++++ b/Python/ceval.c
+@@ -239,6 +239,83 @@
+ static PyThread_type_lock pending_lock = 0; /* for pending calls */
+ static long main_thread = 0;
+ 
++#if defined(__vita__) && !defined(PY_FAIR_GIL)
++#define PY_FAIR_GIL 1
++#endif
++
++#ifdef PY_FAIR_GIL
++/* RenPy-Vita: a fair GIL hand-off (D-068, TEST_REPORT 7cm). Python 2 gives
++   the GIL away every _Py_CheckInterval ticks by releasing it and taking it
++   straight back. The Vita does not time-slice threads, so the woken waiter
++   practically never gets it first: on the device a thread that slept
++   5 ms got the GIL once in 0.3 s while the main thread computed. Ren'Py's
++   image preloader and audio threads would starve the main thread, or the
++   reverse. As Python 3.2+ does ("forced switching", 5 ms interval): at the
++   periodic switch, a holder whose oldest waiter has waited 5 ms or more
++   releases the GIL and takes it back only after another thread has had it,
++   napping meanwhile (bounded by 50 ms). Otherwise the old fast path is
++   unchanged. Built on the PC too with -DPY_FAIR_GIL, to test it there. */
++#ifdef __vita__
++#include <psp2/kernel/processmgr.h>
++#include <psp2/kernel/threadmgr.h>
++static unsigned long long fair_gil_now_us(void) { return sceKernelGetProcessTimeWide(); }
++static void fair_gil_nap(void) { sceKernelDelayThread(100); }
++#else
++#include <time.h>
++#include <unistd.h>
++static unsigned long long fair_gil_now_us(void)
++{
++    struct timespec ts;
++    clock_gettime(CLOCK_MONOTONIC, &ts);
++    return (unsigned long long)ts.tv_sec * 1000000ull + (unsigned long long)ts.tv_nsec / 1000ull;
++}
++static void fair_gil_nap(void) { usleep(100); }
++#endif
++#define FAIR_GIL_INTERVAL_US 5000ull
++#define FAIR_GIL_MAX_WAIT_US 50000ull
++
++static int fair_gil_waiters = 0;                   /* threads blocked taking the GIL */
++static unsigned long long fair_gil_wait_since = 0; /* when the oldest waiter began */
++static unsigned long fair_gil_takes = 0;           /* acquisitions so far */
++
++/* Taking a free GIL leaves the waiter bookkeeping alone, so the holder's
++   own release-and-retake at the periodic switch does not restart the wait
++   of a thread that is really waiting. A thread that must wait counts as a
++   waiter; when it gets the GIL and others still wait, their wait counts
++   from then (an underestimate: it only delays a forced switch). */
++static void fair_gil_take(void)
++{
++    if (!PyThread_acquire_lock(interpreter_lock, 0)) {
++        if (__atomic_fetch_add(&fair_gil_waiters, 1, __ATOMIC_SEQ_CST) == 0)
++            __atomic_store_n(&fair_gil_wait_since, fair_gil_now_us(), __ATOMIC_SEQ_CST);
++        PyThread_acquire_lock(interpreter_lock, 1);
++        if (__atomic_sub_fetch(&fair_gil_waiters, 1, __ATOMIC_SEQ_CST) > 0)
++            __atomic_store_n(&fair_gil_wait_since, fair_gil_now_us(), __ATOMIC_SEQ_CST);
++    }
++    __atomic_add_fetch(&fair_gil_takes, 1, __ATOMIC_SEQ_CST);
++}
++
++/* The periodic switch, with the GIL held and the thread state swapped out. */
++static void fair_gil_switch(void)
++{
++    unsigned long before = __atomic_load_n(&fair_gil_takes, __ATOMIC_SEQ_CST);
++    int force = __atomic_load_n(&fair_gil_waiters, __ATOMIC_SEQ_CST) > 0 &&
++        fair_gil_now_us() - __atomic_load_n(&fair_gil_wait_since, __ATOMIC_SEQ_CST) >= FAIR_GIL_INTERVAL_US;
++
++    PyThread_release_lock(interpreter_lock);
++    if (force) {
++        unsigned long long t0 = fair_gil_now_us();
++        while (__atomic_load_n(&fair_gil_takes, __ATOMIC_SEQ_CST) == before &&
++               fair_gil_now_us() - t0 < FAIR_GIL_MAX_WAIT_US)
++            fair_gil_nap();
++    }
++    fair_gil_take();
++}
++#define GIL_TAKE() fair_gil_take()
++#else
++#define GIL_TAKE() PyThread_acquire_lock(interpreter_lock, 1)
++#endif
++
+ int
+ PyEval_ThreadsInitialized(void)
+ {
+@@ -251,14 +328,14 @@
+     if (interpreter_lock)
+         return;
+     interpreter_lock = PyThread_allocate_lock();
+-    PyThread_acquire_lock(interpreter_lock, 1);
++    GIL_TAKE();
+     main_thread = PyThread_get_thread_ident();
+ }
+ 
+ void
+ PyEval_AcquireLock(void)
+ {
+-    PyThread_acquire_lock(interpreter_lock, 1);
++    GIL_TAKE();
+ }
+ 
+ void
+@@ -274,7 +351,7 @@
+         Py_FatalError("PyEval_AcquireThread: NULL new thread state");
+     /* Check someone has called PyEval_InitThreads() to create the lock */
+     assert(interpreter_lock);
+-    PyThread_acquire_lock(interpreter_lock, 1);
++    GIL_TAKE();
+     if (PyThreadState_Swap(tstate) != NULL)
+         Py_FatalError(
+             "PyEval_AcquireThread: non-NULL old thread state");
+@@ -356,7 +433,7 @@
+ #ifdef WITH_THREAD
+     if (interpreter_lock) {
+         int err = errno;
+-        PyThread_acquire_lock(interpreter_lock, 1);
++        GIL_TAKE();
+         errno = err;
+     }
+ #endif
+@@ -1124,11 +1201,15 @@
+ 
+                 if (PyThreadState_Swap(NULL) != tstate)
+                     Py_FatalError("ceval: tstate mix-up");
++#ifdef PY_FAIR_GIL
++                fair_gil_switch();
++#else
+                 PyThread_release_lock(interpreter_lock);
+ 
+                 /* Other threads may run now */
+ 
+                 PyThread_acquire_lock(interpreter_lock, 1);
++#endif
+ 
+                 if (PyThreadState_Swap(tstate) != NULL)
+                     Py_FatalError("ceval: orphan tstate");

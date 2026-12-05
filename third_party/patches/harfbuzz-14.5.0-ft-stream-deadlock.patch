@@ -1,0 +1,33 @@
+RenPy-Vita: backport of upstream HarfBuzz commit cb995b5754 (PR #6300,
+2026-09-30, first released in 15.0.0) onto the 14.5.0 release that vdpm
+installed: "[ft] Fix self-deadlock in hb_font_destroy() after
+hb_ft_font_set_funcs() on a stream-backed FT_Face". Ren'Py's hbfont.pyx
+opens fonts through an FT stream and calls hb_ft_font_set_funcs(), so the
+first font it frees deadlocked the Vita (TEST_REPORT 7an). Only the
+src/hb-ft.cc hunk of the upstream commit; its test is not included.
+Source: https://github.com/harfbuzz/harfbuzz/commit/cb995b5754 (MIT).
+
+diff --git a/src/hb-ft.cc b/src/hb-ft.cc
+index dd371b45da9..c9e77ad5861 100644
+--- a/src/hb-ft.cc
++++ b/src/hb-ft.cc
+@@ -138,7 +138,19 @@ _hb_ft_font_destroy (void *data)
+   if (ft_font->unref)
+   {
+     if (ft_font->static_library)
++    {
++      /* ft_font->ft_face->generic.data is the blob that hb_ft_font_set_funcs()
++       * hooked up as this internal FT_Face's finalizer target (_release_blob).
++       * FT_Done_Face() below runs that finalizer while static_ft_library_mutex
++       * is held; if dropping its reference were to free the blob right there,
++       * the blob's attached destroy_ft_library() user-data callback would try
++       * to re-lock the same non-recursive mutex and self-deadlock. Hold an
++       * extra reference across the locked call so the blob (and thus that
++       * callback) can only be freed after the lock is released. */
++      hb_blob_t *blob = hb_blob_reference ((hb_blob_t *) ft_font->ft_face->generic.data);
+       _hb_ft_face_destroy_static (ft_font->ft_face);
++      hb_blob_destroy (blob);
++    }
+     else
+       _hb_ft_face_destroy (ft_font->ft_face);
+   }

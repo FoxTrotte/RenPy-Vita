@@ -1,0 +1,22 @@
+--- a/renpy/gl2/gl2texture.pyx	2026-11-23 22:46:35.314002257 +0100
++++ b/renpy/gl2/gl2texture.pyx	2026-11-23 22:46:43.965267322 +0100
+@@ -60,6 +60,10 @@
+ 
+ cdef extern from "renpyvita_texture_half.h":
+     void renpyvita_premultiply_half(unsigned char *dst, const unsigned char *src, int sw, int sh, int pitch, int dw, int dh) nogil
++    # RenPy-Vita (native patch 0005, D-065): _vita_premultiply's result with
++    # opaque and transparent pixels four at a time (movie frames, opaque
++    # backgrounds: little more than a copy).
++    void renpyvita_premultiply(unsigned char *dst, const unsigned char *src, int w, int h, int pitch) nogil
+ 
+ # Textures uploaded by the CPU path: [count, premultiply seconds, upload
+ # seconds, of which half-size]; read by the RenPy-Vita launcher's log.
+@@ -631,7 +635,7 @@
+             _vita_upload_stats[3] += 1
+         else:
+             with nogil:
+-                _vita_premultiply(buf, <unsigned char *> s.pixels, w, h, s.pitch)
++                renpyvita_premultiply(buf, <unsigned char *> s.pixels, w, h, s.pitch)
+ 
+         t1 = _vita_time.perf_counter()
+ 

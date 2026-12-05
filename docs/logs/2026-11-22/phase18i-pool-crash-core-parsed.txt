@@ -1,0 +1,8 @@
+Core: psp2core-1795307166-0x0000a9320d-eboot.bin.psp2dmp (owner's Vita, 2026-11-22)
+ELF: commit 6726cd2 (RenPyVita-phase18i-memory-viewport.vpk). Excerpt:
+Thread RPVT00001: Data abort, PC in SceLibKernel (sceClibMspaceMallocStats)
+LR: vgl_mem_get_free_space+0x26 (after blx sceClibMspaceMallocStats)
+Caller: vglMemFree <- renderer_end_frame (picker frame, right after "picker: ready").
+Reading: a VitaGL pool's sceKernelAllocMemBlock was refused (RAM pool 72 MiB
+USER_RW_UNCACHE and/or CDRAM 104 MiB); VitaGL does not check, the pool has no
+mspace, MallocStats on it faults.

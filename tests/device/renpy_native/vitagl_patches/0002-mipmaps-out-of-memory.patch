@@ -1,0 +1,16 @@
+diff --git a/source/utils/gpu_utils.c b/source/utils/gpu_utils.c
+index 6ae72c0..c0e21fe 100644
+--- a/source/utils/gpu_utils.c
++++ b/source/utils/gpu_utils.c
+@@ -890,6 +890,11 @@ void gpu_alloc_mipmaps(int level, texture *tex) {
+ 		if (count <= 0 && !texture_data) {
+ 			// Reallocation in the same mspace failed, try manually.
+ 			texture_data = gpu_alloc_mapped_for_gpu(size);
++			// RenPy-Vita patch 0002: out of GPU memory. The copy below wrote
++			// into NULL (device crash, data abort in memcpy). The texture is
++			// left as it was, without the requested mipmaps.
++			if (!texture_data)
++				return;
+ 			vgl_memcpy(texture_data, tex->data, VGL_ALIGN(orig_w, 8) * orig_h * bpp);
+ 			gpu_free_texture_data(tex);
+ 		}

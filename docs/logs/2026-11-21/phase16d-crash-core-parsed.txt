@@ -1,0 +1,145 @@
+=== THREADS ===
+    RPVT00001
+        ID: 0x40010003
+        Stop reason: 0x0 (No reason)
+        Status: 0x1 (Running)
+        PC: 0x81be07e8 (RenPyVita@1 + 0xb7a7e8)
+    SceCommonDialogWorker
+        ID: 0x400100c3
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe0007764 (SceLibKernel@1 + 0x6304)
+    vitaGL Garbage Collector
+        ID: 0x4001011b
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe0007764 (SceLibKernel@1 + 0x6304)
+    SceGxmDisplayQueue
+        ID: 0x40010127
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe0007b74 (SceLibKernel@1 + 0x6714)
+    pthread
+        ID: 0x401302a9
+        Stop reason: 0x30004 (Data abort exception)
+        Status: 0x1 (Running)
+        PC: 0x815907d4 (RenPyVita@1 + 0x52a7d4)
+
+=== THREAD "pthread" <0x401302a9> CRASHED (Data abort exception) ===
+
+DISASSEMBLY AROUND PC: 0x815907d4 (ARM):
+
+8152a7c4 <dump_traceback+0x80>:
+
+            /* Can't have more than one shim frame in a row */
+            assert(frame->owner != FRAME_OWNED_BY_CSTACK);
+        }
+
+        if (MAX_FRAME_DEPTH <= depth) {
+8152a7c4:	3f01      	subs	r7, #1
+8152a7c6:	d069      	beq.n	8152a89c <dump_traceback+0x158>
+    PyCodeObject *code = frame->f_code;
+8152a7c8:	682e      	ldr	r6, [r5, #0]
+    PUTS(fd, "  File ");
+8152a7ca:	2207      	movs	r2, #7
+8152a7cc:	4649      	mov	r1, r9
+8152a7ce:	4620      	mov	r0, r4
+8152a7d0:	f009 ff20 	bl	81534614 <_Py_write_noraise>
+    if (code->co_filename != NULL
+!!! 		6d33      	ldr	r3, [r6, #80]	@ 0x50 !!!
+8152a7d6:	b11b      	cbz	r3, 8152a7e0 <dump_traceback+0x9c>
+    unsigned long flags;
+#ifdef Py_LIMITED_API
+    // PyTypeObject is opaque in the limited C API
+    flags = PyType_GetFlags(type);
+#else
+    flags = type->tp_flags;
+8152a7d8:	685b      	ldr	r3, [r3, #4]
+#endif
+    return ((flags & feature) != 0);
+8152a7da:	6d5b      	ldr	r3, [r3, #84]	@ 0x54
+        && PyUnicode_Check(code->co_filename))
+8152a7dc:	00d9      	lsls	r1, r3, #3
+8152a7de:	d46c      	bmi.n	8152a8ba <dump_traceback+0x176>
+        PUTS(fd, "???");
+8152a7e0:	2203      	movs	r2, #3
+8152a7e2:	4641      	mov	r1, r8
+
+
+DISASSEMBLY AROUND LR: 0x81bbfb2c (Thumb):
+
+81b59b1c <__getreent_for_thread+0x4>:
+81b59b1c:	4680      	mov	r8, r0
+81b59b1e:	ed2d 8b02 	vpush	{d8}
+81b59b22:	b0a2      	sub	sp, #136	@ 0x88
+81b59b24:	b958      	cbnz	r0, 81b59b3e <__getreent_for_thread+0x26>
+81b59b26:	2089      	movs	r0, #137	@ 0x89
+81b59b28:	f021 e85a 	blx	81b7abe0 <sceKernelGetTLSAddr>
+!!! 		4607      	mov	r7, r0 !!!
+81b59b2e:	683e      	ldr	r6, [r7, #0]
+81b59b30:	b166      	cbz	r6, 81b59b4c <__getreent_for_thread+0x34>
+81b59b32:	4630      	mov	r0, r6
+81b59b34:	b022      	add	sp, #136	@ 0x88
+81b59b36:	ecbd 8b02 	vpop	{d8}
+81b59b3a:	Address 0x81b59b3a is out of bounds.
+
+
+REGISTERS:
+    R0: 0x7
+    R1: 0x82167000
+    R2: 0x0
+    R3: 0x0
+    R4: 0x3
+    R5: 0x82b24a70
+    R6: 0x3
+    R7: 0x5f
+    R8: 0x81c315bc
+    R9: 0x81c34634
+    R10: 0x81c32e30
+    R11: 0x0
+    R12: 0xe00016d3
+    SP: 0x8af00f40
+    PC: 0x815907d4 (RenPyVita@1 + 0x52a7d4)
+    LR: 0x81bbfb2d (RenPyVita@1 + 0xb59b2d)
+
+STACK CONTENTS AROUND SP:
+          0x8af00f00: 0x0
+          0x8af00f04: 0x81c34634 (RenPyVita@1 + 0xbce634)
+          0x8af00f08: 0x3
+          0x8af00f0c: 0x81c34634 (RenPyVita@1 + 0xbce634)
+          0x8af00f10: 0x81c32e30 (RenPyVita@1 + 0xbcce30)
+          0x8af00f14: 0x81bafd3f (RenPyVita@1 + 0xb49d3f)
+          0x8af00f18: 0x7
+          0x8af00f1c: 0x8159a645 (RenPyVita@1 + 0x534645)
+          0x8af00f20: 0x82aa919c
+          0x8af00f24: 0x82287638 (RenPyVita@2 + 0x87638)
+          0x8af00f28: 0x3
+          0x8af00f2c: 0x82b24a70
+          0x8af00f30: 0x3
+          0x8af00f34: 0x5f
+          0x8af00f38: 0x81c315bc (RenPyVita@1 + 0xbcb5bc)
+          0x8af00f3c: 0x815907d5 (RenPyVita@1 + 0x52a7d5)
+    SP => 0x8af00f40: 0x3
+          0x8af00f44: 0x38363631
+          0x8af00f48: 0x39323039
+          0x8af00f4c: 0x81003835
+          0x8af00f50: 0x1b
+          0x8af00f54: 0x82261960 (RenPyVita@2 + 0x61960)
+          0x8af00f58: 0x3
+          0x8af00f5c: 0x0
+          0x8af00f60: 0x0
+          0x8af00f64: 0x822273e4 (RenPyVita@2 + 0x273e4)
+          0x8af00f68: 0x0
+          0x8af00f6c: 0x8af00f8c
+          0x8af00f70: 0x81c34700 (RenPyVita@1 + 0xbce700)
+          0x8af00f74: 0x81591d77 (RenPyVita@1 + 0x52bd77)
+          0x8af00f78: 0x0
+          0x8af00f7c: 0x81c346ec (RenPyVita@1 + 0xbce6ec)
+          0x8af00f80: 0x3
+          0x8af00f84: 0x30613238
+          0x8af00f88: 0x30393337
+          0x8af00f8c: 0x81bafd00 (RenPyVita@1 + 0xb49d00)
+          0x8af00f90: 0x13
+          0x8af00f94: 0x822283d8 (RenPyVita@2 + 0x283d8)
+          0x8af00f98: 0x82228818 (RenPyVita@2 + 0x28818)
+          0x8af00f9c: 0x0

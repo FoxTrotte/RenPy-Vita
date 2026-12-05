@@ -1,0 +1,9 @@
+=== RenPy-Vita CPython 3.12 probe ===
+[ OK ] VitaSDK calls: process time 354823 us
+[ OK ] found stdlib app0:/python312.zip
+[ OK ] Py_InitializeFromConfig, Python 3.12.8 (main, Nov 17 2026, 02:36:04) [GCC 15.2.0]
+[ OK ] executed Python, text=renpy-332833500 (15 bytes utf-8)
+[ OK ] imported extension module zlib
+[ OK ] imported extension module _struct
+[ OK ] PyMem_RawMalloc/Free 8388608 bytes
+=== RESULT: PASS ===

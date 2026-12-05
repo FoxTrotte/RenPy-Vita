@@ -1,0 +1,502 @@
+2026-12-02 19:52:33 UTC
+vita-3.73-armv7l-32bit
+Ren'Py 8.5.3.26051504+unofficial
+
+Summertime Saga
+21.0.0-wip.8194
+Built at 2026-10-02 18:21:12 UTC
+
+Early init took 5974 ms
+Loading error handling took 2295 ms
+Loading script took 37230 ms
+Loading save slot metadata took 1451 ms
+Loading persistent took 168 ms
+Failed to initialize steam: ModuleNotFoundError("No module named '_ctypes'")
+Set script version to: (8, 5, 3)
+ - Init at renpy/common/00audio.rpy:47 took 316 ms.
+ - Init at renpy/common/00images.rpy:80 took 312 ms.
+ - Init at game/src/+config.rpy:13 took 1227 ms.
+ - Init at game/src/+saga.rpy:1 took 18542 ms.
+Running init code took 22363 ms
+Loading analysis data took 473 ms
+Analyze and compile ATL took 457 ms
+Reloading save slot metadata took 405 ms
+Dump and make backups took 24 ms
+Cleaning cache took 33 ms
+Making clean stores took 61 ms
+Initial gc took 2280 ms
+DPI scale factor: 1.000000
+Creating interface object took 239 ms
+Init translation took 331 ms
+Cleaning stores took 29 ms
+Load screen analysis took 872 ms
+Analyze screens took 200 ms
+Save screen analysis took 21 ms
+Save pyanalysis took 21 ms
+Save bytecode took 1385 ms
+Running _start took 205 ms
+Interface start took 9278 ms
+
+Initializing gles2 renderer:
+primary display bounds: (0, 0, 960, 544)
+swap interval: 1 frames
+Windowed mode.
+UGUU couldn't find b'glBeginTransformFeedback': b'VitaGL does not provide glBeginTransformFeedbackNV'
+UGUU couldn't find b'glBlendColor': b'VitaGL does not provide glBlendColorEXT'
+UGUU couldn't find b'glClearBufferfi': b'VitaGL does not provide glClearBufferfi'
+UGUU couldn't find b'glClearBufferfv': b'VitaGL does not provide glClearBufferfv'
+UGUU couldn't find b'glClearBufferiv': b'VitaGL does not provide glClearBufferiv'
+UGUU couldn't find b'glClearBufferuiv': b'VitaGL does not provide glClearBufferuiv'
+UGUU couldn't find b'glCompressedTexImage3D': b'VitaGL does not provide glCompressedTexImage3DARB'
+UGUU couldn't find b'glCompressedTexSubImage2D': b'VitaGL does not provide glCompressedTexSubImage2DARB'
+UGUU couldn't find b'glCompressedTexSubImage3D': b'VitaGL does not provide glCompressedTexSubImage3DARB'
+UGUU couldn't find b'glCopyTexSubImage3D': b'VitaGL does not provide glCopyTexSubImage3DEXT'
+UGUU couldn't find b'glDetachShader': b'VitaGL does not provide glDetachShader'
+UGUU couldn't find b'glDrawBuffers': b'VitaGL does not provide glDrawBuffersEXT'
+UGUU couldn't find b'glEndTransformFeedback': b'VitaGL does not provide glEndTransformFeedbackNV'
+UGUU couldn't find b'glFramebufferTextureLayer': b'VitaGL does not provide glFramebufferTextureLayerEXT'
+UGUU couldn't find b'glGetBufferPointerv': b'VitaGL does not provide glGetBufferPointervOES'
+UGUU couldn't find b'glGetFragDataLocation': b'VitaGL does not provide glGetFragDataLocationEXT'
+UGUU couldn't find b'glGetIntegeri_v': b'VitaGL does not provide glGetIntegerIndexedvEXT'
+UGUU couldn't find b'glGetQueryiv': b'VitaGL does not provide glGetQueryivARB'
+UGUU couldn't find b'glGetRenderbufferParameteriv': b'VitaGL does not provide glGetRenderbufferParameterivEXT'
+UGUU couldn't find b'glGetTexParameterfv': b'VitaGL does not provide glGetTexParameterfv'
+UGUU couldn't find b'glGetTexParameteriv': b'VitaGL does not provide glGetTexParameteriv'
+UGUU couldn't find b'glGetTransformFeedbackVarying': b'VitaGL does not provide glGetTransformFeedbackVaryingEXT'
+UGUU couldn't find b'glGetUniformfv': b'VitaGL does not provide glGetUniformfvARB'
+UGUU couldn't find b'glGetUniformiv': b'VitaGL does not provide glGetUniformivARB'
+UGUU couldn't find b'glGetUniformuiv': b'VitaGL does not provide glGetUniformuivEXT'
+UGUU couldn't find b'glGetVertexAttribIiv': b'VitaGL does not provide glGetVertexAttribIivEXT'
+UGUU couldn't find b'glGetVertexAttribIuiv': b'VitaGL does not provide glGetVertexAttribIuivEXT'
+UGUU couldn't find b'glIsBuffer': b'VitaGL does not provide glIsBufferARB'
+UGUU couldn't find b'glIsQuery': b'VitaGL does not provide glIsQueryARB'
+UGUU couldn't find b'glIsShader': b'VitaGL does not provide glIsShader'
+UGUU couldn't find b'glIsVertexArray': b'VitaGL does not provide glIsVertexArrayOES'
+UGUU couldn't find b'glRenderbufferStorageMultisample': b'VitaGL does not provide glRenderbufferStorageMultisampleNV'
+UGUU couldn't find b'glSampleCoverage': b'VitaGL does not provide glSampleCoverageARB'
+UGUU couldn't find b'glTexImage3D': b'VitaGL does not provide glTexImage3DEXT'
+UGUU couldn't find b'glTexParameterfv': b'VitaGL does not provide glTexParameterfv'
+UGUU couldn't find b'glTexSubImage3D': b'VitaGL does not provide glTexSubImage3DEXT'
+UGUU couldn't find b'glTransformFeedbackVaryings': b'VitaGL does not provide glTransformFeedbackVaryingsEXT'
+UGUU couldn't find b'glUniform1ui': b'VitaGL does not provide glUniform1uiEXT'
+UGUU couldn't find b'glUniform1uiv': b'VitaGL does not provide glUniform1uivEXT'
+UGUU couldn't find b'glUniform2ui': b'VitaGL does not provide glUniform2uiEXT'
+UGUU couldn't find b'glUniform2uiv': b'VitaGL does not provide glUniform2uivEXT'
+UGUU couldn't find b'glUniform3ui': b'VitaGL does not provide glUniform3uiEXT'
+UGUU couldn't find b'glUniform3uiv': b'VitaGL does not provide glUniform3uivEXT'
+UGUU couldn't find b'glUniform4ui': b'VitaGL does not provide glUniform4uiEXT'
+UGUU couldn't find b'glUniform4uiv': b'VitaGL does not provide glUniform4uivEXT'
+UGUU couldn't find b'glUniformMatrix2x3fv': b'VitaGL does not provide glUniformMatrix2x3fvNV'
+UGUU couldn't find b'glUniformMatrix2x4fv': b'VitaGL does not provide glUniformMatrix2x4fvNV'
+UGUU couldn't find b'glUniformMatrix3x2fv': b'VitaGL does not provide glUniformMatrix3x2fvNV'
+UGUU couldn't find b'glUniformMatrix3x4fv': b'VitaGL does not provide glUniformMatrix3x4fvNV'
+UGUU couldn't find b'glUniformMatrix4x2fv': b'VitaGL does not provide glUniformMatrix4x2fvNV'
+UGUU couldn't find b'glUniformMatrix4x3fv': b'VitaGL does not provide glUniformMatrix4x3fvNV'
+UGUU couldn't find b'glValidateProgram': b'VitaGL does not provide glValidateProgramARB'
+UGUU couldn't find b'glVertexAttribI4i': b'VitaGL does not provide glVertexAttribI4iEXT'
+UGUU couldn't find b'glVertexAttribI4iv': b'VitaGL does not provide glVertexAttribI4ivEXT'
+UGUU couldn't find b'glVertexAttribI4ui': b'VitaGL does not provide glVertexAttribI4uiEXT'
+UGUU couldn't find b'glVertexAttribI4uiv': b'VitaGL does not provide glVertexAttribI4uivEXT'
+UGUU couldn't find b'glVertexAttribIPointer': b'VitaGL does not provide glVertexAttribIPointerEXT'
+Vendor: 'Rinnegatamante'
+Renderer: 'SGX543MP4+'
+Version: 'OpenGL ES 2.0 VitaGL'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (255, 65280, 16711680, 4278190080), 'shifts': (0, 8, 16, 24), 'losses': (0, 0, 0, 0), 'current_w': 960, 'current_h': 544, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(960, 544) drawable=(960, 544)
+Maximum texture size: 2048x2048
+Could not open 'cache/shaders.txt':
+controller: '000098d550535669746120436f6e7400' 'PSVita Controller' 1
+images: loaded at half size (screen pixels per game pixel 0.500; D-063)
+images: art/menu/misc/kompas.png 598x758 loaded in 183 ms, texture 299x379
+images: art/menu/misc/logo.png 1157x878 loaded in 391 ms, texture 579x439
+images: art/menu/misc/button.png 72x116 loaded in 14 ms, texture 36x58
+images: art/menu/gate/cert.png 115x99 loaded in 14 ms, texture 58x50
+images: art/menu/gate/box.png 140x142 loaded in 18 ms, texture 70x71
+images: art/menu/main/base.png 1920x1080 loaded in 714 ms, texture 960x540
+images: last 11 s: 6 loaded (file read and decode avg 222 ms, max 714 ms), 6 at half size; 5 uploaded (premultiply avg 34.3 ms of which loop 34.3 ms, upload avg 13.1 ms, 5 at half size)
+images: art/menu/main/clouds1.png 281x69 loaded in 18 ms, texture 141x35
+images: art/menu/main/clouds2.png 503x199 loaded in 43 ms, texture 252x100
+images: art/menu/main/trees.png 1920x1080 loaded in 982 ms, texture 960x540
+images: art/menu/main/leaf1.png 7x19 loaded in 11 ms, texture 4x10
+images: art/menu/main/text.png 474x983 loaded in 195 ms, texture 237x492
+images: art/menu/main/leaf2.png 7x19 loaded in 11 ms, texture 4x10
+images: last 14 s: 7 loaded (file read and decode avg 182 ms, max 982 ms), 7 at half size; 7 uploaded (premultiply avg 28.3 ms of which loop 28.2 ms, upload avg 6.7 ms, 7 at half size)
+images: last 10 s: 15 loaded (file read and decode avg 216 ms, max 681 ms), 15 at half size; 13 uploaded (premultiply avg 27.4 ms of which loop 27.2 ms, upload avg 5.5 ms, 13 at half size)
+images: last 12 s: 5 loaded (file read and decode avg 436 ms, max 718 ms), 5 at half size; 6 uploaded (premultiply avg 75.7 ms of which loop 75.6 ms, upload avg 17.1 ms, 6 at half size)
+images: last 24 s: 8 loaded (file read and decode avg 31 ms, max 70 ms), 8 at half size; 9 uploaded (premultiply avg 12.8 ms of which loop 12.7 ms, upload avg 1.9 ms, 9 at half size)
+images: last 10 s: 37 loaded (file read and decode avg 51 ms, max 523 ms), 37 at half size; 37 uploaded (premultiply avg 5.2 ms of which loop 5.0 ms, upload avg 2.0 ms, 37 at half size)
+images: last 11 s: 27 loaded (file read and decode avg 123 ms, max 673 ms), 27 at half size; 26 uploaded (premultiply avg 17.8 ms of which loop 17.6 ms, upload avg 6.6 ms, 26 at half size)
+images: last 11 s: 16 loaded (file read and decode avg 42 ms, max 113 ms), 16 at half size; 17 uploaded (premultiply avg 2.4 ms of which loop 2.4 ms, upload avg 1.1 ms, 17 at half size)
+app0:/renpy.zip/renpy/display/pgrender.py:115: UserWarning: Memory leak via Surface in renpy.pygame.
+  surf = Surface((width + 4, height + 4), 0, sample)  # type:ignore
+Traceback (most recent call last):
+  File "renpy/text/hbfont.pyx", line 280, in renpy.text.hbfont.io_func
+MemoryError
+app0:/renpy.zip/renpy/display/pgrender.py:226: UserWarning: Memory leak via Surface in renpy.pygame.
+  surf = pygame.transform.scale(surf, size)
+
+Full traceback:
+  File "game/src/loop.rpy", line 2, in script call
+  File "game/src/loop.rpy", line 11, in script call
+  File "game/src/plot/ano01.rpy", line 84, in script
+  File "renpy.zip/renpy/ast.py", line 2251, in execute
+  File "renpy.zip/renpy/ast.py", line 2205, in call
+  File "renpy.zip/renpy/statements.py", line 381, in call
+  File "renpy/common/000statements.rpy", line 488, in execute_pause
+    renpy.pause()
+    ~~~~~~~~~~~^^
+  File "renpy.zip/renpy/exports/statementexports.py", line 191, in pause
+  File "renpy.zip/renpy/ui.py", line 306, in interact
+  File "renpy.zip/renpy/display/core.py", line 2163, in interact
+  File "renpy.zip/renpy/display/core.py", line 2842, in interact_core
+  File "renpy.zip/renpy/display/core.py", line 1286, in draw_screen
+  File "renpy/gl2/gl2draw.pyx", line 1016, in renpy.gl2.gl2draw.GL2Draw.draw_screen
+  File "renpy/gl2/gl2draw.pyx", line 1099, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
+  File "renpy/gl2/gl2draw.pyx", line 1099, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
+  File "renpy/gl2/gl2draw.pyx", line 1099, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
+[Previous line repeated 5 more times]
+  File "renpy/gl2/gl2draw.pyx", line 1077, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
+  File "renpy/gl2/gl2texture.pyx", line 859, in renpy.gl2.gl2texture.GLTexture.load
+  File "renpy/gl2/gl2texture.pyx", line 536, in renpy.gl2.gl2texture.GLTexture.load_gltexture
+  File "renpy.zip/renpy/display/pgrender.py", line 226, in transform_scale
+  File "renpy/pygame/transform.pyx", line 127, in renpy.pygame.transform.scale
+  File "renpy/pygame/surface.pyx", line 164, in renpy.pygame.surface.Surface.__init__
+renpy.pygame.error.error: Out of memory
+
+While loading <renpy.display.im.Image object ('art/cast/debbie/body/stove_cook/normal/robe/default.png') at 0x86852a80>:
+  File "game/src/loop.rpy", line 2, in script call
+  File "game/src/loop.rpy", line 11, in script call
+  File "game/src/plot/ano01.rpy", line 84, in script
+  File "renpy/gl2/gl2draw.pyx", line 1016, in renpy.gl2.gl2draw.GL2Draw.draw_screen
+  File "renpy/gl2/gl2draw.pyx", line 1099, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
+  File "renpy/gl2/gl2draw.pyx", line 1099, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
+  File "renpy/gl2/gl2draw.pyx", line 1099, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
+[Previous line repeated 5 more times]
+  File "renpy/gl2/gl2draw.pyx", line 1077, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
+  File "renpy/gl2/gl2texture.pyx", line 859, in renpy.gl2.gl2texture.GLTexture.load
+  File "renpy/gl2/gl2texture.pyx", line 536, in renpy.gl2.gl2texture.GLTexture.load_gltexture
+  File "renpy/pygame/transform.pyx", line 127, in renpy.pygame.transform.scale
+  File "renpy/pygame/surface.pyx", line 164, in renpy.pygame.surface.Surface.__init__
+renpy.pygame.error.error: Out of memory
+Traceback (most recent call last):
+  File "renpy/text/hbfont.pyx", line 280, in renpy.text.hbfont.io_func
+MemoryError
+Traceback (most recent call last):
+  File "renpy/text/hbfont.pyx", line 280, in renpy.text.hbfont.io_func
+MemoryError
+Traceback (most recent call last):
+  File "renpy/text/hbfont.pyx", line 280, in renpy.text.hbfont.io_func
+MemoryError
+Traceback (most recent call last):
+  File "renpy/text/hbfont.pyx", line 280, in renpy.text.hbfont.io_func
+MemoryError
+
+Full traceback:
+  File "game/src/loop.rpy", line 2, in script call
+  File "game/src/loop.rpy", line 11, in script call
+  File "game/src/plot/ano01.rpy", line 84, in script
+  File "renpy.zip/renpy/ast.py", line 2251, in execute
+  File "renpy.zip/renpy/ast.py", line 2205, in call
+  File "renpy.zip/renpy/statements.py", line 381, in call
+  File "renpy/common/000statements.rpy", line 488, in execute_pause
+    renpy.pause()
+    ~~~~~~~~~~~^^
+  File "renpy.zip/renpy/exports/statementexports.py", line 191, in pause
+  File "renpy.zip/renpy/ui.py", line 306, in interact
+  File "renpy.zip/renpy/display/core.py", line 2163, in interact
+  File "renpy.zip/renpy/display/core.py", line 2842, in interact_core
+  File "renpy.zip/renpy/display/core.py", line 1286, in draw_screen
+  File "renpy/gl2/gl2draw.pyx", line 1016, in renpy.gl2.gl2draw.GL2Draw.draw_screen
+  File "renpy/gl2/gl2draw.pyx", line 1099, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
+  File "renpy/gl2/gl2draw.pyx", line 1099, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
+  File "renpy/gl2/gl2draw.pyx", line 1099, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
+[Previous line repeated 5 more times]
+  File "renpy/gl2/gl2draw.pyx", line 1077, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
+  File "renpy/gl2/gl2texture.pyx", line 859, in renpy.gl2.gl2texture.GLTexture.load
+  File "renpy/gl2/gl2texture.pyx", line 536, in renpy.gl2.gl2texture.GLTexture.load_gltexture
+  File "renpy.zip/renpy/display/pgrender.py", line 226, in transform_scale
+  File "renpy/pygame/transform.pyx", line 127, in renpy.pygame.transform.scale
+  File "renpy/pygame/surface.pyx", line 164, in renpy.pygame.surface.Surface.__init__
+renpy.pygame.error.error: Out of memory
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+  File "renpy.zip/renpy/main.py", line 596, in main
+  File "renpy.zip/renpy/main.py", line 137, in run
+  File "renpy.zip/renpy/execution.py", line 1050, in run_context
+  File "game/src/loop.rpy", line 2, in script call
+  File "game/src/loop.rpy", line 11, in script call
+  File "game/src/plot/ano01.rpy", line 84, in script
+  File "game/src/loop.rpy", line 2, in script call
+  File "game/src/loop.rpy", line 11, in script call
+  File "game/src/plot/ano01.rpy", line 84, in script
+  File "renpy.zip/renpy/display/error.py", line 135, in report_exception
+  File "renpy.zip/renpy/game.py", line 285, in invoke_in_new_context
+  File "renpy.zip/renpy/display/error.py", line 44, in call_exception_screen
+  File "renpy.zip/renpy/ui.py", line 306, in interact
+  File "renpy.zip/renpy/display/core.py", line 2163, in interact
+  File "renpy.zip/renpy/display/core.py", line 2842, in interact_core
+  File "renpy.zip/renpy/display/core.py", line 1279, in draw_screen
+  File "vita_launcher.py", line 4459, in screen_clip_render_screen
+    rv = _SCREEN_CLIP["orig"](root, width, height)
+         ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/render.pyx", line 535, in renpy.display.render.render_screen
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "renpy.zip/renpy/display/layout.py", line 896, in render
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "renpy.zip/renpy/display/layout.py", line 896, in render
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "renpy.zip/renpy/display/layout.py", line 896, in render
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "renpy.zip/renpy/display/screen.py", line 767, in render
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "renpy.zip/renpy/display/layout.py", line 896, in render
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "renpy.zip/renpy/display/layout.py", line 1444, in render
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "renpy.zip/renpy/display/layout.py", line 1955, in render
+  File "renpy.zip/renpy/display/layout.py", line 1952, in sizeit
+  File "renpy/display/render.pyx", line 361, in renpy.display.render.render_for_size
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "renpy.zip/renpy/display/layout.py", line 1955, in render
+  File "renpy.zip/renpy/display/layout.py", line 1952, in sizeit
+  File "renpy/display/render.pyx", line 361, in renpy.display.render.render_for_size
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "renpy.zip/renpy/display/viewport.py", line 283, in render
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "renpy.zip/renpy/display/layout.py", line 1159, in render
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "renpy.zip/renpy/display/layout.py", line 1444, in render
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "renpy.zip/renpy/text/text.py", line 2783, in render
+  File "renpy.zip/renpy/text/text.py", line 1053, in __init__
+  File "renpy.zip/renpy/display/pgrender.py", line 115, in surface
+  File "renpy/pygame/surface.pyx", line 164, in renpy.pygame.surface.Surface.__init__
+renpy.pygame.error.error: Out of memory
+
+While loading <renpy.display.im.Image object ('art/cast/debbie/body/stove_cook/normal/robe/default.png') at 0x86852a80>:
+  File "game/src/loop.rpy", line 2, in script call
+  File "game/src/loop.rpy", line 11, in script call
+  File "game/src/plot/ano01.rpy", line 84, in script
+  File "renpy/gl2/gl2draw.pyx", line 1016, in renpy.gl2.gl2draw.GL2Draw.draw_screen
+  File "renpy/gl2/gl2draw.pyx", line 1099, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
+  File "renpy/gl2/gl2draw.pyx", line 1099, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
+  File "renpy/gl2/gl2draw.pyx", line 1099, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
+[Previous line repeated 5 more times]
+  File "renpy/gl2/gl2draw.pyx", line 1077, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
+  File "renpy/gl2/gl2texture.pyx", line 859, in renpy.gl2.gl2texture.GLTexture.load
+  File "renpy/gl2/gl2texture.pyx", line 536, in renpy.gl2.gl2texture.GLTexture.load_gltexture
+  File "renpy/pygame/transform.pyx", line 127, in renpy.pygame.transform.scale
+  File "renpy/pygame/surface.pyx", line 164, in renpy.pygame.surface.Surface.__init__
+renpy.pygame.error.error: Out of memory
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "game/src/loop.rpy", line 2, in script call
+  File "game/src/loop.rpy", line 11, in script call
+  File "game/src/plot/ano01.rpy", line 84, in script
+  File "game/src/loop.rpy", line 2, in script call
+  File "game/src/loop.rpy", line 11, in script call
+  File "game/src/plot/ano01.rpy", line 84, in script
+  File "renpy/display/render.pyx", line 535, in renpy.display.render.render_screen
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 361, in renpy.display.render.render_for_size
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 361, in renpy.display.render.render_for_size
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "renpy/pygame/surface.pyx", line 164, in renpy.pygame.surface.Surface.__init__
+renpy.pygame.error.error: Out of memory
+Traceback (most recent call last):
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 2251, in execute
+    self.call("execute")
+  File "app0:/renpy.zip/renpy/ast.py", line 2205, in call
+    return renpy.statements.call(method, parsed, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "app0:/renpy.zip/renpy/statements.py", line 381, in call
+    return method(parsed, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/common/000statements.rpy", line 488, in execute_pause
+    renpy.pause()
+  File "app0:/renpy.zip/renpy/exports/statementexports.py", line 191, in pause
+    rv = renpy.ui.interact(mouse="pause", type="pause", roll_forward=roll_forward, pause=delay, pause_modal=modal)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+                 ^^^^^^^^^^^^^^^^^^^
+  File "app0:/renpy.zip/renpy/display/core.py", line 2842, in interact_core
+    self.draw_screen(root_widget, fullscreen_video, (not fullscreen_video) or video_frame_drawn)
+  File "app0:/renpy.zip/renpy/display/core.py", line 1286, in draw_screen
+    renpy.display.draw.draw_screen(surftree)
+  File "renpy/gl2/gl2draw.pyx", line 1016, in renpy.gl2.gl2draw.GL2Draw.draw_screen
+  File "renpy/gl2/gl2draw.pyx", line 1099, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
+  File "renpy/gl2/gl2draw.pyx", line 1099, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
+  File "renpy/gl2/gl2draw.pyx", line 1099, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
+  [Previous line repeated 5 more times]
+  File "renpy/gl2/gl2draw.pyx", line 1077, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
+  File "renpy/gl2/gl2texture.pyx", line 859, in renpy.gl2.gl2texture.GLTexture.load
+  File "renpy/gl2/gl2texture.pyx", line 536, in renpy.gl2.gl2texture.GLTexture.load_gltexture
+  File "app0:/renpy.zip/renpy/display/pgrender.py", line 226, in transform_scale
+    surf = pygame.transform.scale(surf, size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/pygame/transform.pyx", line 127, in renpy.pygame.transform.scale
+  File "renpy/pygame/surface.pyx", line 164, in renpy.pygame.surface.Surface.__init__
+renpy.pygame.error.error: Out of memory
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 696, in run
+    self.handle_exception()
+  File "app0:/renpy.zip/renpy/execution.py", line 546, in handle_exception
+    renpy.display.error.report_exception(te)
+  File "app0:/renpy.zip/renpy/display/error.py", line 135, in report_exception
+    renpy.game.invoke_in_new_context(
+  File "app0:/renpy.zip/renpy/game.py", line 285, in invoke_in_new_context
+    return callable(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "app0:/renpy.zip/renpy/display/error.py", line 44, in call_exception_screen
+    return renpy.ui.interact(mouse="screen", type="screen", suppress_overlay=True, suppress_underlay=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+                 ^^^^^^^^^^^^^^^^^^^
+  File "app0:/renpy.zip/renpy/display/core.py", line 2842, in interact_core
+    self.draw_screen(root_widget, fullscreen_video, (not fullscreen_video) or video_frame_drawn)
+  File "app0:/renpy.zip/renpy/display/core.py", line 1279, in draw_screen
+    surftree = renpy.display.render.render_screen(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "app0:/vita_launcher.py", line 4459, in screen_clip_render_screen
+    rv = _SCREEN_CLIP["orig"](root, width, height)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/render.pyx", line 535, in renpy.display.render.render_screen
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "app0:/renpy.zip/renpy/display/layout.py", line 896, in render
+    surf = render(child, width, height, cst, cat)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "app0:/renpy.zip/renpy/display/layout.py", line 896, in render
+    surf = render(child, width, height, cst, cat)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "app0:/renpy.zip/renpy/display/layout.py", line 896, in render
+    surf = render(child, width, height, cst, cat)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "app0:/renpy.zip/renpy/display/screen.py", line 767, in render
+    child = renpy.display.render.render(self.child, w, h, st, at)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "app0:/renpy.zip/renpy/display/layout.py", line 896, in render
+    surf = render(child, width, height, cst, cat)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "app0:/renpy.zip/renpy/display/layout.py", line 1444, in render
+    surf = render(child, width - cxmargin - cxpadding, height - cymargin - cypadding, st, at)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "app0:/renpy.zip/renpy/display/layout.py", line 1955, in render
+    cwidth, cheight = sizeit("c", width, height, 0, 0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "app0:/renpy.zip/renpy/display/layout.py", line 1952, in sizeit
+    rend = renpy.display.render.render_for_size(pos_d[pos], width, height, st, at)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/render.pyx", line 361, in renpy.display.render.render_for_size
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "app0:/renpy.zip/renpy/display/layout.py", line 1955, in render
+    cwidth, cheight = sizeit("c", width, height, 0, 0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "app0:/renpy.zip/renpy/display/layout.py", line 1952, in sizeit
+    rend = renpy.display.render.render_for_size(pos_d[pos], width, height, st, at)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/render.pyx", line 361, in renpy.display.render.render_for_size
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "app0:/renpy.zip/renpy/display/viewport.py", line 283, in render
+    surf = renpy.display.render.render(self.child, child_width, child_height, st, at)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "app0:/renpy.zip/renpy/display/layout.py", line 1159, in render
+    surf = render(d, width - x, rh, cst, cat)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "app0:/renpy.zip/renpy/display/layout.py", line 1444, in render
+    surf = render(child, width - cxmargin - cxpadding, height - cymargin - cypadding, st, at)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/render.pyx", line 211, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 308, in renpy.display.render.render
+  File "app0:/renpy.zip/renpy/text/text.py", line 2783, in render
+    layout = Layout(self, width, height, renders, splits_from=virtual_layout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "app0:/renpy.zip/renpy/text/text.py", line 1053, in __init__
+    surf = renpy.display.pgrender.surface((tw, th), True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "app0:/renpy.zip/renpy/display/pgrender.py", line 115, in surface
+    surf = Surface((width + 4, height + 4), 0, sample)  # type:ignore
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/pygame/surface.pyx", line 164, in renpy.pygame.surface.Surface.__init__
+renpy.pygame.error.error: Out of memory
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "app0:/renpy.zip/renpy/editor.py", line 103, in open
+    subprocess.call(["xdg-open", filename])
+  File "app0:/python312.zip/subprocess.py", line 392, in call
+    with Popen(*popenargs, **kwargs) as p:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "app0:/python312.zip/subprocess.py", line 821, in __init__
+    raise OSError(
+OSError: [Errno 134] linux does not support processes.

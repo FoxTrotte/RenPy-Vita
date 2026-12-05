@@ -1,0 +1,425 @@
+[    0.008] RenPy-Vita 0.1.0 (RPVT00001) starting
+[    0.009] log file: ux0:data/RenPy-Vita/log.txt
+[    0.009] build: host | host
+[    0.010] app: RenPy-Vita 0.1.0 title=RPVT00001
+[    0.015] startup: S1 ctor101-reached
+[    0.015] startup: S2 ctor65535-reached
+[    0.016] S3 main-reached (constructors: first=ran last=ran)
+[    0.016] S0 imm_anchor=0x810FE96D reloc_anchor=0x810FE96D delta=0
+[    0.017] S0 image loaded at its link address (or no relocations exist)
+[    0.017] S5 init_array start=0x82200000 end=0x82200024 count=9
+[    0.026] S6 modid=0x40010001 name=RenPyVita
+[    0.037] S6 seg0 vaddr=0x81024000 memsz=0x010EC224
+[    0.049] S6 seg1 vaddr=0x82200000 memsz=0x007947E4
+[    0.059] S6 seg2 vaddr=0x00000000 memsz=0x00000000
+[    0.065] S7 firmware=3.73 code=0x03730000
+[    0.071] S8 memory available=1 size=16 ram_free=0x07000000 cdram_free=0x07000000 phycont_free=0x01A00000
+[    0.081] heap: newlib heap 222 MiB (user RAM free before it: 334 MiB; SDK default 128 MiB) - D-042
+[    0.094] webp: libwebp (vdpm 1.6.0) lossy OK exact | alpha OK exact | lossless OK exact -> PASS
+[    0.107] webp: SDL_image IMG_Load_RW: lossy OK | alpha OK | lossless OK
+[    0.118] memory at launch: ram_free=117440512 cdram_free=117440512 phycont_free=27262976
+[    0.132] shader compiler: ur0:data/libshacccg.suprx
+[    1.475] renderer: pool probe: CDRAM pool wanted 96 MiB (+16 MiB sceGxm parameter buffer), granted 96 -> pool 96 MiB; RAM (uncached) wanted 72 MiB, largest granted 72 -> pool 68 MiB
+[    3.456] renderer: vglInitWithCustomSizes returned 0 (0 = normal full-resolution init, 1 = resolution was clamped)
+[    3.464] renderer: VitaGL initialised, 960x544, legacy 1 MiB + ram 68 MiB + vram 96 MiB + phycont 2 MiB + cdlg 1 MiB pools, no MSAA (D-044)
+[    3.474] GL_VENDOR: Rinnegatamante
+[    3.483] GL_RENDERER: SGX543MP4+
+[    3.494] GL_VERSION: OpenGL ES 2.0 VitaGL
+[    3.505] GL_MAX_TEXTURE_SIZE: 4096
+[    3.517] GL_MAX_RENDERBUFFER_SIZE: 4096
+[    3.527] GL_MAX_VIEWPORT_DIMS: 4096 x 4096
+[    3.533] GL_EXTENSIONS: GL_AMD_compressed_ATC_texture GL_ARB_fragment_shader GL_ARB_framebuffer_object GL_ARB_get_program_binary GL_ARB_multitexture GL_ARB_sampler_objects GL_ARB_shading_language_100 GL_ARB_texture_compression GL_ARB_texture_compression_rgtc GL_ARB_vertex_buffer_object GL_EXT_abgr GL_EXT_bgra GL_EXT_color_buffer_half_float GL_EXT_debug_marker GL_EXT_direct_state_access GL_EXT_draw_instanced GL_EXT_framebuffer_object GL_EXT_map_buffer_range GL_EXT_packed_depth_stencil GL_EXT_packed_float GL_EXT_read_format_bgra GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_dxt3 GL_EXT_texture_compression_dxt5 GL_EXT_texture_compression_s3tc GL_EXT_texture_env_add GL_EXT_texture_env_combine GL_ARB_texture_env_dot3 GL_EXT_texture_format_BGRA8888 GL_EXT_Cg_shader GL_IMG_texture_compression_pvrtc GL_IMG_user_clip_plane GL_NVX_gpu_memory_info GL_NV_fbo_color_attachments GL_OES_compressed_ETC1_RGB8_textur...
+[    4.552] renderer: proof frame drawn (clear + swap)
+[    6.761] picker: [0] boot_game | title="boot_game" (folder) | playable | Ren'Py ? py0 | rpyc=1 rpy=1 rpa=0 img=0 audio=0 video=0 bytes=545407 | exe=no icon=no | played 83s | Ren'Py version unknown
+[    6.773] picker: [1] Methods-1.0-market | title="Methods" (launcher) | playable | Ren'Py 8.3.0.24082114 py3 | rpyc=33 rpy=0 rpa=1 img=2 audio=0 video=0 bytes=352945648 | exe=yes icon=no | played 3291s
+[    6.786] picker: [2] Echo-1.01-pc | title="Echo" (config.name) | unsupported | Ren'Py 7.2.2 py2 | rpyc=49 rpy=48 rpa=0 img=1045 audio=305 video=1 bytes=696597604 | exe=yes icon=yes | played 0s | made with Ren'Py 7.2.2 (Python 2); needs Ren'Py 8
+[    6.797] picker: 3 entries (2 playable) in 1.12 s
+[    6.809] picker: ready (D-040); X play, Triangle options
+[    7.137] picker: slow frame 315 ms (buttons 0x000)
+[    7.313] picker: slow frame 168 ms (buttons 0x000)
+[    9.014] picker: slow frame 158 ms (buttons 0x002)
+[    9.607] picker: chose [1] Methods-1.0-market (ux0:data/RenPy-Vita/games/Methods-1.0-market)
+[    9.796] picker: textures live=23 bytes=3312760 before release
+[    9.807] game: chosen Methods-1.0-market | Methods | Ren'Py 8.3.0.24082114 | base ux0:data/RenPy-Vita/games/Methods-1.0-market
+[    9.818] renderer: shutdown (textures still owned by caller must be destroyed first)
+[    9.874] game: clocks CPU 444 MHz, GPU 222 MHz (set returned 0x00000000)
+[    9.884] python: phase 9 start, user ram free=40894464
+[    9.889] python: [1/7] registered 60 upstream native modules (renpy.*, _renpy) and _renpyvita
+[    9.897] python: found stdlib app0:/python312.zip
+[    9.911] python: [2/7] config with 1 stdlib search path(s)
+[    9.924] python: found renpy package app0:/renpy.zip
+[   10.350] python: [3/7] initialised, Python 3.12.8 (main, Nov 21 2026, 13:41:38) [GCC 15.2.0] (0.41 s)
+[   10.520] python: env sys.path=['app0:/python312.zip', 'app0:/renpy.zip']
+[   10.586] python: env sys.flags.no_site=1
+[   10.591] python: env cwd='app0:'
+[   10.599] python: env stat app0:/python312.zip size=6907140
+[   10.609] python: env zipimporter app0:/python312.zip entries=1030
+[   10.619] python: env stat app0:/renpy.zip size=2611369
+[   10.631] python: env zipimporter app0:/renpy.zip entries=368
+[   10.645] python: [4/7] executed Python, text=renpy-vita-332833500
+[   12.210] python: [5/7] imported renpy.pydict in 1.56 s
+[   12.217] python: [5/7] renpy.__file__=app0:/renpy.zip/renpy/__init__.pyc
+[   12.228] python: [5/7] DictItems/find_changes check passed
+[   12.349] python: [6/7] PyMem_RawMalloc 8 MiB write-read-verified and freed
+[   12.356] python: [7/7] done, user ram 40894464 -> 40894464 bytes
+[   12.364] python: RESULT: PASS
+[   12.367] game: starting ux0:data/RenPy-Vita/games/Methods-1.0-market
+[   12.378] hangwatch: armed (timeout 45 s after the first heartbeat)
+[   13.182] boot: entering upstream renpy.py main() (live line; the full report follows when it returns)
+[   15.104] glbridge: SDL_CreateWindow requested 1920x1080, created 960x544, flags=0x0000001a (OPENGL stripped, served by VitaGL) -> 0x82aabf70
+[   15.130] glbridge: window surface 1920x1080 for window 0x82aabf70 (presplash) -> 0x82dafd90
+[   16.046] glbridge: presplash 1920x1080 shown at 960x540
+[   23.795] boot: image cache default 80 MB (upstream 400); config.mipmap False (upstream True)
+[   26.393] renpy: 2026-11-22 11:56:32 UTC
+[   26.408] renpy: vita-3.73-armv7l-32bit
+[   26.420] renpy: Ren'Py 8.5.3.26051504+unofficial
+[   26.436] renpy: METHODS DEMO
+[   26.442] renpy: 1.0
+[   26.450] renpy: Built at 2024-09-16 21:03:27 UTC
+[   26.460] renpy: Early init took 2569 ms
+[   27.220] renpy: Loading error handling took 860 ms
+[   27.384] mem: heap in use 29.8 MiB (arena 32.0 of 222.0 MiB) | user RAM free 37.0 MiB | VitaGL free: vram 73.3 MiB, ram 31.5 MiB
+[   41.921] renpy: Loading script took 14701 ms
+[   42.408] mem: heap in use 44.8 MiB (arena 46.8 of 222.0 MiB) | user RAM free 37.0 MiB | VitaGL free: vram 73.3 MiB, ram 31.5 MiB
+[   42.617] renpy: Loading save slot metadata took 696 ms
+[   42.629] renpy: Loading persistent took 13 ms
+[   43.149] renpy: Failed to initialize steam: ModuleNotFoundError("No module named '_ctypes'")
+[   43.259] renpy: Set script version to: (7, 3, 5)
+[   44.130] renpy: Running init code took 1500 ms
+[   44.457] renpy: Loading analysis data took 327 ms
+[   45.100] renpy: Analyze and compile ATL took 643 ms
+[   45.228] renpy: Reloading save slot metadata took 122 ms
+[   45.244] renpy: Dump and make backups took 14 ms
+[   45.264] renpy: Cleaning cache took 18 ms
+[   45.293] renpy: Making clean stores took 25 ms
+[   46.290] renpy: Initial gc took 1005 ms
+[   46.309] renpy: DPI scale factor: 1.000000
+[   46.374] renpy: Creating interface object took 78 ms
+[   46.415] renpy: Init translation took 47 ms
+[   46.432] renpy: Cleaning stores took 2 ms
+[   47.293] renpy: Load screen analysis took 858 ms
+[   47.397] renpy: Analyze screens took 51 ms
+[   47.409] renpy: Save screen analysis took 72 ms
+[   47.428] renpy: Save pyanalysis took 15 ms
+[   47.450] renpy: Save bytecode took 20 ms
+[   47.484] renpy: Running _start took 39 ms
+[   56.796] audio: SDL_OpenAudio 48000 Hz, 2 channels, 2048-sample buffers (42 ms) -> 0
+[   56.918] renpy: Interface start took 9431 ms
+[   56.948] renpy: Initializing gles2 renderer:
+[   56.971] renpy: primary display bounds: (0, 0, 960, 544)
+[   56.989] renpy: swap interval: 1 frames
+[   57.006] renpy: Fullscreen mode.
+[   57.015] glbridge: SDL_CreateWindow requested 0x0, created 960x544, flags=0x0000302b (OPENGL stripped, served by VitaGL) -> 0x8336b550
+[   57.027] glbridge: SDL_GL_CreateContext -> VitaGL context, drawable 960x544
+[   57.056] renpy: UGUU couldn't find b'glBeginTransformFeedback': b'VitaGL does not provide glBeginTransformFeedbackNV'
+[   57.072] renpy: UGUU couldn't find b'glBlendColor': b'VitaGL does not provide glBlendColorEXT'
+[   57.093] renpy: UGUU couldn't find b'glClearBufferfi': b'VitaGL does not provide glClearBufferfi'
+[   57.116] renpy: UGUU couldn't find b'glClearBufferfv': b'VitaGL does not provide glClearBufferfv'
+[   57.131] renpy: UGUU couldn't find b'glClearBufferiv': b'VitaGL does not provide glClearBufferiv'
+[   57.152] renpy: UGUU couldn't find b'glClearBufferuiv': b'VitaGL does not provide glClearBufferuiv'
+[   57.172] renpy: UGUU couldn't find b'glCompressedTexImage3D': b'VitaGL does not provide glCompressedTexImage3DARB'
+[   57.188] renpy: UGUU couldn't find b'glCompressedTexSubImage2D': b'VitaGL does not provide glCompressedTexSubImage2DARB'
+[   57.209] renpy: UGUU couldn't find b'glCompressedTexSubImage3D': b'VitaGL does not provide glCompressedTexSubImage3DARB'
+[   57.229] renpy: UGUU couldn't find b'glCopyTexSubImage3D': b'VitaGL does not provide glCopyTexSubImage3DEXT'
+[   57.245] renpy: UGUU couldn't find b'glDetachShader': b'VitaGL does not provide glDetachShader'
+[   57.266] renpy: UGUU couldn't find b'glDrawBuffers': b'VitaGL does not provide glDrawBuffersEXT'
+[   57.286] renpy: UGUU couldn't find b'glEndTransformFeedback': b'VitaGL does not provide glEndTransformFeedbackNV'
+[   57.302] renpy: UGUU couldn't find b'glFramebufferTextureLayer': b'VitaGL does not provide glFramebufferTextureLayerEXT'
+[   57.323] renpy: UGUU couldn't find b'glGetBufferPointerv': b'VitaGL does not provide glGetBufferPointervOES'
+[   57.343] renpy: UGUU couldn't find b'glGetFragDataLocation': b'VitaGL does not provide glGetFragDataLocationEXT'
+[   57.359] renpy: UGUU couldn't find b'glGetIntegeri_v': b'VitaGL does not provide glGetIntegerIndexedvEXT'
+[   57.380] renpy: UGUU couldn't find b'glGetQueryiv': b'VitaGL does not provide glGetQueryivARB'
+[   57.426] mem: heap in use 50.8 MiB (arena 57.4 of 222.0 MiB) | user RAM free 34.0 MiB | VitaGL free: vram 73.3 MiB, ram 31.5 MiB
+[   57.453] renpy: UGUU couldn't find b'glGetRenderbufferParameteriv': b'VitaGL does not provide glGetRenderbufferParameterivEXT'
+[   57.478] renpy: UGUU couldn't find b'glGetTexParameterfv': b'VitaGL does not provide glGetTexParameterfv'
+[   57.504] renpy: UGUU couldn't find b'glGetTexParameteriv': b'VitaGL does not provide glGetTexParameteriv'
+[   57.516] renpy: UGUU couldn't find b'glGetTransformFeedbackVarying': b'VitaGL does not provide glGetTransformFeedbackVaryingEXT'
+[   57.535] renpy: UGUU couldn't find b'glGetUniformfv': b'VitaGL does not provide glGetUniformfvARB'
+[   57.561] renpy: UGUU couldn't find b'glGetUniformiv': b'VitaGL does not provide glGetUniformivARB'
+[   57.573] renpy: UGUU couldn't find b'glGetUniformuiv': b'VitaGL does not provide glGetUniformuivEXT'
+[   57.592] renpy: UGUU couldn't find b'glGetVertexAttribIiv': b'VitaGL does not provide glGetVertexAttribIivEXT'
+[   57.618] renpy: UGUU couldn't find b'glGetVertexAttribIuiv': b'VitaGL does not provide glGetVertexAttribIuivEXT'
+[   57.630] renpy: UGUU couldn't find b'glIsBuffer': b'VitaGL does not provide glIsBufferARB'
+[   57.649] renpy: UGUU couldn't find b'glIsQuery': b'VitaGL does not provide glIsQueryARB'
+[   57.675] renpy: UGUU couldn't find b'glIsShader': b'VitaGL does not provide glIsShader'
+[   57.687] renpy: UGUU couldn't find b'glIsVertexArray': b'VitaGL does not provide glIsVertexArrayOES'
+[   57.705] renpy: UGUU couldn't find b'glRenderbufferStorageMultisample': b'VitaGL does not provide glRenderbufferStorageMultisampleNV'
+[   57.731] renpy: UGUU couldn't find b'glSampleCoverage': b'VitaGL does not provide glSampleCoverageARB'
+[   57.744] renpy: UGUU couldn't find b'glTexImage3D': b'VitaGL does not provide glTexImage3DEXT'
+[   57.762] renpy: UGUU couldn't find b'glTexParameterfv': b'VitaGL does not provide glTexParameterfv'
+[   57.788] renpy: UGUU couldn't find b'glTexSubImage3D': b'VitaGL does not provide glTexSubImage3DEXT'
+[   57.800] renpy: UGUU couldn't find b'glTransformFeedbackVaryings': b'VitaGL does not provide glTransformFeedbackVaryingsEXT'
+[   57.820] renpy: UGUU couldn't find b'glUniform1ui': b'VitaGL does not provide glUniform1uiEXT'
+[   57.842] renpy: UGUU couldn't find b'glUniform1uiv': b'VitaGL does not provide glUniform1uivEXT'
+[   57.858] renpy: UGUU couldn't find b'glUniform2ui': b'VitaGL does not provide glUniform2uiEXT'
+[   57.881] renpy: UGUU couldn't find b'glUniform2uiv': b'VitaGL does not provide glUniform2uivEXT'
+[   57.903] renpy: UGUU couldn't find b'glUniform3ui': b'VitaGL does not provide glUniform3uiEXT'
+[   57.923] renpy: UGUU couldn't find b'glUniform3uiv': b'VitaGL does not provide glUniform3uivEXT'
+[   57.943] renpy: UGUU couldn't find b'glUniform4ui': b'VitaGL does not provide glUniform4uiEXT'
+[   57.960] renpy: UGUU couldn't find b'glUniform4uiv': b'VitaGL does not provide glUniform4uivEXT'
+[   57.985] renpy: UGUU couldn't find b'glUniformMatrix2x3fv': b'VitaGL does not provide glUniformMatrix2x3fvNV'
+[   58.054] renpy: UGUU couldn't find b'glUniformMatrix2x4fv': b'VitaGL does not provide glUniformMatrix2x4fvNV'
+[   58.075] renpy: UGUU couldn't find b'glUniformMatrix3x2fv': b'VitaGL does not provide glUniformMatrix3x2fvNV'
+[   58.096] renpy: UGUU couldn't find b'glUniformMatrix3x4fv': b'VitaGL does not provide glUniformMatrix3x4fvNV'
+[   58.116] renpy: UGUU couldn't find b'glUniformMatrix4x2fv': b'VitaGL does not provide glUniformMatrix4x2fvNV'
+[   58.140] renpy: UGUU couldn't find b'glUniformMatrix4x3fv': b'VitaGL does not provide glUniformMatrix4x3fvNV'
+[   58.156] renpy: UGUU couldn't find b'glValidateProgram': b'VitaGL does not provide glValidateProgramARB'
+[   58.181] renpy: UGUU couldn't find b'glVertexAttribI4i': b'VitaGL does not provide glVertexAttribI4iEXT'
+[   58.200] renpy: UGUU couldn't find b'glVertexAttribI4iv': b'VitaGL does not provide glVertexAttribI4ivEXT'
+[   58.222] renpy: UGUU couldn't find b'glVertexAttribI4ui': b'VitaGL does not provide glVertexAttribI4uiEXT'
+[   58.242] renpy: UGUU couldn't find b'glVertexAttribI4uiv': b'VitaGL does not provide glVertexAttribI4uivEXT'
+[   58.259] renpy: UGUU couldn't find b'glVertexAttribIPointer': b'VitaGL does not provide glVertexAttribIPointerEXT'
+[   58.284] renpy: Vendor: 'Rinnegatamante'
+[   58.298] renpy: Renderer: 'SGX543MP4+'
+[   58.318] renpy: Version: 'OpenGL ES 2.0 VitaGL'
+[   58.343] renpy: Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (255, 65280, 16711680, 4278190080), 'shifts': (0, 8, 16, 24), 'losses': (0, 0, 0, 0), 'current_w': 960, 'current_h': 544, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+[   58.360] renpy: Screen sizes: virtual=(1920, 1080) physical=(960, 544) drawable=(960, 544)
+[   58.385] renpy: Maximum texture size: 2048x2048
+[   58.416] glbridge: colour renderbuffer 0x827e16e0 2048x2048 (format 0x8058) served by texture 1
+[   58.425] glbridge: depth renderbuffer 2048x2048 (format 0x81a6) not allocated: Ren'Py's 2D drawing does not use depth (3D stage gl_depth unsupported, D-045)
+[   58.436] glbridge: colour renderbuffer 0x827e16e2 1x1 (format 0x8058) served by texture 2
+[   58.677] renpy: controller: '000098d550535669746120436f6e7400' 'PSVita Controller' 1
+[   63.957] glbridge: pixel-unpack buffers emulated in RAM (VitaGL has none); first glTexImage2D 2000x1125
+[   64.016] glbridge: repacking glTexImage2D rows (row length 2004 px, alignment 4) for VitaGL; first 2000x1125
+[   64.062] stall: vitagl: source/textures.c:464: _glTexParameteri set GL_INVALID_ENUM (pname: 0x813D) (x1) [thread RPVT00001]
+[   64.216] stall: vitagl: source/textures.c:464: _glTexParameteri set GL_INVALID_ENUM (pname: 0x813D) (x2) [thread RPVT00001]
+[   64.431] stall: vitagl: source/textures.c:464: _glTexParameteri set GL_INVALID_ENUM (pname: 0x813D) (x3) [thread RPVT00001]
+[   64.578] audio: opening music/splashscreen.ogg
+[   72.463] mem: heap in use 51.9 MiB (arena 57.3 of 222.0 MiB) | user RAM free 34.0 MiB | VitaGL free: vram 8.3 MiB, ram 27.1 MiB
+[   72.944] glbridge: 263 frames in 10.1 s (26.2 fps), longest frame 2452 ms, 12 texture uploads
+[   87.479] mem: heap in use 104.9 MiB (arena 133.1 of 222.0 MiB) | user RAM free 34.0 MiB | VitaGL free: vram 9.4 MiB, ram 6.1 MiB
+[   88.034] audio: opening music/mainmenutrans.ogg
+[   88.180] glbridge: 279 frames in 15.2 s (18.3 fps), longest frame 8736 ms, 8 texture uploads
+[   90.630] audio: opening music/Impossibilities.ogg
+[   90.786] audio: opening music/Impossibilities.ogg
+[   97.500] gil: thread 0x82a08148 has held the GIL for 6 s without a switch
+[  101.510] gil: thread 0x82a08148 has held the GIL for 10 s without a switch
+[  102.521] mem: heap in use 61.4 MiB (arena 104.6 of 222.0 MiB) | user RAM free 34.0 MiB | VitaGL free: vram 27.1 MiB, ram 15.0 MiB
+[  111.538] gil: thread 0x82a08148 has held the GIL for 20 s without a switch
+[  112.169] glbridge: 54 frames in 24.0 s (2.3 fps), longest frame 21310 ms, 6 texture uploads
+[  112.546] gil: thread 0x82a08148 released the GIL after about 21 s
+[  114.070] audio: opening sfx/UI/click1.ogg
+[  114.914] audio: opening sfx/UI/click1.ogg
+[  115.810] audio: opening sfx/UI/click1.ogg
+[  117.559] mem: heap in use 63.5 MiB (arena 104.6 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 27.6 MiB, ram 15.0 MiB
+[  122.568] gil: thread 0x82a08148 has held the GIL for 6 s without a switch
+[  126.579] gil: thread 0x82a08148 has held the GIL for 10 s without a switch
+[  132.596] mem: heap in use 63.5 MiB (arena 104.6 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 27.6 MiB, ram 15.0 MiB
+[  136.603] gil: thread 0x82a08148 has held the GIL for 20 s without a switch
+[  137.916] stall: audio: 194 callbacks, 2 late (gap > 85 ms, worst 22036 ms), 2 slow (worst 22036 ms) [thread SDLAudioP1]
+[  137.973] glbridge: 76 frames in 25.8 s (2.9 fps), longest frame 22181 ms, 3 texture uploads
+[  138.612] gil: thread 0x82a08148 released the GIL after about 22 s
+[  139.769] audio: opening sfx/UI/click2.ogg
+[  143.514] audio: opening sfx/UI/click1.ogg
+[  145.194] audio: opening sfx/UI/click1.ogg
+[  147.627] mem: heap in use 79.9 MiB (arena 120.5 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 28.4 MiB, ram 9.5 MiB
+[  163.925] stall: audio: 149 callbacks, 6 late (gap > 85 ms, worst 18623 ms), 5 slow (worst 18623 ms) [thread SDLAudioP1]
+[  163.934] stall: sceIoWrite(0x4003003f, 132 bytes) took 16306 ms -> 132 [thread renpyvita_hangwatch]
+[  163.923] stall: sceIoRead(0x403404fb, 1024 bytes) took 18660 ms -> 1024 [thread pthread]
+[  163.985] glbridge: 62 frames in 26.0 s (2.4 fps), longest frame 18729 ms, 32 texture uploads
+[  168.137] audio: opening sfx/UI/click2.ogg
+[  172.920] audio: opening music/Sauntering_Around.ogg
+[  173.217] audio: opening music/Sauntering_Around.ogg
+[  173.911] stall: audio: 195 callbacks, 5 late (gap > 85 ms, worst 669 ms), 5 slow (worst 668 ms) [thread SDLAudioP1]
+[  178.963] mem: heap in use 109.4 MiB (arena 175.9 of 222.0 MiB) | user RAM free 34.0 MiB | VitaGL free: vram 22.6 MiB, ram 1.5 MiB
+[  192.422] glbridge: 8 frames in 28.4 s (0.3 fps), longest frame 19238 ms, 40 texture uploads
+[  193.976] mem: heap in use 82.9 MiB (arena 127.9 of 222.0 MiB) | user RAM free 34.0 MiB | VitaGL free: vram 33.7 MiB, ram 20.4 MiB
+[  202.506] glbridge: 111 frames in 10.1 s (11.0 fps), longest frame 1485 ms, 25 texture uploads
+[  203.029] audio: opening sfx/sounds/slideopen.ogg
+[  205.428] audio: opening sfx/ambi/crowd.ogg
+[  205.494] audio: opening sfx/ambi/crowd.ogg
+[  208.992] mem: heap in use 65.7 MiB (arena 127.9 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 30.0 MiB, ram 4.6 MiB
+[  212.003] gil: thread 0x82a08148 has held the GIL for 6 s without a switch
+[  216.015] gil: thread 0x82a08148 has held the GIL for 10 s without a switch
+[  224.030] mem: heap in use 65.7 MiB (arena 127.9 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 30.0 MiB, ram 4.6 MiB
+[  226.038] gil: thread 0x82a08148 has held the GIL for 20 s without a switch
+[  227.155] stall: audio: 42 callbacks, 1 late (gap > 85 ms, worst 21400 ms), 1 slow (worst 21399 ms) [thread SDLAudioP1]
+[  227.206] glbridge: 127 frames in 24.7 s (5.1 fps), longest frame 21537 ms, 5 texture uploads
+[  228.049] gil: thread 0x82a08148 released the GIL after about 22 s
+[  237.176] stall: audio: 226 callbacks, 3 late (gap > 85 ms, worst 139 ms), 9 slow (worst 139 ms) [thread SDLAudioP1]
+[  237.362] glbridge: 90 frames in 10.2 s (8.9 fps), longest frame 631 ms, 19 texture uploads
+[  239.068] mem: heap in use 66.6 MiB (arena 135.8 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 18.3 MiB, ram 11.8 MiB
+[  247.391] glbridge: 127 frames in 10.0 s (12.7 fps), longest frame 252 ms, 0 texture uploads
+[  254.087] mem: heap in use 66.7 MiB (arena 135.8 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 18.3 MiB, ram 11.8 MiB
+[  257.404] glbridge: 101 frames in 10.0 s (10.1 fps), longest frame 252 ms, 0 texture uploads
+[  267.492] glbridge: 97 frames in 10.1 s (9.6 fps), longest frame 251 ms, 0 texture uploads
+[  269.112] mem: heap in use 66.7 MiB (arena 135.8 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 18.3 MiB, ram 11.8 MiB
+[  277.693] glbridge: 245 frames in 10.2 s (24.0 fps), longest frame 352 ms, 9 texture uploads
+[  283.685] audio: opening sfx/sounds/GM_pasystem1.ogg
+[  284.127] mem: heap in use 67.8 MiB (arena 127.9 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 16.1 MiB, ram 11.8 MiB
+[  284.436] audio: opening music/Mysteries_Everywhere.ogg
+[  284.527] audio: opening sfx/sounds/GM_static.ogg
+[  299.139] mem: heap in use 66.4 MiB (arena 143.7 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 12.2 MiB, ram 11.8 MiB
+[  307.575] stall: audio: 176 callbacks, 1 late (gap > 85 ms, worst 22807 ms), 1 slow (worst 22807 ms) [thread SDLAudioP1]
+[  307.761] glbridge: 207 frames in 30.1 s (6.9 fps), longest frame 23428 ms, 25 texture uploads
+[  307.814] audio: opening music/Mysteries_Everywhere.ogg
+[  307.878] audio: opening sfx/sounds/GM_static.ogg
+[  310.735] glbridge: slow glCopyTexImage2D 1920x1080 took 253 ms
+[  311.492] glbridge: slow glCopyTexImage2D 1920x1080 took 259 ms
+[  313.945] audio: opening sfx/ambi/crowd.ogg
+[  314.151] mem: heap in use 80.6 MiB (arena 183.4 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 34.7 MiB, ram 14.2 MiB
+[  320.169] gil: thread 0x82a08148 has held the GIL for 6 s without a switch
+[  324.177] gil: thread 0x82a08148 has held the GIL for 10 s without a switch
+[  329.189] mem: heap in use 80.6 MiB (arena 183.4 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 34.7 MiB, ram 14.2 MiB
+[  332.750] stall: audio: 132 callbacks, 4 late (gap > 85 ms, worst 18623 ms), 8 slow (worst 18623 ms) [thread SDLAudioP1]
+[  332.856] glbridge: 33 frames in 25.1 s (1.3 fps), longest frame 19105 ms, 4 texture uploads
+[  333.206] gil: thread 0x82a08148 released the GIL after about 19 s
+[  343.056] glbridge: 58 frames in 10.2 s (5.7 fps), longest frame 381 ms, 1 texture uploads
+[  344.224] mem: heap in use 89.2 MiB (arena 183.4 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 40.9 MiB, ram 14.2 MiB
+[  351.760] audio: opening sfx/ambi/crowd.ogg
+[  351.834] audio: opening sfx/ambi/crowd.ogg
+[  352.881] stall: audio: 225 callbacks, 1 late (gap > 85 ms, worst 559 ms), 1 slow (worst 559 ms) [thread SDLAudioP1]
+[  353.098] glbridge: 213 frames in 10.0 s (21.2 fps), longest frame 949 ms, 39 texture uploads
+[  359.238] mem: heap in use 79.7 MiB (arena 183.4 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 26.3 MiB, ram 22.1 MiB
+[  362.884] stall: audio: 210 callbacks, 7 late (gap > 85 ms, worst 351 ms), 12 slow (worst 351 ms) [thread SDLAudioP1]
+[  363.190] glbridge: 125 frames in 10.1 s (12.4 fps), longest frame 737 ms, 15 texture uploads
+[  366.164] audio: opening sfx/sounds/GM_static.ogg
+[  372.258] gil: thread 0x82a08148 has held the GIL for 6 s without a switch
+[  374.271] mem: heap in use 71.6 MiB (arena 183.4 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 22.7 MiB, ram 14.2 MiB
+[  376.185] stall: audio: 80 callbacks, 1 late (gap > 85 ms, worst 9930 ms), 1 slow (worst 9929 ms) [thread SDLAudioP1]
+[  376.282] glbridge: 12 frames in 13.1 s (0.9 fps), longest frame 10766 ms, 3 texture uploads
+[  376.325] audio: opening sfx/sounds/GM_static.ogg
+[  376.345] gil: thread 0x82a08148 released the GIL after about 10 s
+[  381.816] audio: opening sfx/sounds/APB_elevatordoors_open.ogg
+[  388.366] gil: thread 0x82a08148 has held the GIL for 6 s without a switch
+[  389.376] mem: heap in use 72.5 MiB (arena 180.5 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 23.3 MiB, ram 14.2 MiB
+[  390.189] stall: audio: 121 callbacks, 5 late (gap > 85 ms, worst 8340 ms), 6 slow (worst 8340 ms) [thread SDLAudioP1]
+[  390.387] gil: thread 0x82a08148 released the GIL after about 8 s
+[  390.634] glbridge: 57 frames in 14.4 s (4.0 fps), longest frame 9074 ms, 6 texture uploads
+[  400.211] stall: audio: 229 callbacks, 3 late (gap > 85 ms, worst 132 ms), 6 slow (worst 132 ms) [thread SDLAudioP1]
+[  400.833] glbridge: 87 frames in 10.2 s (8.5 fps), longest frame 440 ms, 5 texture uploads
+[  404.402] mem: heap in use 73.8 MiB (arena 180.5 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 16.0 MiB, ram 22.1 MiB
+[  410.960] glbridge: 47 frames in 10.1 s (4.6 fps), longest frame 258 ms, 0 texture uploads
+[  417.893] audio: opening sfx/sounds/GM_static.ogg
+[  419.415] mem: heap in use 73.3 MiB (arena 180.5 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 16.0 MiB, ram 22.1 MiB
+[  421.012] glbridge: 48 frames in 10.1 s (4.8 fps), longest frame 258 ms, 0 texture uploads
+[  431.020] glbridge: 56 frames in 10.0 s (5.6 fps), longest frame 260 ms, 0 texture uploads
+[  434.437] mem: heap in use 73.4 MiB (arena 180.5 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 16.0 MiB, ram 22.1 MiB
+[  436.872] audio: opening music/Mysteries_Everywhere.ogg
+[  441.162] glbridge: 48 frames in 10.1 s (4.7 fps), longest frame 257 ms, 0 texture uploads
+[  445.314] audio: opening sfx/sounds/GM_static.ogg
+[  449.450] mem: heap in use 73.0 MiB (arena 180.5 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 16.0 MiB, ram 22.1 MiB
+[  451.095] audio: opening sfx/ambi/crowd.ogg
+[  457.461] gil: thread 0x833588d8 has held the GIL for 6 s without a switch
+[  461.285] stall: audio: 23 callbacks, 1 late (gap > 85 ms, worst 9989 ms), 1 slow (worst 9989 ms) [thread SDLAudioP1]
+[  461.290] glbridge: 56 frames in 20.1 s (2.8 fps), longest frame 10370 ms, 0 texture uploads
+[  461.474] gil: thread 0x833588d8 released the GIL after about 10 s
+[  464.494] mem: heap in use 73.0 MiB (arena 180.5 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 16.0 MiB, ram 22.1 MiB
+[  471.299] glbridge: 55 frames in 10.0 s (5.5 fps), longest frame 262 ms, 0 texture uploads
+[  479.507] mem: heap in use 73.5 MiB (arena 180.5 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 16.0 MiB, ram 22.1 MiB
+[  481.316] glbridge: 57 frames in 10.0 s (5.7 fps), longest frame 257 ms, 0 texture uploads
+[  482.728] audio: opening sfx/sounds/GM_static.ogg
+[  491.354] glbridge: 46 frames in 10.0 s (4.6 fps), longest frame 258 ms, 0 texture uploads
+[  494.521] mem: heap in use 73.3 MiB (arena 180.5 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 16.0 MiB, ram 22.1 MiB
+[  501.530] glbridge: 57 frames in 10.2 s (5.6 fps), longest frame 264 ms, 0 texture uploads
+[  509.543] mem: heap in use 73.3 MiB (arena 180.5 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 16.0 MiB, ram 22.1 MiB
+[  510.164] audio: opening sfx/sounds/GM_static.ogg
+[  511.576] glbridge: 57 frames in 10.0 s (5.7 fps), longest frame 261 ms, 0 texture uploads
+[  521.602] glbridge: 53 frames in 10.0 s (5.3 fps), longest frame 257 ms, 0 texture uploads
+[  521.672] audio: opening sfx/ambi/crowd.ogg
+[  524.561] mem: heap in use 73.1 MiB (arena 180.5 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 16.0 MiB, ram 22.1 MiB
+[  531.852] glbridge: 51 frames in 10.2 s (5.0 fps), longest frame 259 ms, 0 texture uploads
+[  539.579] mem: heap in use 68.7 MiB (arena 159.7 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 11.8 MiB, ram 17.9 MiB
+[  541.460] stall: audio: 226 callbacks, 3 late (gap > 85 ms, worst 173 ms), 5 slow (worst 173 ms) [thread SDLAudioP1]
+[  541.996] glbridge: 244 frames in 10.1 s (24.1 fps), longest frame 875 ms, 26 texture uploads
+[  543.127] audio: opening sfx/sounds/elevatordoor.ogg
+[  544.841] audio: opening music/Ghastly_Grin.ogg
+[  550.502] audio: opening music/Elevator.ogg
+[  551.471] stall: audio: 197 callbacks, 2 late (gap > 85 ms, worst 1578 ms), 5 slow (worst 1577 ms) [thread SDLAudioP1]
+[  554.593] mem: heap in use 62.7 MiB (arena 157.9 of 222.0 MiB) | user RAM free 34.0 MiB | VitaGL free: vram 14.6 MiB, ram 17.9 MiB
+[  557.610] gil: thread 0x82a08148 has held the GIL for 6 s without a switch
+[  561.618] gil: thread 0x82a08148 has held the GIL for 10 s without a switch
+[  567.457] glbridge: 257 frames in 25.5 s (10.1 fps), longest frame 17101 ms, 13 texture uploads
+[  567.515] audio: opening music/Elevator.ogg
+[  567.635] gil: thread 0x82a08148 released the GIL after about 16 s
+[  569.645] mem: heap in use 76.7 MiB (arena 157.9 of 222.0 MiB) | user RAM free 34.0 MiB | VitaGL free: vram 22.7 MiB, ram 17.9 MiB
+[  571.611] stall: audio: 192 callbacks, 6 late (gap > 85 ms, worst 1144 ms), 8 slow (worst 1143 ms) [thread SDLAudioP1]
+[  571.618] glbridge: slow glDrawElements took 351 ms
+[  577.473] glbridge: 82 frames in 10.0 s (8.2 fps), longest frame 1433 ms, 16 texture uploads
+[  581.648] stall: audio: 216 callbacks, 4 late (gap > 85 ms, worst 390 ms), 5 slow (worst 390 ms) [thread SDLAudioP1]
+[  584.666] mem: heap in use 80.5 MiB (arena 188.0 of 222.0 MiB) | user RAM free 34.0 MiB | VitaGL free: vram 31.7 MiB, ram 15.6 MiB
+[  585.865] audio: opening sfx/sounds/APB_elevatordoors_open.ogg
+[  585.888] audio: opening music/Mysteries_Everywhere.ogg
+[  592.470] glbridge: 189 frames in 15.0 s (12.6 fps), longest frame 6730 ms, 11 texture uploads
+[  592.511] audio: opening music/Mysteries_Everywhere.ogg
+[  598.683] gil: thread 0x833588d8 has held the GIL for 6 s without a switch
+[  599.693] mem: heap in use 70.6 MiB (arena 163.6 of 222.0 MiB) | user RAM free 34.0 MiB | VitaGL free: vram 30.2 MiB, ram 15.6 MiB
+[  602.766] gil: thread 0x833588d8 has held the GIL for 10 s without a switch
+[  609.869] glbridge: 1 frames in 17.4 s (0.1 fps), longest frame 17398 ms, 1 texture uploads
+[  610.775] gil: thread 0x833588d8 released the GIL after about 18 s
+[  612.843] audio: opening sfx/sounds/GM_pasystem1.ogg
+[  612.868] audio: opening sfx/sounds/GM_static.ogg
+[  614.785] mem: heap in use 71.5 MiB (arena 163.6 of 222.0 MiB) | user RAM free 34.0 MiB | VitaGL free: vram 20.3 MiB, ram 15.6 MiB
+[  616.988] stall: sceIoRead(0x403a04c5, 1024 bytes) took 4005 ms -> 1024 [thread RPVT00001]
+[  617.149] audio: opening sfx/sounds/GM_static.ogg
+[  623.798] gil: thread 0x82a08148 has held the GIL for 6 s without a switch
+[  627.815] gil: thread 0x82a08148 has held the GIL for 10 s without a switch
+[  629.824] mem: heap in use 72.0 MiB (arena 163.6 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 20.4 MiB, ram 15.6 MiB
+[  636.731] stall: audio: 39 callbacks, 2 late (gap > 85 ms, worst 19432 ms), 2 slow (worst 19432 ms) [thread SDLAudioP1]
+[  636.836] glbridge: 65 frames in 27.0 s (2.4 fps), longest frame 19714 ms, 6 texture uploads
+[  636.841] gil: thread 0x82a08148 released the GIL after about 19 s
+[  644.869] mem: heap in use 81.3 MiB (arena 173.8 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 29.2 MiB, ram 7.7 MiB
+[  645.609] audio: opening sfx/sounds/APB_hoteldoor_close.ogg
+[  647.452] glbridge: 148 frames in 10.6 s (13.9 fps), longest frame 776 ms, 23 texture uploads
+[  653.273] audio: opening sfx/sounds/GM_pasystem1.ogg
+[  653.300] audio: opening sfx/sounds/GM_static.ogg
+[  659.888] mem: heap in use 57.5 MiB (arena 186.7 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 16.9 MiB, ram 7.7 MiB
+[  659.888] gil: thread 0x82a08148 has held the GIL for 6 s without a switch
+[  663.889] gil: thread 0x82a08148 has held the GIL for 10 s without a switch
+[  669.911] stall: audio: 157 callbacks, 1 late (gap > 85 ms, worst 16516 ms), 1 slow (worst 16516 ms) [thread SDLAudioP1]
+[  669.947] glbridge: 166 frames in 22.5 s (7.4 fps), longest frame 16973 ms, 20 texture uploads
+[  670.077] audio: opening sfx/sounds/GM_static.ogg
+[  670.890] gil: thread 0x82a08148 released the GIL after about 17 s
+[  674.902] mem: heap in use 57.4 MiB (arena 186.7 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 16.9 MiB, ram 7.7 MiB
+[  676.912] gil: thread 0x82a08148 has held the GIL for 6 s without a switch
+[  677.923] gil: thread 0x82a08148 released the GIL after about 7 s
+[  678.944] stall: vitagl: source/textures.c:464: _glTexParameteri set GL_INVALID_ENUM (pname: 0x813D) (x1000) [thread RPVT00001]
+[  679.949] stall: audio: 74 callbacks, 1 late (gap > 85 ms, worst 6920 ms), 1 slow (worst 6920 ms) [thread SDLAudioP1]
+[  680.004] glbridge: 77 frames in 10.1 s (7.7 fps), longest frame 7222 ms, 3 texture uploads
+[  689.940] mem: heap in use 62.7 MiB (arena 182.7 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 19.7 MiB, ram 5.7 MiB
+[  690.020] glbridge: 213 frames in 10.0 s (21.3 fps), longest frame 429 ms, 15 texture uploads
+[  697.940] audio: opening sfx/UI/click1.ogg
+[  699.726] audio: opening sfx/UI/click2.ogg
+[  700.057] glbridge: 288 frames in 10.0 s (28.7 fps), longest frame 2139 ms, 22 texture uploads
+[  704.956] mem: heap in use 65.6 MiB (arena 182.7 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 19.6 MiB, ram 12.9 MiB
+[  710.267] stall: audio: 186 callbacks, 10 late (gap > 85 ms, worst 553 ms), 14 slow (worst 552 ms) [thread SDLAudioP1]
+[  710.469] glbridge: 154 frames in 10.4 s (14.8 fps), longest frame 1753 ms, 27 texture uploads
+[  711.289] glbridge: FAIL out of memory for a 8311680-byte pixel-unpack buffer
+[  711.302] glbridge: FAIL glTexImage2D from pixel-unpack buffer 0x8474c100 at offset 0: buffer has no data; dropped
+[  715.565] audio: opening sfx/sounds/GM_static.ogg
+[  719.968] mem: heap in use 65.5 MiB (arena 182.7 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 14.4 MiB, ram 20.7 MiB
+[  721.979] gil: thread 0x82a08148 has held the GIL for 6 s without a switch
+[  722.274] stall: audio: 115 callbacks, 7 late (gap > 85 ms, worst 6588 ms), 11 slow (worst 6588 ms) [thread SDLAudioP1]
+[  722.350] glbridge: 71 frames in 11.9 s (6.0 fps), longest frame 7037 ms, 15 texture uploads
+[  722.391] audio: opening sfx/sounds/GM_static.ogg
+[  722.990] gil: thread 0x82a08148 released the GIL after about 7 s
+[  728.749] webp: WebPDecodeRGBAInto failed: libwebp status OUT_OF_MEMORY (12008 bytes)
+[  729.468] audio: opening sfx/sounds/GM_static.ogg
+[  735.003] mem: heap in use 81.4 MiB (arena 198.4 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 27.8 MiB, ram 12.8 MiB
+[  736.010] gil: thread 0x82a08148 has held the GIL for 6 s without a switch
+[  739.534] stall: audio: 92 callbacks, 10 late (gap > 85 ms, worst 9950 ms), 10 slow (worst 9950 ms) [thread SDLAudioP1]
+[  739.614] glbridge: 56 frames in 17.3 s (3.2 fps), longest frame 10331 ms, 13 texture uploads
+[  739.656] audio: opening sfx/sounds/GM_static.ogg
+[  740.017] gil: thread 0x82a08148 released the GIL after about 10 s
+[  746.024] gil: thread 0x833588d8 has held the GIL for 6 s without a switch
+[  747.030] gil: thread 0x833588d8 released the GIL after about 7 s
+[  749.882] stall: audio: 71 callbacks, 3 late (gap > 85 ms, worst 6595 ms), 4 slow (worst 6595 ms) [thread SDLAudioP1]
+[  750.045] mem: heap in use 90.3 MiB (arena 216.3 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 28.0 MiB, ram 12.8 MiB
+[  750.157] glbridge: 80 frames in 10.5 s (7.6 fps), longest frame 6786 ms, 9 texture uploads
+[  750.317] audio: opening sfx/sounds/GM_static.ogg
+[  753.563] audio: opening sfx/sounds/GM_static.ogg
+[  760.062] gil: thread 0x82a08148 has held the GIL for 6 s without a switch
+[  763.613] stall: audio: 18 callbacks, 4 late (gap > 85 ms, worst 9966 ms), 4 slow (worst 9966 ms) [thread SDLAudioP1]
+[  763.661] glbridge: 2 frames in 13.5 s (0.1 fps), longest frame 10146 ms, 2 texture uploads
+[  764.074] gil: thread 0x82a08148 released the GIL after about 10 s
+[  765.097] mem: heap in use 73.8 MiB (arena 216.2 of 222.0 MiB) | user RAM free 33.0 MiB | VitaGL free: vram 31.3 MiB, ram 14.1 MiB
+[  768.047] glbridge: slow glDrawElements took 433 ms
+[  773.411] audio: opening music/Mysteries_Everywhere Sting.ogg
+[  773.623] stall: audio: 199 callbacks, 7 late (gap > 85 ms, worst 412 ms), 7 slow (worst 412 ms) [thread SDLAudioP1]
+[  774.498] glbridge: 271 frames in 10.8 s (25.0 fps), longest frame 1174 ms, 19 texture uploads
+[  778.577] audio: opening music/CHAPMOTIFS/CHAP2_Motif.ogg
+[  780.116] mem: heap in use 92.9 MiB (arena 216.2 of 222.0 MiB) | user RAM free 34.0 MiB | VitaGL free: vram 33.9 MiB, ram 11.8 MiB
+[  784.498] glbridge: 186 frames in 10.0 s (18.6 fps), longest frame 3332 ms, 4 texture uploads
+[  793.672] stall: audio: 212 callbacks, 6 late (gap > 85 ms, worst 297 ms), 11 slow (worst 296 ms) [thread SDLAudioP1]
+[  794.658] glbridge: 118 frames in 10.2 s (11.6 fps), longest frame 864 ms, 12 texture uploads
+[  795.132] mem: heap in use 76.0 MiB (arena 216.2 of 222.0 MiB) | user RAM free 34.0 MiB | VitaGL free: vram 32.6 MiB, ram 3.9 MiB

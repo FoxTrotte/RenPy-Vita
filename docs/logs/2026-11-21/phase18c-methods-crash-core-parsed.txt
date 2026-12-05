@@ -1,0 +1,13 @@
+Core: psp2core-1795292501-0x001404242d-eboot.bin.psp2dmp (owner's Vita, 2026-11-21)
+ELF: build-vita/RenPyVita at commit 96370ee (RenPyVita-phase18c-presplash.vpk), parsed
+before the next rebuild with xyzz/vita-parse-core (Python 3 port). Excerpt:
+
+Thread RPVT00001 (main): Data abort exception
+  812946a4: bl __wrap_SDL_GetWindowSurface     ; the bridge wrapper was reached...
+  812946a8: str r0, [r4, #16]
+  !!! 812946aa: ldr r2, [r0, #4]              ; ...but returned NULL
+  in __pyx_pw_5renpy_6pygame_7display_6Window_3create_surface
+  LR: SDL_GetWindowSurface error path (the wrapper fell through to the real SDL)
+Cause: the window was not registered - pygame_sdl2 sets SDL_WINDOW_OPENGL on every
+window (flags 0x1a = BORDERLESS|HIDDEN|OPENGL), the bridge registered only windows
+without it.

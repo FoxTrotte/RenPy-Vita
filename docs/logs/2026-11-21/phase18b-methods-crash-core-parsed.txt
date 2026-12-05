@@ -1,0 +1,15 @@
+Core: psp2core-1795291574-0x0008d03961-eboot.bin.psp2dmp (owner's Vita, 2026-11-21)
+ELF: build-vita/RenPyVita at commit 0ef173b (the RenPyVita-phase18b-picker-fast.vpk build)
+Parsed with xyzz/vita-parse-core (Python 3 port), excerpt transcribed from the
+analysis session (the full parse must be redone against the 0ef173b ELF).
+
+Thread RPVT00001 (main): Stop reason 0x30004 (Data abort exception)
+  PC 0x812fa1d2 (RenPyVita@1 + 0x2941d2) =
+    __pyx_pw_5renpy_6pygame_7display_6Window_3create_surface+0x152
+      812941cc: bl SDL_GetWindowSurface
+      812941d0: str r0, [r4, #16]
+  !!! 812941d2: ldr r2, [r0, #4]        ; window_surface->format, r0 == NULL
+  LR: SDL_GetWindowSurface error path (bl SDL_SetError; return NULL)
+  R0: 0x0
+Other threads waiting: SceCommonDialogWorker, vitaGL Garbage Collector,
+SceGxmDisplayQueue, two pthreads, renpyvita_hangwatch.

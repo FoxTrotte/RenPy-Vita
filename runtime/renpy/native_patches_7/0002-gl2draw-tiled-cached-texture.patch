@@ -1,0 +1,17 @@
+--- a/renpy/renpy/gl2/gl2draw.pyx
++++ b/renpy/renpy/gl2/gl2draw.pyx
+@@ -1100,7 +1100,13 @@
+         if isinstance(what, Texture):
+             return what
+ 
+-        if what.cached_texture is not None:
++        # RenPy-Vita (native patch 0002, TEST_REPORT 7bj): the image cache stores
++        # the result of load_texture() as cached_texture, and for a surface
++        # larger than the maximum texture size that is a Render of tiles, not
++        # a Texture. Returning it here made load_all_textures fail with
++        # "Cannot convert Render to GL2Model" when such an image is a mesh
++        # child (shaders, matrixcolor, blur...). Render the tiles instead.
++        if what.cached_texture is not None and isinstance(what.cached_texture, Texture):
+             return what.cached_texture
+ 
+         rv = self.texture_loader.render_to_texture(what, properties)

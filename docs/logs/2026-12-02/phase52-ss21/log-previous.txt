@@ -1,0 +1,255 @@
+[    0.059] RenPy-Vita 0.1.0 (RPVT00001) starting
+[    0.060] log file: ux0:data/RenPy-Vita/log.txt (previous run: ux0:data/RenPy-Vita/log-previous.txt)
+[    0.060] build: host | host
+[    0.061] app: RenPy-Vita 0.1.0 title=RPVT00001
+[    0.067] startup: S1 ctor101-reached
+[    0.067] startup: S2 ctor65535-reached
+[    0.068] S3 main-reached (constructors: first=ran last=ran)
+[    0.068] S0 imm_anchor=0x810FA479 reloc_anchor=0x810FA479 delta=0
+[    0.069] S0 image loaded at its link address (or no relocations exist)
+[    0.077] S5 init_array start=0x82500000 end=0x82500024 count=9
+[    0.087] S6 modid=0x40010001 name=RenPyVita
+[    0.098] S6 seg0 vaddr=0x81019000 memsz=0x013E3358
+[    0.110] S6 seg1 vaddr=0x82500000 memsz=0x008C303C
+[    0.122] S6 seg2 vaddr=0x00000000 memsz=0x00000000
+[    0.128] S7 firmware=3.73 code=0x03730000
+[    0.134] S8 memory available=1 size=16 ram_free=0x0A000000 cdram_free=0x07000000 phycont_free=0x01A00000
+[    0.142] heap: newlib heap 170 MiB (user RAM free before it: 330 MiB; SDK default 128 MiB) - D-042
+[    0.155] webp: libwebp (vdpm 1.6.0) lossy OK exact | alpha OK exact | lossless OK exact -> PASS
+[    0.168] webp: SDL_image IMG_Load_RW: lossy OK | alpha OK | lossless OK
+[    0.180] memory at launch: ram_free=167772160 cdram_free=117440512 phycont_free=27262976
+[    0.203] shader compiler: ur0:data/libshacccg.suprx
+[    1.719] renderer: pool probe: CDRAM pool wanted 96 MiB (+16 MiB sceGxm parameter buffer), granted 96 -> pool 96 MiB; RAM (uncached) wanted 72 MiB, largest granted 72 -> pool 68 MiB
+[    1.725] renderer: VitaGL boot logo shown
+[    2.154] thread: created 'vitaGL Garbage Collector' prio 0x10000100 stack 64 KiB affinity 0x0 by 'RPVT00001' -> 0x4001012f
+[    3.690] thread: created 'vitaGL Splashscreen' prio 0x40 stack 64 KiB affinity 0x70000 by 'RPVT00001' -> 0x4001014f
+[    3.708] renderer: vglInitWithCustomSizes returned 0 (0 = normal full-resolution init, 1 = resolution was clamped)
+[    3.718] renderer: VitaGL initialised, 960x544, legacy 1 MiB + ram 68 MiB + vram 96 MiB + phycont 2 MiB pools (none in the system-dialog memory), no MSAA (D-044)
+[    3.730] GL_VENDOR: Rinnegatamante
+[    3.741] GL_RENDERER: SGX543MP4+
+[    3.754] GL_VERSION: OpenGL ES 2.0 VitaGL
+[    3.760] GL_MAX_TEXTURE_SIZE: 4096
+[    3.766] GL_MAX_RENDERBUFFER_SIZE: 4096
+[    3.774] GL_MAX_VIEWPORT_DIMS: 4096 x 4096
+[    3.783] GL_EXTENSIONS: GL_AMD_compressed_ATC_texture GL_ARB_fragment_shader GL_ARB_framebuffer_object GL_ARB_get_program_binary GL_ARB_multitexture GL_ARB_sampler_objects GL_ARB_shading_language_100 GL_ARB_texture_compression GL_ARB_texture_compression_rgtc GL_ARB_vertex_buffer_object GL_EXT_abgr GL_EXT_bgra GL_EXT_color_buffer_half_float GL_EXT_debug_marker GL_EXT_direct_state_access GL_EXT_draw_instanced GL_EXT_framebuffer_object GL_EXT_map_buffer_range GL_EXT_packed_depth_stencil GL_EXT_packed_float GL_EXT_read_format_bgra GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_dxt3 GL_EXT_texture_compression_dxt5 GL_EXT_texture_compression_s3tc GL_EXT_texture_env_add GL_EXT_texture_env_combine GL_ARB_texture_env_dot3 GL_EXT_texture_format_BGRA8888 GL_EXT_Cg_shader GL_IMG_texture_compression_pvrtc GL_IMG_user_clip_plane GL_NVX_gpu_memory_info GL_NV_fbo_color_attachments GL_OES_compressed_ETC1_RGB8_textur...
+[    4.805] renderer: proof frame drawn (clear + swap)
+[    4.878] asset: loaded app0:assets/splash.png: 960x544, 3 source channel(s), 2088960 decoded bytes
+[    4.904] renderer: texture id=1 960x544 (2088960 bytes)
+[   11.895] picker: [0] boot_game | title="boot_game" (folder) | playable | Ren'Py ? py0 | rpyc=1 rpy=1 rpa=0 img=0 audio=0 video=0 bytes=545407 depth=7 | exe=no icon=no | played 0s | Ren'Py version unknown
+[   11.906] picker: [1] ButterflySoup-2.20-pc | title="ButterflySoup" (launcher) | playable | Ren'Py 7.3.5 py2 | rpyc=0 rpy=0 rpa=1 img=0 audio=0 video=0 bytes=188132832 depth=8 | exe=yes icon=no | played 0s | made with Ren'Py 7.3.5: runs on this app's Ren'Py 7.8.7
+[   11.919] picker: [2] Echo-1.01-pc | title="Echo" (config.name) | playable | Ren'Py 7.2.2 py2 | rpyc=49 rpy=48 rpa=0 img=1045 audio=305 video=1 bytes=695852672 depth=10 | exe=yes icon=yes | played 0s | made with Ren'Py 7.2.2: runs on this app's Ren'Py 7.8.7
+[   11.934] picker: [3] WaniGame-1.10.2-DEMO-steam | title="I Wani Hug That Gator DEMO" (config.name) | playable | Ren'Py 8.3.7.25031702 py3 | rpyc=248 rpy=248 rpa=0 img=627 audio=161 video=9 bytes=234788884 depth=11 | exe=yes icon=yes | played 0s | some files nested too deep for the Vita: copied once, at the first start
+[   11.951] picker: [4] JustKissHerAlready-1.1-pc | title="JustKissHerAlready" (launcher) | playable | Ren'Py 8.2.3.24061702 py3 | rpyc=0 rpy=0 rpa=3 img=0 audio=0 video=0 bytes=94120765 depth=8 | exe=yes icon=no | played 0s
+[   11.969] picker: [5] Lake-of-Voices-1.1-pc | title="Lake-of-Voices" (launcher) | playable | Ren'Py 7.0.0 py2 | rpyc=0 rpy=0 rpa=1 img=0 audio=0 video=0 bytes=468903968 depth=8 | exe=yes icon=no | played 0s | made with Ren'Py 7.0.0: runs on this app's Ren'Py 7.8.7
+[   11.987] picker: [6] Methods-1.0-market | title="Methods" (launcher) | playable | Ren'Py 8.3.0.24082114 py3 | rpyc=33 rpy=0 rpa=1 img=2 audio=0 video=0 bytes=353163754 depth=9 | exe=yes icon=no | played 0s
+[   12.010] picker: [7] Naughty Doug_b23840619_ElEnemigos | title="Naughty Doug" (config.name) | playable | Ren'Py 8.5.3.26051504 py3 | rpyc=20 rpy=20 rpa=0 img=1656 audio=4889 video=78 bytes=1636245522 depth=11 | exe=yes icon=yes | played 361s | some files nested too deep for the Vita: copied once, at the first start
+[   12.022] picker: [8] portraitofaghost-1.2-market | title="portraitofaghost" (launcher) | playable | Ren'Py 8.2.1.24030407 py3 | rpyc=0 rpy=0 rpa=1 img=0 audio=0 video=0 bytes=116442615 depth=7 | exe=yes icon=no | played 0s
+[   12.037] picker: [9] SummertimeSaga-0-20-16-pc | title="SummertimeSaga" (launcher) | playable | Ren'Py 7.3.5 py2 | rpyc=0 rpy=0 rpa=5 img=1 audio=0 video=1 bytes=1193785040 depth=8 | exe=yes icon=no | played 9718s | made with Ren'Py 7.3.5: runs on this app's Ren'Py 7.8.7
+[   12.053] picker: [10] summertimesaga-21.0.0-wip.8194-pc | title="summertimesaga" (launcher) | playable | Ren'Py ? py3 | rpyc=0 rpy=0 rpa=5 img=2 audio=0 video=0 bytes=1396124459 depth=7 | exe=yes icon=no | played 29s | Ren'Py version unknown
+[   12.071] picker: [11] Twofold-1.0-pc | title="Twofold" (launcher) | playable | Ren'Py 7.5.3 py2 | rpyc=0 rpy=0 rpa=3 img=2 audio=0 video=0 bytes=384203134 depth=8 | exe=yes icon=yes | played 0s | made with Ren'Py 7.5.3: runs on this app's Ren'Py 7.8.7
+[   12.089] picker: [12] video_game | title="video_game" (folder) | playable | Ren'Py ? py0 | rpyc=1 rpy=1 rpa=0 img=0 audio=0 video=6 bytes=10032766 depth=7 | exe=no icon=no | played 0s | Ren'Py version unknown
+[   12.107] picker: 13 entries (13 playable) in 6.02 s
+[   12.113] picker: ready (D-040); X play, Triangle options
+[   12.466] picker: slow frame 343 ms (buttons 0x000)
+[   12.648] picker: slow frame 171 ms (buttons 0x000)
+[   12.814] picker: slow frame 153 ms (buttons 0x000)
+[   12.907] picker: slow frame 78 ms (buttons 0x000)
+[   14.831] picker: slow frame 183 ms (buttons 0x002)
+[   15.088] picker: slow frame 173 ms (buttons 0x002)
+[   15.096] picker: 115 frames in 10.2 s, mean 24.7 ms, max 343 ms
+[   15.354] picker: slow frame 189 ms (buttons 0x002)
+[   15.522] picker: slow frame 156 ms (buttons 0x002)
+[   15.821] picker: slow frame 155 ms (buttons 0x002)
+[   16.641] picker: slow frame 357 ms (buttons 0x002)
+[   17.002] picker: slow frame 301 ms (buttons 0x002)
+[   18.187] picker: slow frame 319 ms (buttons 0x002)
+[   18.677] picker: slow frame 392 ms (buttons 0x002)
+[   19.034] picker: slow frame 344 ms (buttons 0x002)
+[   21.322] picker: chose [10] summertimesaga-21.0.0-wip.8194-pc (ux0:data/RenPy-Vita/games/summertimesaga-21.0.0-wip.8194-pc)
+[   21.542] picker: textures live=39 bytes=3663940 before release
+[   21.549] game: chosen summertimesaga-21.0.0-wip.8194-pc | summertimesaga | Ren'Py ? | base ux0:data/RenPy-Vita/games/summertimesaga-21.0.0-wip.8194-pc
+[   21.557] renderer: shutdown (textures still owned by caller must be destroyed first)
+[   21.622] game: clocks CPU 444 MHz, GPU 222 MHz (set returned 0x00000000)
+[   21.633] game: image cache 64 MB (VitaGL free: vram 81.0 MiB, ram 31.5 MiB; minus 16 MiB render target and 32 MiB reserve, within 32-80)
+[   21.644] python: phase 9 start, user ram free=91226112
+[   21.659] python: [1/7] registered 60 upstream native modules (renpy.*, _renpy) and _renpyvita
+[   21.667] python: found stdlib app0:/python312.zip
+[   21.681] python: [2/7] config with 1 stdlib search path(s)
+[   21.694] python: found renpy package app0:/renpy.zip
+[   22.123] python: [3/7] initialised, Python 3.12.8 (main, Nov 22 2026, 19:28:50) [GCC 15.2.0] (0.42 s)
+[   22.296] python: env sys.path=['app0:/python312.zip', 'app0:/renpy.zip']
+[   22.309] python: env sys.flags.no_site=1
+[   22.316] python: env cwd='app0:'
+[   22.325] python: env stat app0:/python312.zip size=6907140
+[   22.335] python: env zipimporter app0:/python312.zip entries=1030
+[   22.349] python: env stat app0:/renpy.zip size=2613534
+[   22.409] python: env zipimporter app0:/renpy.zip entries=370
+[   22.419] python: [4/7] executed Python, text=renpy-vita-332833500
+[   23.972] python: [5/7] imported renpy.pydict in 1.54 s
+[   23.984] python: [5/7] renpy.__file__=app0:/renpy.zip/renpy/__init__.pyc
+[   24.002] python: [5/7] DictItems/find_changes check passed
+[   24.113] python: [6/7] PyMem_RawMalloc 8 MiB write-read-verified and freed
+[   24.120] python: [7/7] done, user ram 91226112 -> 91226112 bytes
+[   24.130] python: RESULT: PASS
+[   24.142] thread: created 'pthread' prio 0x9f stack 128 KiB affinity 0x0 by 'RPVT00001' -> 0x401302e5
+[   24.157] game: starting ux0:data/RenPy-Vita/games/summertimesaga-21.0.0-wip.8194-pc
+[   24.163] thread: created 'renpyvita_hangwatch' prio 0x40 stack 64 KiB affinity 0x0 by 'RPVT00001' -> 0x400c024d
+[   24.171] hangwatch: armed (timeout 45 s after the first heartbeat)
+[   25.737] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x401a0299
+[   25.760] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x401602e7
+[   25.769] boot: entering upstream renpy.py main() (live line; the full report follows when it returns)
+[   26.172] io: thread RPVT00001: 4497 reads (6791 KiB), 326 seeks, 2567 ms reading, longest 28 ms
+[   26.602] io: SDL_RWFromFile serves read-only files from 4 cached 16 KiB blocks (D-053)
+[   26.685] glbridge: SDL_CreateWindow requested 512x288, created 960x544, flags=0x0000001a (OPENGL stripped, served by VitaGL) -> 0x835cb850
+[   26.699] glbridge: window surface 512x288 for window 0x835cb850 (presplash) -> 0x833fa9e8
+[   26.775] glbridge: presplash 512x288 shown at 512x288
+[   29.185] io: thread RPVT00001: 94 reads (800 KiB), 116 seeks, 271 ms reading, longest 17 ms
+[   31.364] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x401e03e1
+[   34.899] boot: restored for older games: renpy.loadsave.dumps, renpy.loader.cleardirfiles
+[   34.906] boot: frames are clipped to the game's screen when it has bars around it, as OpenGL's viewport does on a PC (TEST_REPORT 7dh)
+[   34.916] boot: Python modules shipped as .pyc only can be imported (TEST_REPORT 7dg)
+[   34.949] boot: FontGroup keeps ranges of 4096+ characters as ranges (D-062)
+[   35.021] boot: images of games drawn at twice the screen's size or more: half size (D-063, D-064)
+[   35.064] boot: image cache default 64 MB (upstream 400); config.mipmap False (upstream True)
+[   40.207] mem: heap in use 34.3 MiB (arena 35.8 of 170.0 MiB) | large blocks 0, 0.0 MiB (peak 8.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 83.0 MiB | VitaGL free: vram 80.5 MiB, ram 31.5 MiB | GIL switches -1/s
+[   40.961] renpy: 2026-12-01 20:05:18 UTC
+[   40.971] renpy: vita-3.73-armv7l-32bit
+[   40.979] renpy: Ren'Py 8.5.3.26051504+unofficial
+[   40.990] renpy: Summertime Saga
+[   41.002] renpy: 21.0.0-wip.8194
+[   41.015] renpy: Built at 2026-10-02 18:21:12 UTC
+[   41.022] renpy: Early init took 6024 ms
+[   43.885] renpy: Loading error handling took 2969 ms
+[   55.233] mem: heap in use 65.0 MiB (arena 65.8 of 170.0 MiB) | large blocks 0, 0.0 MiB (peak 22.2, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 83.0 MiB | VitaGL free: vram 81.6 MiB, ram 31.5 MiB | GIL switches 9/s
+[   70.254] mem: heap in use 87.5 MiB (arena 89.8 of 170.0 MiB) | large blocks 0, 0.0 MiB (peak 22.2, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 83.0 MiB | VitaGL free: vram 81.6 MiB, ram 31.5 MiB | GIL switches 6/s
+[   81.028] renpy: Loading script took 37142 ms
+[   81.638] renpy: Migrated persistent from 0.0.0-unknown to 21.0.0-wip.8194.
+[   82.448] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x402e04ed
+[   82.720] renpy: Loading save slot metadata took 1692 ms
+[   83.148] renpy: Loading persistent took 429 ms
+[   83.737] renpy: Failed to initialize steam: ModuleNotFoundError("No module named '_ctypes'")
+[   83.846] renpy: Set script version to: (8, 5, 3)
+[   84.239] renpy:  - Init at renpy/common/00audio.rpy:47 took 309 ms.
+[   84.564] renpy:  - Init at renpy/common/00images.rpy:80 took 303 ms.
+[   85.275] mem: heap in use 97.6 MiB (arena 100.9 of 170.0 MiB) | large blocks 1, 3.1 MiB (peak 22.2, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 79.0 MiB | VitaGL free: vram 81.6 MiB, ram 31.5 MiB | GIL switches 4/s
+[   85.807] renpy:  - Init at game/src/+config.rpy:13 took 1221 ms.
+[  100.301] mem: heap in use 114.5 MiB (arena 114.9 of 170.0 MiB) | large blocks 1, 3.1 MiB (peak 22.2, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 79.0 MiB | VitaGL free: vram 81.6 MiB, ram 31.5 MiB | GIL switches 23/s
+[  104.450] renpy:  - Init at game/src/+saga.rpy:1 took 18618 ms.
+[  105.619] renpy: Running init code took 22458 ms
+[  106.029] renpy: Loading analysis data took 412 ms
+[  106.486] renpy: Analyze and compile ATL took 455 ms
+[  106.704] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x407a04ab
+[  106.879] renpy: Reloading save slot metadata took 393 ms
+[  106.905] renpy: Dump and make backups took 25 ms
+[  106.920] renpy: Cleaning cache took 19 ms
+[  106.982] renpy: Making clean stores took 59 ms
+[  109.364] renpy: Initial gc took 2387 ms
+[  109.538] renpy: DPI scale factor: 1.000000
+[  109.603] renpy: Creating interface object took 234 ms
+[  109.926] renpy: Init translation took 323 ms
+[  110.131] renpy: Cleaning stores took 29 ms
+[  110.161] renpy: Load screen analysis took 36 ms
+[  110.586] renpy: Analyze screens took 421 ms
+[  111.322] renpy: Save screen analysis took 734 ms
+[  111.552] renpy: Save pyanalysis took 236 ms
+[  112.858] renpy: Save bytecode took 1300 ms
+[  113.062] renpy: Running _start took 208 ms
+[  115.328] mem: heap in use 121.3 MiB (arena 121.7 of 170.0 MiB) | large blocks 1, 3.1 MiB (peak 22.2, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 79.0 MiB | VitaGL free: vram 81.6 MiB, ram 31.5 MiB | GIL switches 13/s
+[  122.058] thread: created 'SDLAudioP1' prio 0x0 stack 64 KiB affinity 0x0 by 'RPVT00001' -> 0x407704dd
+[  122.067] audio: SDL_OpenAudio 48000 Hz, 2 channels, 2048-sample buffers (42 ms) -> 0
+[  122.080] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x407b047f
+[  122.129] renpy: Interface start took 9067 ms
+[  122.156] renpy: Initializing gles2 renderer:
+[  122.180] renpy: primary display bounds: (0, 0, 960, 544)
+[  122.196] renpy: swap interval: 1 frames
+[  122.221] renpy: Windowed mode.
+[  122.293] glbridge: SDL_CreateWindow requested 786x442, created 960x544, flags=0x0000202a (OPENGL stripped, served by VitaGL) -> 0x834950b8
+[  122.299] glbridge: SDL_GL_CreateContext -> VitaGL context, drawable 960x544
+[  122.323] renpy: UGUU couldn't find b'glBeginTransformFeedback': b'VitaGL does not provide glBeginTransformFeedbackNV'
+[  122.346] renpy: UGUU couldn't find b'glBlendColor': b'VitaGL does not provide glBlendColorEXT'
+[  122.362] renpy: UGUU couldn't find b'glClearBufferfi': b'VitaGL does not provide glClearBufferfi'
+[  122.386] renpy: UGUU couldn't find b'glClearBufferfv': b'VitaGL does not provide glClearBufferfv'
+[  122.411] renpy: UGUU couldn't find b'glClearBufferiv': b'VitaGL does not provide glClearBufferiv'
+[  122.428] renpy: UGUU couldn't find b'glClearBufferuiv': b'VitaGL does not provide glClearBufferuiv'
+[  122.453] renpy: UGUU couldn't find b'glCompressedTexImage3D': b'VitaGL does not provide glCompressedTexImage3DARB'
+[  122.473] renpy: UGUU couldn't find b'glCompressedTexSubImage2D': b'VitaGL does not provide glCompressedTexSubImage2DARB'
+[  122.493] renpy: UGUU couldn't find b'glCompressedTexSubImage3D': b'VitaGL does not provide glCompressedTexSubImage3DARB'
+[  122.514] renpy: UGUU couldn't find b'glCopyTexSubImage3D': b'VitaGL does not provide glCopyTexSubImage3DEXT'
+[  122.535] renpy: UGUU couldn't find b'glDetachShader': b'VitaGL does not provide glDetachShader'
+[  122.558] renpy: UGUU couldn't find b'glDrawBuffers': b'VitaGL does not provide glDrawBuffersEXT'
+[  122.632] renpy: UGUU couldn't find b'glEndTransformFeedback': b'VitaGL does not provide glEndTransformFeedbackNV'
+[  122.653] renpy: UGUU couldn't find b'glFramebufferTextureLayer': b'VitaGL does not provide glFramebufferTextureLayerEXT'
+[  122.675] renpy: UGUU couldn't find b'glGetBufferPointerv': b'VitaGL does not provide glGetBufferPointervOES'
+[  122.695] renpy: UGUU couldn't find b'glGetFragDataLocation': b'VitaGL does not provide glGetFragDataLocationEXT'
+[  122.718] renpy: UGUU couldn't find b'glGetIntegeri_v': b'VitaGL does not provide glGetIntegerIndexedvEXT'
+[  122.734] renpy: UGUU couldn't find b'glGetQueryiv': b'VitaGL does not provide glGetQueryivARB'
+[  122.759] renpy: UGUU couldn't find b'glGetRenderbufferParameteriv': b'VitaGL does not provide glGetRenderbufferParameterivEXT'
+[  122.781] renpy: UGUU couldn't find b'glGetTexParameterfv': b'VitaGL does not provide glGetTexParameterfv'
+[  122.801] renpy: UGUU couldn't find b'glGetTexParameteriv': b'VitaGL does not provide glGetTexParameteriv'
+[  122.821] renpy: UGUU couldn't find b'glGetTransformFeedbackVarying': b'VitaGL does not provide glGetTransformFeedbackVaryingEXT'
+[  122.838] renpy: UGUU couldn't find b'glGetUniformfv': b'VitaGL does not provide glGetUniformfvARB'
+[  122.861] renpy: UGUU couldn't find b'glGetUniformiv': b'VitaGL does not provide glGetUniformivARB'
+[  122.935] renpy: UGUU couldn't find b'glGetUniformuiv': b'VitaGL does not provide glGetUniformuivEXT'
+[  122.956] renpy: UGUU couldn't find b'glGetVertexAttribIiv': b'VitaGL does not provide glGetVertexAttribIivEXT'
+[  122.977] renpy: UGUU couldn't find b'glGetVertexAttribIuiv': b'VitaGL does not provide glGetVertexAttribIuivEXT'
+[  122.997] renpy: UGUU couldn't find b'glIsBuffer': b'VitaGL does not provide glIsBufferARB'
+[  123.021] renpy: UGUU couldn't find b'glIsQuery': b'VitaGL does not provide glIsQueryARB'
+[  123.037] renpy: UGUU couldn't find b'glIsShader': b'VitaGL does not provide glIsShader'
+[  123.062] renpy: UGUU couldn't find b'glIsVertexArray': b'VitaGL does not provide glIsVertexArrayOES'
+[  123.084] renpy: UGUU couldn't find b'glRenderbufferStorageMultisample': b'VitaGL does not provide glRenderbufferStorageMultisampleNV'
+[  123.103] renpy: UGUU couldn't find b'glSampleCoverage': b'VitaGL does not provide glSampleCoverageARB'
+[  123.124] renpy: UGUU couldn't find b'glTexImage3D': b'VitaGL does not provide glTexImage3DEXT'
+[  123.141] renpy: UGUU couldn't find b'glTexParameterfv': b'VitaGL does not provide glTexParameterfv'
+[  123.167] renpy: UGUU couldn't find b'glTexSubImage3D': b'VitaGL does not provide glTexSubImage3DEXT'
+[  123.237] renpy: UGUU couldn't find b'glTransformFeedbackVaryings': b'VitaGL does not provide glTransformFeedbackVaryingsEXT'
+[  123.260] renpy: UGUU couldn't find b'glUniform1ui': b'VitaGL does not provide glUniform1uiEXT'
+[  123.283] renpy: UGUU couldn't find b'glUniform1uiv': b'VitaGL does not provide glUniform1uivEXT'
+[  123.304] renpy: UGUU couldn't find b'glUniform2ui': b'VitaGL does not provide glUniform2uiEXT'
+[  123.326] renpy: UGUU couldn't find b'glUniform2uiv': b'VitaGL does not provide glUniform2uivEXT'
+[  123.345] renpy: UGUU couldn't find b'glUniform3ui': b'VitaGL does not provide glUniform3uiEXT'
+[  123.366] renpy: UGUU couldn't find b'glUniform3uiv': b'VitaGL does not provide glUniform3uivEXT'
+[  123.383] renpy: UGUU couldn't find b'glUniform4ui': b'VitaGL does not provide glUniform4uiEXT'
+[  123.409] renpy: UGUU couldn't find b'glUniform4uiv': b'VitaGL does not provide glUniform4uivEXT'
+[  123.426] renpy: UGUU couldn't find b'glUniformMatrix2x3fv': b'VitaGL does not provide glUniformMatrix2x3fvNV'
+[  123.510] renpy: UGUU couldn't find b'glUniformMatrix2x4fv': b'VitaGL does not provide glUniformMatrix2x4fvNV'
+[  123.527] renpy: UGUU couldn't find b'glUniformMatrix3x2fv': b'VitaGL does not provide glUniformMatrix3x2fvNV'
+[  123.554] renpy: UGUU couldn't find b'glUniformMatrix3x4fv': b'VitaGL does not provide glUniformMatrix3x4fvNV'
+[  123.571] renpy: UGUU couldn't find b'glUniformMatrix4x2fv': b'VitaGL does not provide glUniformMatrix4x2fvNV'
+[  123.598] renpy: UGUU couldn't find b'glUniformMatrix4x3fv': b'VitaGL does not provide glUniformMatrix4x3fvNV'
+[  123.617] renpy: UGUU couldn't find b'glValidateProgram': b'VitaGL does not provide glValidateProgramARB'
+[  123.645] renpy: UGUU couldn't find b'glVertexAttribI4i': b'VitaGL does not provide glVertexAttribI4iEXT'
+[  123.662] renpy: UGUU couldn't find b'glVertexAttribI4iv': b'VitaGL does not provide glVertexAttribI4ivEXT'
+[  123.691] renpy: UGUU couldn't find b'glVertexAttribI4ui': b'VitaGL does not provide glVertexAttribI4uiEXT'
+[  123.709] renpy: UGUU couldn't find b'glVertexAttribI4uiv': b'VitaGL does not provide glVertexAttribI4uivEXT'
+[  123.788] renpy: UGUU couldn't find b'glVertexAttribIPointer': b'VitaGL does not provide glVertexAttribIPointerEXT'
+[  123.806] renpy: Vendor: 'Rinnegatamante'
+[  123.832] renpy: Renderer: 'SGX543MP4+'
+[  123.849] renpy: Version: 'OpenGL ES 2.0 VitaGL'
+[  123.876] renpy: Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (255, 65280, 16711680, 4278190080), 'shifts': (0, 8, 16, 24), 'losses': (0, 0, 0, 0), 'current_w': 960, 'current_h': 544, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+[  123.894] renpy: Screen sizes: virtual=(1920, 1080) physical=(960, 544) drawable=(960, 544)
+[  123.924] renpy: Maximum texture size: 2048x2048
+[  123.956] glbridge: colour renderbuffer 0x82c0f8d8 2048x2048 (format 0x8058) served by texture 1
+[  123.967] glbridge: depth renderbuffer 2048x2048 (format 0x81a6) not allocated: Ren'Py's 2D drawing does not use depth (3D stage gl_depth unsupported, D-045)
+[  123.983] glbridge: colour renderbuffer 0x82c0f8da 1x1 (format 0x8058) served by texture 2
+[  124.022] renpy: Could not open 'cache/shaders.txt':
+[  124.054] thread: created 'SDLTimer' prio 0x0 stack 64 KiB affinity 0x0 by 'RPVT00001' -> 0x406f04e5
+[  124.194] renpy: controller: '000098d550535669746120436f6e7400' 'PSVita Controller' 1
+[  124.209] overlay: installed (Select opens the RenPy-Vita menu; Triangle opens the keyboard for text inputs)
+[  125.354] io: thread RPVT00001: 84 reads (3742 KiB), 1 seeks, 588 ms reading, longest 35 ms
+[  125.974] overlay: warmed up in 1748 ms (fonts, glyphs, corner images)
+[  130.370] mem: heap in use 129.0 MiB (arena 129.4 of 170.0 MiB) | large blocks 1, 3.1 MiB (peak 22.2, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 78.0 MiB | VitaGL free: vram 65.6 MiB, ram 31.5 MiB | GIL switches 43/s
+[  132.547] renpy: images: loaded at half size (screen pixels per game pixel 0.500; D-063)
+[  132.597] stall: vitagl: source/textures.c:464: _glTexParameteri set GL_INVALID_ENUM (pname: 0x813D) (x1) [thread RPVT00001]
+[  132.613] stall: vitagl: source/textures.c:464: _glTexParameteri set GL_INVALID_ENUM (pname: 0x813D) (x2) [thread RPVT00001]
+[  132.624] stall: vitagl: source/misc.c:831: glHint set GL_INVALID_ENUM (target: 0x8192) (x1) [thread RPVT00001]
+[  132.655] renpy: images: art/menu/misc/kompas.png 598x758 loaded in 183 ms, texture 299x379
+[  134.438] stall: vitagl: source/textures.c:464: _glTexParameteri set GL_INVALID_ENUM (pname: 0x813D) (x3) [thread RPVT00001]
+[  134.475] stall: vitagl: source/misc.c:831: glHint set GL_INVALID_ENUM (target: 0x8192) (x2) [thread RPVT00001]
+[  134.563] renpy: images: art/menu/misc/logo.png 1157x878 loaded in 399 ms, texture 579x439
+[  134.858] glbridge: pixel-unpack buffers emulated in RAM (VitaGL has none); first glTexImage2D 64x64
+[  134.875] glbridge: repacking glTexImage2D rows (row length 68 px, alignment 4) for VitaGL; first 64x64
+[  134.887] stall: vitagl: source/misc.c:831: glHint set GL_INVALID_ENUM (target: 0x8192) (x3) [thread RPVT00001]
+[  134.916] renpy: images: art/menu/misc/button.png 72x116 loaded in 13 ms, texture 36x58
+[  134.959] renpy: images: art/menu/gate/cert.png 115x99 loaded in 15 ms, texture 58x50
+[  135.318] renpy: images: art/menu/gate/box.png 140x142 loaded in 16 ms, texture 70x71
+[  135.384] io: thread RPVT00001: 46 reads (4531 KiB), 5 seeks, 432 ms reading, longest 64 ms

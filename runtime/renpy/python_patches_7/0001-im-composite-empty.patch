@@ -1,0 +1,22 @@
+RenPy-Vita (D-068, TEST_REPORT 7cq): an empty im.Composite in Ren'Py 7.8.7.
+
+Ren'Py 7.8.7's im.Composite reads self.images[0] for the oversample factor,
+so a Composite built with a size and no images (accepted by Ren'Py 7.3 and
+earlier, which had no oversample) raises IndexError: Summertime Saga 0.20.16
+(7.3.5) defines one in scripts/defines/common.rpy. Upstream fixed it later
+("... if self.images else 1", as in the 8.5.3 tree); backported.
+
+--- a/renpy/display/im.py
++++ b/renpy/display/im.py
+@@ -896,7 +896,10 @@
+         self.images = [ image(i) for i in args[1::2] ]
+ 
+         # Only supports all the images having the same oversample factor
+-        self.oversample = self.images[0].get_oversample()
++        # RenPy-Vita (python patch 0001): an empty Composite, which Ren'Py
++        # 7.3 and earlier accepted, as upstream does since (8.5.3:
++        # "... if self.images else 1").
++        self.oversample = self.images[0].get_oversample() if self.images else 1
+ 
+     def get_hash(self):
+         rv = 0

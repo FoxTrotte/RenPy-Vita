@@ -1,0 +1,211 @@
+2026-12-02 20:22:35 UTC
+vita-3.73-armv7l-32bit
+Ren'Py 8.5.3.26051504+unofficial
+
+Summertime Saga
+21.0.0-wip.8194
+Built at 2026-10-02 18:21:12 UTC
+
+Early init took 6060 ms
+Loading error handling took 2265 ms
+Loading script took 37329 ms
+Loading save slot metadata took 1486 ms
+Loading persistent took 164 ms
+Failed to initialize steam: ModuleNotFoundError("No module named '_ctypes'")
+Set script version to: (8, 5, 3)
+ - Init at renpy/common/00audio.rpy:47 took 316 ms.
+ - Init at renpy/common/00images.rpy:80 took 314 ms.
+ - Init at game/src/+config.rpy:13 took 1215 ms.
+ - Init at game/src/+saga.rpy:1 took 18676 ms.
+Running init code took 22514 ms
+Loading analysis data took 409 ms
+Analyze and compile ATL took 464 ms
+Reloading save slot metadata took 415 ms
+Dump and make backups took 26 ms
+Cleaning cache took 95 ms
+Making clean stores took 205 ms
+Initial gc took 2099 ms
+DPI scale factor: 1.000000
+Creating interface object took 242 ms
+Init translation took 344 ms
+Cleaning stores took 29 ms
+Load screen analysis took 814 ms
+Analyze screens took 208 ms
+Save screen analysis took 17 ms
+Save pyanalysis took 25 ms
+Save bytecode took 1378 ms
+Running _start took 272 ms
+Interface start took 9269 ms
+
+Initializing gles2 renderer:
+primary display bounds: (0, 0, 960, 544)
+swap interval: 1 frames
+Windowed mode.
+UGUU couldn't find b'glBeginTransformFeedback': b'VitaGL does not provide glBeginTransformFeedbackNV'
+UGUU couldn't find b'glBlendColor': b'VitaGL does not provide glBlendColorEXT'
+UGUU couldn't find b'glClearBufferfi': b'VitaGL does not provide glClearBufferfi'
+UGUU couldn't find b'glClearBufferfv': b'VitaGL does not provide glClearBufferfv'
+UGUU couldn't find b'glClearBufferiv': b'VitaGL does not provide glClearBufferiv'
+UGUU couldn't find b'glClearBufferuiv': b'VitaGL does not provide glClearBufferuiv'
+UGUU couldn't find b'glCompressedTexImage3D': b'VitaGL does not provide glCompressedTexImage3DARB'
+UGUU couldn't find b'glCompressedTexSubImage2D': b'VitaGL does not provide glCompressedTexSubImage2DARB'
+UGUU couldn't find b'glCompressedTexSubImage3D': b'VitaGL does not provide glCompressedTexSubImage3DARB'
+UGUU couldn't find b'glCopyTexSubImage3D': b'VitaGL does not provide glCopyTexSubImage3DEXT'
+UGUU couldn't find b'glDetachShader': b'VitaGL does not provide glDetachShader'
+UGUU couldn't find b'glDrawBuffers': b'VitaGL does not provide glDrawBuffersEXT'
+UGUU couldn't find b'glEndTransformFeedback': b'VitaGL does not provide glEndTransformFeedbackNV'
+UGUU couldn't find b'glFramebufferTextureLayer': b'VitaGL does not provide glFramebufferTextureLayerEXT'
+UGUU couldn't find b'glGetBufferPointerv': b'VitaGL does not provide glGetBufferPointervOES'
+UGUU couldn't find b'glGetFragDataLocation': b'VitaGL does not provide glGetFragDataLocationEXT'
+UGUU couldn't find b'glGetIntegeri_v': b'VitaGL does not provide glGetIntegerIndexedvEXT'
+UGUU couldn't find b'glGetQueryiv': b'VitaGL does not provide glGetQueryivARB'
+UGUU couldn't find b'glGetRenderbufferParameteriv': b'VitaGL does not provide glGetRenderbufferParameterivEXT'
+UGUU couldn't find b'glGetTexParameterfv': b'VitaGL does not provide glGetTexParameterfv'
+UGUU couldn't find b'glGetTexParameteriv': b'VitaGL does not provide glGetTexParameteriv'
+UGUU couldn't find b'glGetTransformFeedbackVarying': b'VitaGL does not provide glGetTransformFeedbackVaryingEXT'
+UGUU couldn't find b'glGetUniformfv': b'VitaGL does not provide glGetUniformfvARB'
+UGUU couldn't find b'glGetUniformiv': b'VitaGL does not provide glGetUniformivARB'
+UGUU couldn't find b'glGetUniformuiv': b'VitaGL does not provide glGetUniformuivEXT'
+UGUU couldn't find b'glGetVertexAttribIiv': b'VitaGL does not provide glGetVertexAttribIivEXT'
+UGUU couldn't find b'glGetVertexAttribIuiv': b'VitaGL does not provide glGetVertexAttribIuivEXT'
+UGUU couldn't find b'glIsBuffer': b'VitaGL does not provide glIsBufferARB'
+UGUU couldn't find b'glIsQuery': b'VitaGL does not provide glIsQueryARB'
+UGUU couldn't find b'glIsShader': b'VitaGL does not provide glIsShader'
+UGUU couldn't find b'glIsVertexArray': b'VitaGL does not provide glIsVertexArrayOES'
+UGUU couldn't find b'glRenderbufferStorageMultisample': b'VitaGL does not provide glRenderbufferStorageMultisampleNV'
+UGUU couldn't find b'glSampleCoverage': b'VitaGL does not provide glSampleCoverageARB'
+UGUU couldn't find b'glTexImage3D': b'VitaGL does not provide glTexImage3DEXT'
+UGUU couldn't find b'glTexParameterfv': b'VitaGL does not provide glTexParameterfv'
+UGUU couldn't find b'glTexSubImage3D': b'VitaGL does not provide glTexSubImage3DEXT'
+UGUU couldn't find b'glTransformFeedbackVaryings': b'VitaGL does not provide glTransformFeedbackVaryingsEXT'
+UGUU couldn't find b'glUniform1ui': b'VitaGL does not provide glUniform1uiEXT'
+UGUU couldn't find b'glUniform1uiv': b'VitaGL does not provide glUniform1uivEXT'
+UGUU couldn't find b'glUniform2ui': b'VitaGL does not provide glUniform2uiEXT'
+UGUU couldn't find b'glUniform2uiv': b'VitaGL does not provide glUniform2uivEXT'
+UGUU couldn't find b'glUniform3ui': b'VitaGL does not provide glUniform3uiEXT'
+UGUU couldn't find b'glUniform3uiv': b'VitaGL does not provide glUniform3uivEXT'
+UGUU couldn't find b'glUniform4ui': b'VitaGL does not provide glUniform4uiEXT'
+UGUU couldn't find b'glUniform4uiv': b'VitaGL does not provide glUniform4uivEXT'
+UGUU couldn't find b'glUniformMatrix2x3fv': b'VitaGL does not provide glUniformMatrix2x3fvNV'
+UGUU couldn't find b'glUniformMatrix2x4fv': b'VitaGL does not provide glUniformMatrix2x4fvNV'
+UGUU couldn't find b'glUniformMatrix3x2fv': b'VitaGL does not provide glUniformMatrix3x2fvNV'
+UGUU couldn't find b'glUniformMatrix3x4fv': b'VitaGL does not provide glUniformMatrix3x4fvNV'
+UGUU couldn't find b'glUniformMatrix4x2fv': b'VitaGL does not provide glUniformMatrix4x2fvNV'
+UGUU couldn't find b'glUniformMatrix4x3fv': b'VitaGL does not provide glUniformMatrix4x3fvNV'
+UGUU couldn't find b'glValidateProgram': b'VitaGL does not provide glValidateProgramARB'
+UGUU couldn't find b'glVertexAttribI4i': b'VitaGL does not provide glVertexAttribI4iEXT'
+UGUU couldn't find b'glVertexAttribI4iv': b'VitaGL does not provide glVertexAttribI4ivEXT'
+UGUU couldn't find b'glVertexAttribI4ui': b'VitaGL does not provide glVertexAttribI4uiEXT'
+UGUU couldn't find b'glVertexAttribI4uiv': b'VitaGL does not provide glVertexAttribI4uivEXT'
+UGUU couldn't find b'glVertexAttribIPointer': b'VitaGL does not provide glVertexAttribIPointerEXT'
+Vendor: 'Rinnegatamante'
+Renderer: 'SGX543MP4+'
+Version: 'OpenGL ES 2.0 VitaGL'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (255, 65280, 16711680, 4278190080), 'shifts': (0, 8, 16, 24), 'losses': (0, 0, 0, 0), 'current_w': 960, 'current_h': 544, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(960, 544) drawable=(960, 544)
+Maximum texture size: 2048x2048
+Could not open 'cache/shaders.txt':
+controller: '000098d550535669746120436f6e7400' 'PSVita Controller' 1
+images: loaded at half size (screen pixels per game pixel 0.500; D-063)
+images: art/menu/misc/kompas.png 598x758 loaded in 184 ms, texture 299x379
+images: art/menu/misc/logo.png 1157x878 loaded in 397 ms, texture 579x439
+images: art/menu/misc/button.png 72x116 loaded in 14 ms, texture 36x58
+images: art/menu/gate/cert.png 115x99 loaded in 15 ms, texture 58x50
+images: art/menu/gate/box.png 140x142 loaded in 15 ms, texture 70x71
+images: art/menu/main/base.png 1920x1080 loaded in 698 ms, texture 960x540
+images: art/menu/main/clouds1.png 281x69 loaded in 18 ms, texture 141x35
+images: art/menu/main/clouds2.png 503x199 loaded in 40 ms, texture 252x100
+images: art/menu/main/trees.png 1920x1080 loaded in 950 ms, texture 960x540
+images: art/menu/main/leaf1.png 7x19 loaded in 11 ms, texture 4x10
+images: art/menu/main/text.png 474x983 loaded in 196 ms, texture 237x492
+images: art/menu/main/leaf2.png 7x19 loaded in 11 ms, texture 4x10
+images: last 11 s: 13 loaded (file read and decode avg 197 ms, max 950 ms), 13 at half size; 12 uploaded (premultiply avg 30.4 ms of which loop 30.4 ms, upload avg 3.3 ms, 12 at half size)
+images: last 15 s: 16 loaded (file read and decode avg 238 ms, max 676 ms), 16 at half size; 16 uploaded (premultiply avg 42.6 ms of which loop 42.4 ms, upload avg 4.3 ms, 16 at half size)
+images: last 10 s: 19 loaded (file read and decode avg 93 ms, max 628 ms), 19 at half size; 18 uploaded (premultiply avg 14.3 ms of which loop 14.3 ms, upload avg 1.5 ms, 18 at half size)
+images: last 11 s: 35 loaded (file read and decode avg 78 ms, max 678 ms), 35 at half size; 35 uploaded (premultiply avg 11.4 ms of which loop 11.4 ms, upload avg 1.2 ms, 35 at half size)
+images: last 10 s: 25 loaded (file read and decode avg 48 ms, max 130 ms), 25 at half size; 26 uploaded (premultiply avg 4.8 ms of which loop 4.7 ms, upload avg 0.7 ms, 26 at half size)
+images: last 10 s: 23 loaded (file read and decode avg 76 ms, max 608 ms), 23 at half size; 23 uploaded (premultiply avg 11.7 ms of which loop 11.5 ms, upload avg 1.3 ms, 23 at half size)
+images: last 10 s: 28 loaded (file read and decode avg 145 ms, max 660 ms), 28 at half size; 27 uploaded (premultiply avg 21.8 ms of which loop 21.6 ms, upload avg 2.4 ms, 27 at half size)
+images: last 19 s: 9 loaded (file read and decode avg 52 ms, max 213 ms), 9 at half size; 10 uploaded (premultiply avg 4.5 ms of which loop 4.5 ms, upload avg 0.7 ms, 10 at half size)
+images: last 15 s: 13 loaded (file read and decode avg 155 ms, max 1087 ms), 13 at half size; 13 uploaded (premultiply avg 19.1 ms of which loop 19.1 ms, upload avg 1.9 ms, 13 at half size)
+images: last 11 s: 22 loaded (file read and decode avg 71 ms, max 643 ms), 22 at half size; 22 uploaded (premultiply avg 12.7 ms of which loop 12.3 ms, upload avg 1.4 ms, 22 at half size)
+images: last 10 s: 31 loaded (file read and decode avg 40 ms, max 110 ms), 31 at half size; 30 uploaded (premultiply avg 2.9 ms of which loop 2.5 ms, upload avg 0.4 ms, 30 at half size)
+images: last 13 s: 7 loaded (file read and decode avg 235 ms, max 785 ms), 7 at half size; 7 uploaded (premultiply avg 35.3 ms of which loop 35.3 ms, upload avg 3.6 ms, 7 at half size)
+images: last 15 s: 14 loaded (file read and decode avg 88 ms, max 491 ms), 14 at half size; 14 uploaded (premultiply avg 9.3 ms of which loop 9.0 ms, upload avg 1.1 ms, 14 at half size)
+images: last 11 s: 14 loaded (file read and decode avg 52 ms, max 119 ms), 14 at half size; 14 uploaded (premultiply avg 3.3 ms of which loop 3.0 ms, upload avg 0.5 ms, 14 at half size)
+images: last 10 s: 1 loaded (file read and decode avg 120 ms, max 120 ms), 1 at half size; 1 uploaded (premultiply avg 1.0 ms of which loop 0.9 ms, upload avg 0.3 ms, 1 at half size)
+images: last 13 s: 17 loaded (file read and decode avg 95 ms, max 392 ms), 17 at half size; 17 uploaded (premultiply avg 12.6 ms of which loop 12.1 ms, upload avg 1.5 ms, 17 at half size)
+images: last 12 s: 14 loaded (file read and decode avg 137 ms, max 724 ms), 14 at half size; 15 uploaded (premultiply avg 18.3 ms of which loop 18.3 ms, upload avg 1.7 ms, 15 at half size)
+images: last 11 s: 2 loaded (file read and decode avg 27 ms, max 41 ms), 2 at half size; 2 uploaded (premultiply avg 1.3 ms of which loop 1.3 ms, upload avg 0.4 ms, 2 at half size)
+images: last 10 s: 13 loaded (file read and decode avg 226 ms, max 675 ms), 13 at half size; 12 uploaded (premultiply avg 35.9 ms of which loop 35.6 ms, upload avg 3.5 ms, 12 at half size)
+images: last 11 s: 11 loaded (file read and decode avg 62 ms, max 292 ms), 11 at half size; 11 uploaded (premultiply avg 8.4 ms of which loop 8.2 ms, upload avg 1.1 ms, 11 at half size)
+images: last 12 s: 11 loaded (file read and decode avg 85 ms, max 146 ms), 11 at half size; 11 uploaded (premultiply avg 11.6 ms of which loop 3.1 ms, upload avg 0.5 ms, 11 at half size)
+images: last 11 s: 9 loaded (file read and decode avg 60 ms, max 108 ms), 9 at half size; 9 uploaded (premultiply avg 3.5 ms of which loop 3.1 ms, upload avg 0.6 ms, 9 at half size)
+images: last 10 s: 27 loaded (file read and decode avg 77 ms, max 610 ms), 27 at half size; 28 uploaded (premultiply avg 12.0 ms of which loop 9.7 ms, upload avg 1.1 ms, 28 at half size)
+images: last 12 s: 12 loaded (file read and decode avg 34 ms, max 150 ms), 12 at half size; 12 uploaded (premultiply avg 2.8 ms of which loop 2.6 ms, upload avg 0.5 ms, 12 at half size)
+images: last 12 s: 7 loaded (file read and decode avg 38 ms, max 86 ms), 7 at half size; 6 uploaded (premultiply avg 2.5 ms of which loop 2.5 ms, upload avg 0.5 ms, 6 at half size)
+images: last 16 s: 11 loaded (file read and decode avg 69 ms, max 568 ms), 11 at half size; 12 uploaded (premultiply avg 10.2 ms of which loop 10.2 ms, upload avg 1.1 ms, 12 at half size)
+images: last 24 s: 22 loaded (file read and decode avg 57 ms, max 168 ms), 22 at half size; 22 uploaded (premultiply avg 6.3 ms of which loop 6.2 ms, upload avg 0.8 ms, 22 at half size)
+images: last 11 s: 31 loaded (file read and decode avg 84 ms, max 612 ms), 31 at half size; 31 uploaded (premultiply avg 12.3 ms of which loop 12.1 ms, upload avg 1.4 ms, 31 at half size)
+images: last 11 s: 11 loaded (file read and decode avg 52 ms, max 146 ms), 11 at half size; 10 uploaded (premultiply avg 4.2 ms of which loop 3.7 ms, upload avg 0.7 ms, 10 at half size)
+images: last 22 s: 7 loaded (file read and decode avg 34 ms, max 76 ms), 7 at half size; 8 uploaded (premultiply avg 2.7 ms of which loop 2.7 ms, upload avg 0.5 ms, 8 at half size)
+images: last 32 s: 18 loaded (file read and decode avg 88 ms, max 615 ms), 18 at half size; 18 uploaded (premultiply avg 13.8 ms of which loop 13.6 ms, upload avg 1.5 ms, 18 at half size)
+images: last 13 s: 25 loaded (file read and decode avg 37 ms, max 134 ms), 25 at half size; 25 uploaded (premultiply avg 2.7 ms of which loop 2.5 ms, upload avg 0.5 ms, 25 at half size)
+images: last 10 s: 19 loaded (file read and decode avg 67 ms, max 640 ms), 19 at half size; 18 uploaded (premultiply avg 9.1 ms of which loop 8.8 ms, upload avg 1.0 ms, 18 at half size)
+images: last 10 s: 12 loaded (file read and decode avg 84 ms, max 141 ms), 12 at half size; 12 uploaded (premultiply avg 8.4 ms of which loop 8.0 ms, upload avg 1.0 ms, 12 at half size)
+images: last 11 s: 19 loaded (file read and decode avg 84 ms, max 170 ms), 19 at half size; 20 uploaded (premultiply avg 10.3 ms of which loop 10.2 ms, upload avg 1.4 ms, 20 at half size)
+images: last 21 s: 16 loaded (file read and decode avg 120 ms, max 724 ms), 16 at half size; 16 uploaded (premultiply avg 15.8 ms of which loop 15.7 ms, upload avg 1.8 ms, 16 at half size)
+images: last 11 s: 21 loaded (file read and decode avg 57 ms, max 185 ms), 21 at half size; 21 uploaded (premultiply avg 6.2 ms of which loop 6.1 ms, upload avg 0.8 ms, 21 at half size)
+images: last 15 s: 14 loaded (file read and decode avg 50 ms, max 119 ms), 14 at half size; 14 uploaded (premultiply avg 4.9 ms of which loop 4.9 ms, upload avg 0.7 ms, 14 at half size)
+images: last 13 s: 1 loaded (file read and decode avg 53 ms, max 53 ms), 1 at half size; 0 uploaded (premultiply avg 0.0 ms of which loop 0.0 ms, upload avg 0.0 ms, 0 at half size)
+images: last 11 s: 28 loaded (file read and decode avg 90 ms, max 796 ms), 28 at half size; 29 uploaded (premultiply avg 10.4 ms of which loop 10.3 ms, upload avg 1.2 ms, 29 at half size)
+images: last 10 s: 10 loaded (file read and decode avg 152 ms, max 593 ms), 10 at half size; 9 uploaded (premultiply avg 15.8 ms of which loop 15.8 ms, upload avg 1.5 ms, 9 at half size)
+images: last 10 s: 11 loaded (file read and decode avg 440 ms, max 675 ms), 11 at half size; 12 uploaded (premultiply avg 77.1 ms of which loop 77.1 ms, upload avg 6.8 ms, 12 at half size)
+images: last 11 s: 12 loaded (file read and decode avg 29 ms, max 65 ms), 12 at half size; 12 uploaded (premultiply avg 1.6 ms of which loop 1.3 ms, upload avg 0.4 ms, 12 at half size)
+images: last 10 s: 6 loaded (file read and decode avg 26 ms, max 46 ms), 6 at half size; 5 uploaded (premultiply avg 0.6 ms of which loop 0.6 ms, upload avg 0.2 ms, 5 at half size)
+images: last 13 s: 27 loaded (file read and decode avg 40 ms, max 109 ms), 27 at half size; 28 uploaded (premultiply avg 3.3 ms of which loop 3.2 ms, upload avg 0.5 ms, 28 at half size)
+images: last 22 s: 19 loaded (file read and decode avg 122 ms, max 1084 ms), 19 at half size; 19 uploaded (premultiply avg 12.3 ms of which loop 11.9 ms, upload avg 1.4 ms, 19 at half size)
+images: last 15 s: 81 loaded (file read and decode avg 38 ms, max 599 ms), 81 at half size; 81 uploaded (premultiply avg 5.1 ms of which loop 5.0 ms, upload avg 0.6 ms, 81 at half size)
+images: last 10 s: 17 loaded (file read and decode avg 99 ms, max 640 ms), 17 at half size; 17 uploaded (premultiply avg 14.6 ms of which loop 14.3 ms, upload avg 1.5 ms, 17 at half size)
+images: last 10 s: 8 loaded (file read and decode avg 36 ms, max 118 ms), 8 at half size; 8 uploaded (premultiply avg 2.5 ms of which loop 2.5 ms, upload avg 0.5 ms, 8 at half size)
+images: last 11 s: 5 loaded (file read and decode avg 13 ms, max 14 ms), 5 at half size; 5 uploaded (premultiply avg 0.3 ms of which loop 0.3 ms, upload avg 0.2 ms, 5 at half size)
+images: last 13 s: 14 loaded (file read and decode avg 109 ms, max 618 ms), 14 at half size; 14 uploaded (premultiply avg 17.2 ms of which loop 17.2 ms, upload avg 1.9 ms, 14 at half size)
+images: last 12 s: 28 loaded (file read and decode avg 53 ms, max 168 ms), 28 at half size; 27 uploaded (premultiply avg 5.6 ms of which loop 5.5 ms, upload avg 0.7 ms, 27 at half size)
+images: last 16 s: 8 loaded (file read and decode avg 126 ms, max 577 ms), 8 at half size; 9 uploaded (premultiply avg 18.3 ms of which loop 15.7 ms, upload avg 1.7 ms, 9 at half size)
+images: last 22 s: 17 loaded (file read and decode avg 87 ms, max 570 ms), 17 at half size; 17 uploaded (premultiply avg 14.2 ms of which loop 14.2 ms, upload avg 1.5 ms, 17 at half size)
+app0:/renpy.zip/renpy/display/pgrender.py:115: UserWarning: Memory leak via Surface in renpy.pygame.
+  surf = Surface((width + 4, height + 4), 0, sample)  # type:ignore
+Traceback (most recent call last):
+  File "renpy/text/hbfont.pyx", line 280, in renpy.text.hbfont.io_func
+MemoryError
+Traceback (most recent call last):
+  File "renpy/text/hbfont.pyx", line 280, in renpy.text.hbfont.io_func
+MemoryError
+Traceback (most recent call last):
+  File "renpy/text/hbfont.pyx", line 280, in renpy.text.hbfont.io_func
+MemoryError
+images: last 15 s: 16 loaded (file read and decode avg 98 ms, max 671 ms), 16 at half size; 16 uploaded (premultiply avg 15.3 ms of which loop 15.0 ms, upload avg 1.5 ms, 16 at half size)
+images: last 31 s: 5 loaded (file read and decode avg 210 ms, max 957 ms), 5 at half size; 5 uploaded (premultiply avg 34.7 ms of which loop 34.7 ms, upload avg 2.1 ms, 5 at half size)
+images: last 60 s: 1 loaded (file read and decode avg 22 ms, max 22 ms), 1 at half size; 1 uploaded (premultiply avg 3.8 ms of which loop 0.7 ms, upload avg 0.3 ms, 1 at half size)
+images: last 15 s: 13 loaded (file read and decode avg 74 ms, max 589 ms), 13 at half size; 13 uploaded (premultiply avg 9.7 ms of which loop 9.3 ms, upload avg 1.0 ms, 13 at half size)
+images: last 11 s: 7 loaded (file read and decode avg 137 ms, max 541 ms), 7 at half size; 7 uploaded (premultiply avg 22.9 ms of which loop 22.8 ms, upload avg 2.5 ms, 7 at half size)
+images: last 11 s: 6 loaded (file read and decode avg 126 ms, max 638 ms), 6 at half size; 6 uploaded (premultiply avg 19.4 ms of which loop 19.3 ms, upload avg 1.8 ms, 6 at half size)
+images: last 30 s: 3 loaded (file read and decode avg 19 ms, max 27 ms), 3 at half size; 3 uploaded (premultiply avg 1.7 ms of which loop 0.9 ms, upload avg 0.3 ms, 3 at half size)
+images: last 25 s: 1 loaded (file read and decode avg 626 ms, max 626 ms), 1 at half size; 1 uploaded (premultiply avg 107.6 ms of which loop 107.5 ms, upload avg 9.1 ms, 1 at half size)
+images: last 11 s: 18 loaded (file read and decode avg 75 ms, max 575 ms), 18 at half size; 17 uploaded (premultiply avg 12.9 ms of which loop 12.7 ms, upload avg 1.3 ms, 17 at half size)
+images: last 16 s: 1 loaded (file read and decode avg 630 ms, max 630 ms), 1 at half size; 2 uploaded (premultiply avg 54.2 ms of which loop 54.1 ms, upload avg 5.1 ms, 2 at half size)
+images: last 23 s: 23 loaded (file read and decode avg 39 ms, max 406 ms), 23 at half size; 23 uploaded (premultiply avg 6.8 ms of which loop 6.7 ms, upload avg 0.7 ms, 23 at half size)
+images: last 13 s: 20 loaded (file read and decode avg 117 ms, max 450 ms), 20 at half size; 20 uploaded (premultiply avg 20.4 ms of which loop 20.2 ms, upload avg 2.2 ms, 20 at half size)
+images: last 17 s: 6 loaded (file read and decode avg 289 ms, max 416 ms), 6 at half size; 6 uploaded (premultiply avg 54.5 ms of which loop 54.4 ms, upload avg 5.3 ms, 6 at half size)
+images: last 81 s: 2 loaded (file read and decode avg 20 ms, max 20 ms), 2 at half size; 1 uploaded (premultiply avg 0.9 ms of which loop 0.8 ms, upload avg 0.2 ms, 1 at half size)
+images: last 22 s: 1 loaded (file read and decode avg 1082 ms, max 1082 ms), 1 at half size; 2 uploaded (premultiply avg 55.2 ms of which loop 55.1 ms, upload avg 4.4 ms, 2 at half size)
+images: last 11 s: 84 loaded (file read and decode avg 34 ms, max 617 ms), 84 at half size; 84 uploaded (premultiply avg 4.4 ms of which loop 4.1 ms, upload avg 0.5 ms, 84 at half size)
+images: last 111 s: 1 loaded (file read and decode avg 604 ms, max 604 ms), 1 at half size; 1 uploaded (premultiply avg 107.7 ms of which loop 107.6 ms, upload avg 10.2 ms, 1 at half size)
+images: last 15 s: 15 loaded (file read and decode avg 20 ms, max 45 ms), 15 at half size; 15 uploaded (premultiply avg 1.2 ms of which loop 1.0 ms, upload avg 0.3 ms, 15 at half size)
+images: last 11 s: 22 loaded (file read and decode avg 39 ms, max 153 ms), 22 at half size; 21 uploaded (premultiply avg 3.3 ms of which loop 3.2 ms, upload avg 0.5 ms, 21 at half size)
+images: last 10 s: 16 loaded (file read and decode avg 65 ms, max 290 ms), 16 at half size; 16 uploaded (premultiply avg 6.2 ms of which loop 5.6 ms, upload avg 0.7 ms, 16 at half size)
+images: last 18 s: 5 loaded (file read and decode avg 35 ms, max 52 ms), 5 at half size; 6 uploaded (premultiply avg 1.4 ms of which loop 0.9 ms, upload avg 0.3 ms, 6 at half size)
+images: last 22 s: 19 loaded (file read and decode avg 121 ms, max 677 ms), 19 at half size; 19 uploaded (premultiply avg 18.7 ms of which loop 18.7 ms, upload avg 1.8 ms, 19 at half size)
+Traceback (most recent call last):
+  File "renpy/text/hbfont.pyx", line 280, in renpy.text.hbfont.io_func
+MemoryError

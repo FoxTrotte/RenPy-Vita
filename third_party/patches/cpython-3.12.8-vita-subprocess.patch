@@ -1,0 +1,14 @@
+--- a/Lib/subprocess.py
++++ b/Lib/subprocess.py
+@@ -75,7 +75,10 @@
+     _mswindows = True
+ 
+ # wasm32-emscripten and wasm32-wasi do not support processes
+-_can_fork_exec = sys.platform not in {"emscripten", "wasi"}
++# RenPy-Vita: neither does the PS Vita, whose build reports "linux"; detect
++# it by capability (no os.waitpid) so subprocess still imports there.
++_can_fork_exec = (sys.platform not in {"emscripten", "wasi"}
++                  and hasattr(os, "waitpid"))
+ 
+ if _mswindows:
+     import _winapi

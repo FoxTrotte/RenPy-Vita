@@ -1,0 +1,125 @@
+[    0.006] RenPy-Vita 0.1.0 (RPVT00001) starting
+[    0.006] log file: ux0:data/RenPy-Vita/log.txt
+[    0.007] build: host | host
+[    0.007] app: RenPy-Vita 0.1.0 title=RPVT00001
+[    0.013] startup: S1 ctor101-reached
+[    0.013] startup: S2 ctor65535-reached
+[    0.014] S3 main-reached (constructors: first=ran last=ran)
+[    0.014] S0 imm_anchor=0x81008429 reloc_anchor=0x81008429 delta=0
+[    0.015] S0 image loaded at its link address (or no relocations exist)
+[    0.015] S5 init_array start=0x81700000 end=0x81700024 count=9
+[    0.024] S6 modid=0x40010001 name=RenPyVita
+[    0.030] S6 seg0 vaddr=0x81005000 memsz=0x005FD718
+[    0.036] S6 seg1 vaddr=0x81700000 memsz=0x00522ECC
+[    0.044] S6 seg2 vaddr=0x00000000 memsz=0x00000000
+[    0.053] S7 firmware=3.73 code=0x03730000
+[    0.063] S8 memory available=1 size=16 ram_free=0x06F00000 cdram_free=0x07000000 phycont_free=0x01A00000
+[    0.075] memory at launch: ram_free=116391936 cdram_free=117440512 phycont_free=27262976
+[    0.087] shader compiler: ur0:data/libshacccg.suprx
+[    1.078] renderer: vglInitWithCustomSizes returned 0 (0 = normal full-resolution init, 1 = resolution was clamped)
+[    1.086] renderer: VitaGL initialised, 960x544, legacy 1 MiB + ram 12 MiB + vram 96 MiB + phycont 2 MiB + cdlg 1 MiB pools
+[    1.092] GL_VENDOR: Rinnegatamante
+[    1.100] GL_RENDERER: SGX543MP4+
+[    1.110] GL_VERSION: OpenGL ES 2.0 VitaGL
+[    1.119] GL_MAX_TEXTURE_SIZE: 4096
+[    1.131] GL_MAX_RENDERBUFFER_SIZE: 4096
+[    1.142] GL_MAX_VIEWPORT_DIMS: 4096 x 4096
+[    1.155] GL_EXTENSIONS: GL_AMD_compressed_ATC_texture GL_ARB_fragment_shader GL_ARB_framebuffer_object GL_ARB_get_program_binary GL_ARB_multitexture GL_ARB_sampler_objects GL_ARB_shading_language_100 GL_ARB_texture_compression GL_ARB_texture_compression_rgtc GL_ARB_vertex_buffer_object GL_EXT_abgr GL_EXT_bgra GL_EXT_color_buffer_half_float GL_EXT_debug_marker GL_EXT_direct_state_access GL_EXT_draw_instanced GL_EXT_framebuffer_object GL_EXT_map_buffer_range GL_EXT_packed_depth_stencil GL_EXT_packed_float GL_EXT_read_format_bgra GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_dxt3 GL_EXT_texture_compression_dxt5 GL_EXT_texture_compression_s3tc GL_EXT_texture_env_add GL_EXT_texture_env_combine GL_ARB_texture_env_dot3 GL_EXT_texture_format_BGRA8888 GL_EXT_Cg_shader GL_IMG_texture_compression_pvrtc GL_IMG_user_clip_plane GL_NVX_gpu_memory_info GL_NV_fbo_color_attachments GL_OES_compressed_ETC1_RGB8_textur...
+[    2.181] renderer: proof frame drawn (clear + swap)
+[    2.366] asset: loaded app0:assets/background.jpg: 960x544, 3 source channel(s), 2088960 decoded bytes
+[    2.388] renderer: texture id=1 960x544 (2088960 bytes)
+[    2.419] asset: loaded app0:assets/sprite.png: 256x256, 4 source channel(s), 262144 decoded bytes
+[    2.432] renderer: texture id=2 256x256 (262144 bytes)
+[    2.458] asset: loaded app0:assets/sprite_opaque.png: 256x256, 4 source channel(s), 262144 decoded bytes
+[    2.473] renderer: texture id=3 256x256 (262144 bytes)
+[    2.577] asset: loaded app0:assets/photo.jpg: 512x512, 3 source channel(s), 1048576 decoded bytes
+[    2.591] renderer: texture id=4 512x512 (1048576 bytes)
+[    2.597] app: ready; controls: stick/dpad move, L/R scale, Square/Circle opacity, Select/L3 scene, R3 animation, R1 texture, L1 large texture, Triangle debug, Start exit
+[    2.605] renderer: textures=4 bytes=3661824
+[    2.614] selftest: phase 1/8 "1 layer" layers=1 opaque=0 large=0 animate_all=0
+[    2.624] selftest: automatic sequence of 8 phases; Select switches to manual, Start exits
+[    2.652] stats: fps=26.9 median=16.09ms p95=16.09ms layers=1 sprites=3 draws=15 binds=3 submit=15.60ms
+[    2.665] memory: textures=4/3.5 MiB ram_free=93.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[    3.666] stats: fps=60.1 median=16.65ms p95=16.70ms layers=1 sprites=3 draws=15 binds=3 submit=2.54ms
+[    3.672] memory: textures=4/3.5 MiB ram_free=93.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[    4.667] stats: fps=59.9 median=16.66ms p95=16.70ms layers=1 sprites=3 draws=15 binds=3 submit=2.56ms
+[    4.675] memory: textures=4/3.5 MiB ram_free=93.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[    5.618] selftest: result "1 layer" median=16.66ms p95=16.70ms fps=59.9 draws=15 sprites=3
+[    5.628] selftest: phase 2/8 "10 layers" layers=10 opaque=0 large=0 animate_all=0
+[    5.668] stats: fps=60.0 median=16.66ms p95=26.01ms layers=10 sprites=12 draws=15 binds=3 submit=2.67ms
+[    5.680] memory: textures=4/3.5 MiB ram_free=93.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[    6.669] stats: fps=59.9 median=16.66ms p95=16.70ms layers=10 sprites=12 draws=15 binds=3 submit=2.65ms
+[    6.675] memory: textures=4/3.5 MiB ram_free=93.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[    7.670] stats: fps=59.9 median=16.66ms p95=16.70ms layers=10 sprites=12 draws=15 binds=3 submit=2.58ms
+[    7.680] memory: textures=4/3.5 MiB ram_free=93.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[    8.621] selftest: result "10 layers" median=16.66ms p95=16.70ms fps=59.9 draws=15 sprites=12
+[    8.633] selftest: phase 3/8 "30 layers" layers=30 opaque=0 large=0 animate_all=0
+[    8.671] stats: fps=60.0 median=16.66ms p95=29.54ms layers=30 sprites=32 draws=15 binds=3 submit=2.73ms
+[    8.677] memory: textures=4/3.5 MiB ram_free=93.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[    9.672] stats: fps=59.9 median=16.66ms p95=16.70ms layers=30 sprites=32 draws=15 binds=3 submit=2.80ms
+[    9.682] memory: textures=4/3.5 MiB ram_free=93.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   10.673] stats: fps=59.9 median=16.66ms p95=16.70ms layers=30 sprites=32 draws=15 binds=3 submit=2.71ms
+[   10.685] memory: textures=4/3.5 MiB ram_free=93.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   11.624] selftest: result "30 layers" median=16.66ms p95=16.70ms fps=59.9 draws=15 sprites=32
+[   11.630] selftest: phase 4/8 "60 layers" layers=60 opaque=0 large=0 animate_all=0
+[   11.674] stats: fps=60.0 median=16.67ms p95=18.92ms layers=60 sprites=62 draws=15 binds=3 submit=2.80ms
+[   11.684] memory: textures=4/3.5 MiB ram_free=93.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   12.675] stats: fps=59.9 median=16.66ms p95=16.70ms layers=60 sprites=62 draws=15 binds=3 submit=2.97ms
+[   12.687] memory: textures=4/3.5 MiB ram_free=93.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   13.676] stats: fps=59.9 median=16.66ms p95=16.70ms layers=60 sprites=62 draws=15 binds=3 submit=2.88ms
+[   13.682] memory: textures=4/3.5 MiB ram_free=93.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   14.627] selftest: result "60 layers" median=16.66ms p95=16.70ms fps=59.9 draws=15 sprites=62
+[   14.637] selftest: phase 5/8 "100 layers" layers=100 opaque=0 large=0 animate_all=0
+[   14.677] stats: fps=59.9 median=16.70ms p95=25.63ms layers=100 sprites=102 draws=15 binds=3 submit=2.96ms
+[   14.689] memory: textures=4/3.5 MiB ram_free=93.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   15.678] stats: fps=59.9 median=16.66ms p95=16.70ms layers=100 sprites=102 draws=15 binds=3 submit=3.02ms
+[   15.684] memory: textures=4/3.5 MiB ram_free=93.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   16.679] stats: fps=59.9 median=16.66ms p95=16.71ms layers=100 sprites=102 draws=15 binds=3 submit=2.91ms
+[   16.689] memory: textures=4/3.5 MiB ram_free=93.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   17.630] selftest: result "100 layers" median=16.66ms p95=16.70ms fps=59.9 draws=15 sprites=102
+[   17.642] selftest: phase 6/8 "100 layers, opaque" layers=100 opaque=1 large=0 animate_all=0
+[   17.680] stats: fps=59.9 median=16.48ms p95=30.15ms layers=100 sprites=102 draws=15 binds=3 submit=3.16ms
+[   17.686] memory: textures=4/3.5 MiB ram_free=93.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   18.681] stats: fps=59.9 median=16.66ms p95=16.71ms layers=100 sprites=102 draws=15 binds=3 submit=3.06ms
+[   18.691] memory: textures=4/3.5 MiB ram_free=93.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   19.632] selftest: result "100 layers, opaque" median=16.66ms p95=16.70ms fps=59.9 draws=15 sprites=102
+[   19.644] selftest: phase 7/8 "100 layers, large tex" layers=100 opaque=0 large=1 animate_all=0
+[   19.715] stats: fps=12.0 median=83.34ms p95=83.34ms layers=100 sprites=102 draws=15 binds=3 submit=2.94ms
+[   19.721] memory: textures=4/3.5 MiB ram_free=93.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   20.716] stats: fps=27.0 median=33.35ms p95=50.06ms layers=100 sprites=102 draws=15 binds=3 submit=3.03ms
+[   20.726] memory: textures=4/3.5 MiB ram_free=93.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   21.634] selftest: result "100 layers, large tex" median=33.37ms p95=50.06ms fps=25.1 draws=15 sprites=102
+[   21.650] selftest: phase 8/8 "100 layers, all animated" layers=100 opaque=0 large=0 animate_all=1
+[   21.717] stats: fps=24.0 median=50.02ms p95=50.02ms layers=100 sprites=102 draws=15 binds=3 submit=3.13ms
+[   21.726] memory: textures=4/3.5 MiB ram_free=93.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   22.718] stats: fps=59.9 median=16.66ms p95=16.71ms layers=100 sprites=102 draws=15 binds=3 submit=3.00ms
+[   22.730] memory: textures=4/3.5 MiB ram_free=93.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   23.719] stats: fps=59.9 median=16.66ms p95=16.71ms layers=100 sprites=102 draws=15 binds=3 submit=3.05ms
+[   23.726] memory: textures=4/3.5 MiB ram_free=93.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   24.637] selftest: result "100 layers, all animated" median=16.66ms p95=16.71ms fps=59.9 draws=15 sprites=102
+[   24.648] selftest: ---- summary ----
+[   24.660] selftest: 1 layer                    median= 16.66ms p95= 16.70ms fps= 59.9 draws= 15 sprites=  3
+[   24.671] selftest: 10 layers                  median= 16.66ms p95= 16.70ms fps= 59.9 draws= 15 sprites= 12
+[   24.678] selftest: 30 layers                  median= 16.66ms p95= 16.70ms fps= 59.9 draws= 15 sprites= 32
+[   24.688] selftest: 60 layers                  median= 16.66ms p95= 16.70ms fps= 59.9 draws= 15 sprites= 62
+[   24.698] selftest: 100 layers                 median= 16.66ms p95= 16.70ms fps= 59.9 draws= 15 sprites=102
+[   24.713] selftest: 100 layers, opaque         median= 16.66ms p95= 16.70ms fps= 59.9 draws= 15 sprites=102
+[   24.719] selftest: 100 layers, large tex      median= 33.37ms p95= 50.06ms fps= 25.1 draws= 15 sprites=102
+[   24.726] selftest: 100 layers, all animated   median= 16.66ms p95= 16.71ms fps= 59.9 draws= 15 sprites=102
+[   24.739] selftest: finished, exiting
+[   24.751] app: shutting down
+[   24.766] renderer: shutdown (textures still owned by caller must be destroyed first)
+[   24.772] selftest: phase 9 python-in-app starting
+[   24.779] python: phase 9 start, user ram free=97517568
+[   24.789] python: [1/7] registered built-in modules renpy, renpy.pydict
+[   24.803] python: found stdlib app0:/python312.zip
+[   24.820] python: [2/7] config with 1 stdlib search path(s)
+[   25.505] python: [3/7] initialised, Python 3.12.8 (main, Nov 17 2026, 02:36:04) [GCC 15.2.0]
+[   25.520] python: [4/7] executed Python, text=renpy-vita-332833500
+[   25.544] python: [5/7] imported renpy.pydict
+[   25.559] python: [5/7] DictItems/find_changes check passed
+[   25.675] python: [6/7] PyMem_RawMalloc 8 MiB write-read-verified and freed
+[   25.681] python: [7/7] done, user ram 97517568 -> 97517568 bytes
+[   25.691] python: RESULT: PASS
+[   25.701] app: python phase 9 PASS; exiting
+[   25.713] platform shutdown

@@ -1,0 +1,16 @@
+--- a/Modules/posixmodule.c	2024-12-03 19:42:41.000000000 +0100
++++ b/Modules/posixmodule.c	2026-11-07 16:24:49.972180290 +0100
+@@ -15373,7 +15373,12 @@
+             PyObject *module = PyType_GetModule(Py_TYPE(iterator));
+             entry = DirEntry_from_posix_info(module,
+                                              &iterator->path, direntp->d_name,
+-                                             name_len, direntp->d_ino
++                                             name_len,
++#ifdef PY_VITA_NO_DIRENT_D_INO
++                                             (ino_t)0
++#else
++                                             direntp->d_ino
++#endif
+ #ifdef HAVE_DIRENT_D_TYPE
+                                              , direntp->d_type
+ #endif

@@ -1,0 +1,220 @@
+Core: psp2core-1795473232-0x000b08300d-eboot.bin.psp2dmp (owner's Vita, 2026-11-23, kept on the owner's PC)
+ELF: build-vita/RenPyVita at commit e3f0f75 (RenPyVita-phase28-movies.vpk, sha256 05374302f758...)
+Parsed with xyzz/vita-parse-core 644b5f08 (Python 3 port, build-cpython/tools/vita-parse-core).
+
+=== THREADS ===
+    RPVT00001
+        ID: 0x40010003
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe0006794 (SceLibKernel@1 + 0x6304)
+    SceCommonDialogWorker
+        ID: 0x400100c3
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe0006794 (SceLibKernel@1 + 0x6304)
+    vitaGL Garbage Collector
+        ID: 0x4001012f
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe0006794 (SceLibKernel@1 + 0x6304)
+    SceGxmDisplayQueue
+        ID: 0x4001013b
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe0006ba4 (SceLibKernel@1 + 0x6714)
+    renpyvita_hangwatch
+        ID: 0x400c024d
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0x81e9dac8 (RenPyVita@1 + 0xe89ac8)
+    SDLAudioP1
+        ID: 0x4052025d
+        Stop reason: 0x30004 (Data abort exception)
+        Status: 0x1 (Running)
+        PC: 0x8147a2fe (RenPyVita@1 + 0x4662fe)
+    pthread
+        ID: 0x40180291
+        Stop reason: 0x0 (No reason)
+        Status: 0x2 ()
+        PC: 0xe0006794 (SceLibKernel@1 + 0x6304)
+    pthread
+        ID: 0x401302e5
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0x81e9dac8 (RenPyVita@1 + 0xe89ac8)
+    pthread
+        ID: 0x4017036f
+        Stop reason: 0x0 (No reason)
+        Status: 0x2 ()
+        PC: 0xe0006794 (SceLibKernel@1 + 0x6304)
+    decode: audio/sounds/snd_metro_
+        ID: 0x4262042f
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe00069a4 (SceLibKernel@1 + 0x6514)
+    SDLTimer
+        ID: 0x401d04c7
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe0006794 (SceLibKernel@1 + 0x6304)
+    pthread
+        ID: 0x401b04d7
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe00069a4 (SceLibKernel@1 + 0x6514)
+    pthread
+        ID: 0x401d04d9
+        Stop reason: 0x0 (No reason)
+        Status: 0x2 ()
+        PC: 0xe0006794 (SceLibKernel@1 + 0x6304)
+    decode: <loop 5.97428>audio//mu
+        ID: 0x41d80503
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe00069a4 (SceLibKernel@1 + 0x6514)
+    decode: audio/sounds/snd_metro_
+        ID: 0x41f20547
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe00069a4 (SceLibKernel@1 + 0x6514)
+    decode: audio/ambient/amb_metro
+        ID: 0x41c30559
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe0006794 (SceLibKernel@1 + 0x6304)
+    decode: audio/ambient/amb_metro
+        ID: 0x41ab055b
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe00069a4 (SceLibKernel@1 + 0x6514)
+    decode: audio/sounds/snd_metro_
+        ID: 0x41c70561
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe0006794 (SceLibKernel@1 + 0x6304)
+    decode: audio/sounds/snd_metro_
+        ID: 0x41c80573
+        Stop reason: 0x0 (No reason)
+        Status: 0x1 (Running)
+        PC: 0x81b52be6 (RenPyVita@1 + 0xb3ebe6)
+    decode: audio/sounds/snd_metro_
+        ID: 0x41830591
+        Stop reason: 0x0 (No reason)
+        Status: 0x1 (Running)
+        PC: 0x81b8985e (RenPyVita@1 + 0xb7585e)
+    decode: <loop 5.97428>audio//mu
+        ID: 0x41da05a5
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe0006794 (SceLibKernel@1 + 0x6304)
+    decode: audio/sounds/snd_metro_
+        ID: 0x41dc05c5
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe00069a4 (SceLibKernel@1 + 0x6514)
+    decode: audio/sounds/snd_metro_
+        ID: 0x416d05e3
+        Stop reason: 0x0 (No reason)
+        Status: 0x2 ()
+        PC: 0xe00069a4 (SceLibKernel@1 + 0x6514)
+
+=== THREAD "SDLAudioP1" <0x4052025d> CRASHED (Data abort exception) ===
+
+DISASSEMBLY AROUND PC: 0x8147a2fe (ARM):
+
+814662ee <media_read_video+0xfe>:
+814662ee:	bf00      	nop
+814662f0:	47ae147b 	.word	0x47ae147b
+814662f4:	3f747ae1 	.word	0x3f747ae1
+
+814662f8 <media_read_audio>:
+814662f8:	e92d 4ff8 	stmdb	sp!, {r3, r4, r5, r6, r7, r8, r9, sl, fp, lr}
+814662fc:	4604      	mov	r4, r0
+!!! 		68c0      	ldr	r0, [r0, #12] !!!
+81466300:	460f      	mov	r7, r1
+81466302:	4616      	mov	r6, r2
+81466304:	f284 fed8 	bl	816eb0b8 <SDL_LockMutex>
+81466308:	69e5      	ldr	r5, [r4, #28]
+8146630a:	2d00      	cmp	r5, #0
+8146630c:	Address 0x8146630c is out of bounds.
+
+
+
+DISASSEMBLY AROUND LR: 0x8145a23c (Thumb):
+
+8144622c <callback+0xc4>:
+8144622c:	f040 8083 	bne.w	81446336 <callback+0x1ce>
+81446230:	ebaa 0506 	sub.w	r5, sl, r6
+81446234:	4649      	mov	r1, r9
+81446236:	00aa      	lsls	r2, r5, #2
+81446238:	f020 f85e 	bl	814662f8 <media_read_audio>
+!!! 		6f22      	ldr	r2, [r4, #112]	@ 0x70 !!!
+8144623e:	0880      	lsrs	r0, r0, #2
+81446240:	bf0c      	ite	eq
+81446242:	2301      	moveq	r3, #1
+81446244:	2300      	movne	r3, #0
+81446246:	2a00      	cmp	r2, #0
+81446248:	bf08      	it	eq
+8144624a:	Address 0x8144624a is out of bounds.
+
+
+REGISTERS:
+    R0: 0x3f21866c
+    R1: 0x8db7ae88
+    R2: 0x2000
+    R3: 0x0
+    R4: 0x3f21866c
+    R5: 0x800
+    R6: 0x0
+    R7: 0x8db80e88
+    R8: 0x0
+    R9: 0x8db7ae88
+    R10: 0x800
+    R11: 0x8db76e88
+    R12: 0x0
+    SP: 0x8db76e58
+    PC: 0x8147a2fe (RenPyVita@1 + 0x4662fe)
+    LR: 0x8145a23d (RenPyVita@1 + 0x44623d)
+
+STACK CONTENTS AROUND SP:
+          0x8db76e18: 0x88c93fc8
+          0x8db76e1c: 0x8db7c2f4
+          0x8db76e20: 0x0
+          0x8db76e24: 0x3f000000
+          0x8db76e28: 0x87809750
+          0x8db76e2c: 0x88c93f20
+          0x8db76e30: 0x8769ed48
+          0x8db76e34: 0x0
+          0x8db76e38: 0x0
+          0x8db76e3c: 0x816ff0c5 (RenPyVita@1 + 0x6eb0c5)
+          0x8db76e40: 0x82d7f348 (RenPyVita@2 + 0x87f348)
+          0x8db76e44: 0x0
+          0x8db76e48: 0x0
+          0x8db76e4c: 0x3f000000
+          0x8db76e50: 0x87ca24f0
+          0x8db76e54: 0x0
+    SP => 0x8db76e58: 0x0
+          0x8db76e5c: 0x87ca24f0
+          0x8db76e60: 0x800
+          0x8db76e64: 0x0
+          0x8db76e68: 0x8db80e88
+          0x8db76e6c: 0x0
+          0x8db76e70: 0x8db7ae88
+          0x8db76e74: 0x800
+          0x8db76e78: 0x8db76e88
+          0x8db76e7c: 0x8145a23d (RenPyVita@1 + 0x44623d)
+          0x8db76e80: 0xffffffff
+          0x8db76e84: 0xffffffff
+          0x8db76e88: 0xbd6dc000
+          0x8db76e8c: 0xbd8ca000
+          0x8db76e90: 0xbd686000
+          0x8db76e94: 0xbd865000
+          0x8db76e98: 0xbd62c000
+          0x8db76e9c: 0xbd7ae000
+          0x8db76ea0: 0xbd548000
+          0x8db76ea4: 0xbd5a8000
+          0x8db76ea8: 0xbd40a000
+          0x8db76eac: 0xbd2f0000
+          0x8db76eb0: 0xbd334000
+          0x8db76eb4: 0xbd094000

@@ -1,0 +1,17 @@
+--- a/Python/thread_pthread.h	2026-11-21 11:50:56.991029222 +0100
++++ b/Python/thread_pthread.h	2026-11-21 11:50:57.002368335 +0100
+@@ -69,6 +69,14 @@
+ #undef  THREAD_STACK_SIZE
+ #define THREAD_STACK_SIZE       0x100000
+ #endif
++/* RenPy-Vita: the Vita's pthread layer (pthread-embedded) turns an attr
++   stack size of 0 into its 4 KiB minimum, and CPython always passes attrs,
++   so every Python thread got a 4 KiB stack and overflowed on its first
++   path call (TEST_REPORT 7ag). Same remedy as FreeBSD/AIX/VxWorks above. */
++#if defined(__vita__) && defined(THREAD_STACK_SIZE) && THREAD_STACK_SIZE == 0
++#undef  THREAD_STACK_SIZE
++#define THREAD_STACK_SIZE       0x100000
++#endif
+ /* for safety, ensure a viable minimum stacksize */
+ #define THREAD_STACK_MIN        0x8000  /* 32 KiB */
+ #else  /* !_POSIX_THREAD_ATTR_STACKSIZE */

@@ -1,0 +1,11 @@
+--- a/Modules/timemodule.c	2024-12-03 19:42:41.000000000 +0100
++++ b/Modules/timemodule.c	2026-11-07 16:25:28.532175645 +0100
+@@ -41,7 +41,7 @@
+ #  include <sanitizer/msan_interface.h>
+ #endif
+ 
+-#ifdef _MSC_VER
++#if defined(_MSC_VER) || defined(PY_VITA_NEWLIB)
+ #  define _Py_timezone _timezone
+ #  define _Py_daylight _daylight
+ #  define _Py_tzname _tzname

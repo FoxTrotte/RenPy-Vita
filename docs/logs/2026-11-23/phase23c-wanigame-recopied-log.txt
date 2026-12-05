@@ -1,0 +1,501 @@
+[    0.021] RenPy-Vita 0.1.0 (RPVT00001) starting
+[    0.021] log file: ux0:data/RenPy-Vita/log.txt (previous run: ux0:data/RenPy-Vita/log-previous.txt)
+[    0.022] build: host | host
+[    0.022] app: RenPy-Vita 0.1.0 title=RPVT00001
+[    0.027] startup: S1 ctor101-reached
+[    0.027] startup: S2 ctor65535-reached
+[    0.028] S3 main-reached (constructors: first=ran last=ran)
+[    0.028] S0 imm_anchor=0x811110B9 reloc_anchor=0x811110B9 delta=0
+[    0.029] S0 image loaded at its link address (or no relocations exist)
+[    0.037] S5 init_array start=0x82500000 end=0x82500024 count=9
+[    0.046] S6 modid=0x40010001 name=RenPyVita
+[    0.058] S6 seg0 vaddr=0x81030000 memsz=0x013D9608
+[    0.069] S6 seg1 vaddr=0x82500000 memsz=0x008C2FBC
+[    0.082] S6 seg2 vaddr=0x00000000 memsz=0x00000000
+[    0.087] S7 firmware=3.73 code=0x03730000
+[    0.093] S8 memory available=1 size=16 ram_free=0x0A000000 cdram_free=0x07000000 phycont_free=0x01A00000
+[    0.102] heap: newlib heap 170 MiB (user RAM free before it: 330 MiB; SDK default 128 MiB) - D-042
+[    0.114] webp: libwebp (vdpm 1.6.0) lossy OK exact | alpha OK exact | lossless OK exact -> PASS
+[    0.128] webp: SDL_image IMG_Load_RW: lossy OK | alpha OK | lossless OK
+[    0.139] memory at launch: ram_free=167772160 cdram_free=117440512 phycont_free=27262976
+[    0.154] shader compiler: ur0:data/libshacccg.suprx
+[    1.501] renderer: pool probe: CDRAM pool wanted 96 MiB (+16 MiB sceGxm parameter buffer), granted 96 -> pool 96 MiB; RAM (uncached) wanted 72 MiB, largest granted 72 -> pool 68 MiB
+[    1.926] thread: created 'vitaGL Garbage Collector' prio 0x10000100 stack 64 KiB affinity 0x0 by 'RPVT00001' -> 0x4001012f
+[    3.457] thread: created 'vitaGL Splashscreen' prio 0x40 stack 64 KiB affinity 0x70000 by 'RPVT00001' -> 0x4001014f
+[    3.473] renderer: vglInitWithCustomSizes returned 0 (0 = normal full-resolution init, 1 = resolution was clamped)
+[    3.483] renderer: VitaGL initialised, 960x544, legacy 1 MiB + ram 68 MiB + vram 96 MiB + phycont 2 MiB pools (none in the system-dialog memory), no MSAA (D-044)
+[    3.493] GL_VENDOR: Rinnegatamante
+[    3.504] GL_RENDERER: SGX543MP4+
+[    3.516] GL_VERSION: OpenGL ES 2.0 VitaGL
+[    3.528] GL_MAX_TEXTURE_SIZE: 4096
+[    3.534] GL_MAX_RENDERBUFFER_SIZE: 4096
+[    3.540] GL_MAX_VIEWPORT_DIMS: 4096 x 4096
+[    3.548] GL_EXTENSIONS: GL_AMD_compressed_ATC_texture GL_ARB_fragment_shader GL_ARB_framebuffer_object GL_ARB_get_program_binary GL_ARB_multitexture GL_ARB_sampler_objects GL_ARB_shading_language_100 GL_ARB_texture_compression GL_ARB_texture_compression_rgtc GL_ARB_vertex_buffer_object GL_EXT_abgr GL_EXT_bgra GL_EXT_color_buffer_half_float GL_EXT_debug_marker GL_EXT_direct_state_access GL_EXT_draw_instanced GL_EXT_framebuffer_object GL_EXT_map_buffer_range GL_EXT_packed_depth_stencil GL_EXT_packed_float GL_EXT_read_format_bgra GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_dxt3 GL_EXT_texture_compression_dxt5 GL_EXT_texture_compression_s3tc GL_EXT_texture_env_add GL_EXT_texture_env_combine GL_ARB_texture_env_dot3 GL_EXT_texture_format_BGRA8888 GL_EXT_Cg_shader GL_IMG_texture_compression_pvrtc GL_IMG_user_clip_plane GL_NVX_gpu_memory_info GL_NV_fbo_color_attachments GL_OES_compressed_ETC1_RGB8_textur...
+[    4.573] renderer: proof frame drawn (clear + swap)
+[    7.819] picker: [0] boot_game | title="boot_game" (folder) | playable | Ren'Py ? py0 | rpyc=1 rpy=1 rpa=0 img=0 audio=0 video=0 bytes=545407 | exe=no icon=no | played 83s | Ren'Py version unknown
+[    7.835] picker: [1] WaniGame-1.10.2-DEMO-steam | title="I Wani Hug That Gator DEMO" (config.name) | playable | Ren'Py 8.3.7.25031702 py3 | rpyc=248 rpy=248 rpa=0 img=627 audio=161 video=9 bytes=232235719 | exe=yes icon=yes | played 246s
+[    7.849] picker: [2] JustKissHerAlready-1.1-pc | title="JustKissHerAlready" (launcher) | playable | Ren'Py 8.2.3.24061702 py3 | rpyc=0 rpy=0 rpa=3 img=0 audio=0 video=0 bytes=94120765 | exe=yes icon=no | played 1366s
+[    7.863] picker: [3] Methods-1.0-market | title="Methods" (launcher) | playable | Ren'Py 8.3.0.24082114 py3 | rpyc=33 rpy=0 rpa=1 img=2 audio=0 video=0 bytes=353055056 | exe=yes icon=no | played 7066s
+[    7.871] picker: [4] portraitofaghost-1.2-market | title="portraitofaghost" (launcher) | playable | Ren'Py 8.2.1.24030407 py3 | rpyc=0 rpy=0 rpa=1 img=0 audio=0 video=0 bytes=116442615 | exe=yes icon=no | played 420s
+[    7.880] picker: [5] video_game | title="video_game" (folder) | playable | Ren'Py ? py0 | rpyc=1 rpy=1 rpa=0 img=0 audio=0 video=6 bytes=10032766 | exe=no icon=no | played 180s | Ren'Py version unknown
+[    7.892] picker: [6] Echo-1.01-pc | title="Echo" (config.name) | unsupported | Ren'Py 7.2.2 py2 | rpyc=49 rpy=48 rpa=0 img=1045 audio=305 video=1 bytes=696597604 | exe=yes icon=yes | played 0s | made with Ren'Py 7.2.2 (Python 2); needs Ren'Py 8
+[    7.898] picker: [7] SummertimeSaga-0-20-16-pc | title="SummertimeSaga" (launcher) | unsupported | Ren'Py 7.3.5 py2 | rpyc=0 rpy=0 rpa=5 img=1 audio=0 video=1 bytes=1181908563 | exe=yes icon=no | played 0s | made with Ren'Py 7.3.5 (Python 2); needs Ren'Py 8
+[    7.911] picker: [8] Twofold-1.0-pc | title="Twofold" (launcher) | unsupported | Ren'Py 7.5.3 py2 | rpyc=0 rpy=0 rpa=3 img=2 audio=0 video=0 bytes=384203134 | exe=yes icon=yes | played 0s | made with Ren'Py 7.5.3 (Python 2); needs Ren'Py 8
+[    7.923] picker: 9 entries (6 playable) in 2.26 s
+[    7.939] picker: ready (D-040); X play, Triangle options
+[    8.245] picker: slow frame 298 ms (buttons 0x000)
+[    8.331] picker: slow frame 77 ms (buttons 0x000)
+[    8.530] picker: slow frame 188 ms (buttons 0x000)
+[    8.690] picker: slow frame 147 ms (buttons 0x000)
+[    9.926] picker: slow frame 165 ms (buttons 0x002)
+[   12.218] picker: slow frame 255 ms (buttons 0x040)
+[   14.616] picker: 339 frames in 10.0 s, mean 19.4 ms, max 298 ms
+[   17.996] picker: slow frame 243 ms (buttons 0x002)
+[   18.370] movies: Options > Convert movies for WaniGame-1.10.2-DEMO-steam
+[   18.664] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calendar/calendar.rpy: sceIoGetstat 0x80010016
+[   18.679] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calendar/calendar.rpyc: sceIoGetstat 0x80010016
+[   18.699] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/call_functions.rpy: sceIoGetstat 0x80010016
+[   18.706] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/call_functions.rpyc: sceIoGetstat 0x80010016
+[   18.714] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/call_screen.rpy: sceIoGetstat 0x80010016
+[   18.724] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/call_screen.rpyc: sceIoGetstat 0x80010016
+[   18.736] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/quick_menu.rpy: sceIoGetstat 0x80010016
+[   18.749] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/quick_menu.rpyc: sceIoGetstat 0x80010016
+[   18.766] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/say.rpy: sceIoGetstat 0x80010016
+[   18.772] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/say.rpyc: sceIoGetstat 0x80010016
+[   22.741] movies: 7 in game/ (0 play in hardware, 7 converted, 0 to convert, 0 failed); 0 probed in 4.3 s
+[   27.078] picker: slow frame 8709 ms (buttons 0x010)
+[   27.095] picker: 214 frames in 12.5 s, mean 58.2 ms, max 8709 ms
+[   34.885] movies: 7 in game/ (0 play in hardware, 7 converted, 0 to convert, 0 failed); 0 probed in 4.4 s
+[   34.899] picker: slow frame 4550 ms (buttons 0x010)
+[   34.914] picker: chose [1] WaniGame-1.10.2-DEMO-steam (ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam)
+[   35.100] picker: textures live=30 bytes=3994148 before release
+[   35.108] game: chosen WaniGame-1.10.2-DEMO-steam | I Wani Hug That Gator DEMO | Ren'Py 8.3.7.25031702 | base ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam
+[   35.118] renderer: shutdown (textures still owned by caller must be destroyed first)
+[   35.170] game: clocks CPU 444 MHz, GPU 222 MHz (set returned 0x00000000)
+[   35.181] python: phase 9 start, user ram free=91226112
+[   35.196] python: [1/7] registered 60 upstream native modules (renpy.*, _renpy) and _renpyvita
+[   35.205] python: found stdlib app0:/python312.zip
+[   35.217] python: [2/7] config with 1 stdlib search path(s)
+[   35.231] python: found renpy package app0:/renpy.zip
+[   35.650] python: [3/7] initialised, Python 3.12.8 (main, Nov 22 2026, 19:28:50) [GCC 15.2.0] (0.41 s)
+[   35.825] python: env sys.path=['app0:/python312.zip', 'app0:/renpy.zip']
+[   35.833] python: env sys.flags.no_site=1
+[   35.840] python: env cwd='app0:'
+[   35.849] python: env stat app0:/python312.zip size=6907140
+[   35.860] python: env zipimporter app0:/python312.zip entries=1030
+[   35.876] python: env stat app0:/renpy.zip size=2613534
+[   35.881] python: env zipimporter app0:/renpy.zip entries=370
+[   35.892] python: [4/7] executed Python, text=renpy-vita-332833500
+[   37.432] python: [5/7] imported renpy.pydict in 1.53 s
+[   37.444] python: [5/7] renpy.__file__=app0:/renpy.zip/renpy/__init__.pyc
+[   37.462] python: [5/7] DictItems/find_changes check passed
+[   37.574] python: [6/7] PyMem_RawMalloc 8 MiB write-read-verified and freed
+[   37.582] python: [7/7] done, user ram 91226112 -> 91226112 bytes
+[   37.592] python: RESULT: PASS
+[   37.597] thread: created 'pthread' prio 0x9f stack 128 KiB affinity 0x0 by 'RPVT00001' -> 0x401302e5
+[   37.613] game: starting ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam
+[   37.619] thread: created 'renpyvita_hangwatch' prio 0x40 stack 64 KiB affinity 0x0 by 'RPVT00001' -> 0x400c024d
+[   37.626] hangwatch: armed (timeout 45 s after the first heartbeat)
+[   38.652] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x40180291
+[   38.668] boot: entering upstream renpy.py main() (live line; the full report follows when it returns)
+[   39.484] io: SDL_RWFromFile serves read-only files from 4 cached 16 KiB blocks (D-053)
+[   39.595] glbridge: SDL_CreateWindow requested 600x600, created 960x544, flags=0x0000001a (OPENGL stripped, served by VitaGL) -> 0x82fa8b58
+[   39.610] glbridge: window surface 600x600 for window 0x82fa8b58 (presplash) -> 0x8303a1c0
+[   39.626] io: thread RPVT00001: 3228 reads (5669 KiB), 350 seeks, 1960 ms reading, longest 28 ms
+[   39.789] glbridge: presplash 600x600 shown at 544x544
+[   42.635] io: thread RPVT00001: 91 reads (744 KiB), 114 seeks, 264 ms reading, longest 17 ms
+[   44.302] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x40170379
+[   47.751] boot: restored for older games: renpy.loader.cleardirfiles
+[   47.765] boot: image cache default 80 MB (upstream 400); config.mipmap False (upstream True)
+[   49.192] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calendar/calendar.rpy ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calendar/calendar.rpy'); skipped
+[   49.205] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calendar/calendar.rpyc ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calendar/calendar.rpyc'); skipped
+[   49.222] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/call_functions.rpy ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/call_functions.rpy'); skipped
+[   49.290] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/call_functions.rpyc ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/call_functions.rpyc'); skipped
+[   49.297] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/call_screen.rpy ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/call_screen.rpy'); skipped
+[   49.307] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/call_screen.rpyc ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/call_screen.rpyc'); skipped
+[   49.319] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/quick_menu.rpy ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/quick_menu.rpy'); skipped
+[   49.336] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/quick_menu.rpyc ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/quick_menu.rpyc'); skipped
+[   49.342] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/say.rpy ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/say.rpy'); skipped
+[   49.352] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/say.rpyc ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/calls/say.rpyc'); skipped
+[   49.368] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/call_history/call_history.rpy ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/call_history/call_history.rpy'); skipped
+[   49.386] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/call_history/call_history.rpyc ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/call_history/call_history.rpyc'); skipped
+[   49.397] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/contacts/contacts.rpy ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/contacts/contacts.rpy'); skipped
+[   49.409] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/contacts/contacts.rpyc ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/contacts/contacts.rpyc'); skipped
+[   49.425] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/discussion/audio_messages.rpy ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/discussion/audio_messages.rpy'); skipped
+[   49.443] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/discussion/audio_messages.rpyc ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/discussion/audio_messages.rpyc'); skipped
+[   49.449] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/discussion/discussion.rpy ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/discussion/discussion.rpy'); skipped
+[   49.459] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/discussion/discussion.rpyc ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/discussion/discussion.rpyc'); skipped
+[   49.471] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/discussion/discussion_screens.rpy ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/discussion/discussion_screens.rpy'); skipped
+[   49.487] files: cannot read ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/discussion/discussion_screens.rpyc ([Errno 22] Invalid argument: 'ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam/game/00src/phone/phone/apps/discussion/discussion_screens.rpyc'); skipped
+[   53.654] mem: heap in use 23.0 MiB (arena 23.3 of 170.0 MiB) | large blocks 0, 0.0 MiB (peak 8.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 84.0 MiB | VitaGL free: vram 79.2 MiB, ram 31.5 MiB | GIL switches -1/s
+[   54.353] renpy: 2026-11-22 23:54:46 UTC
+[   54.364] renpy: vita-3.73-armv7l-32bit
+[   54.375] renpy: Ren'Py 8.5.3.26051504+unofficial
+[   54.390] renpy: I Wani Hug That Gator DEMO
+[   54.397] renpy: 1.10.2-DEMO
+[   54.405] renpy: Built at 2026-10-04 19:13:08 UTC
+[   54.416] renpy: Early init took 6564 ms
+[   55.541] renpy: Loading error handling took 1231 ms
+[   68.678] mem: heap in use 26.9 MiB (arena 28.1 of 170.0 MiB) | large blocks 0, 0.0 MiB (peak 8.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 84.0 MiB | VitaGL free: vram 78.4 MiB, ram 31.5 MiB | GIL switches 6/s
+[   83.708] mem: heap in use 28.7 MiB (arena 29.3 of 170.0 MiB) | large blocks 0, 0.0 MiB (peak 8.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 84.0 MiB | VitaGL free: vram 77.0 MiB, ram 31.5 MiB | GIL switches 3/s
+[   98.734] mem: heap in use 35.5 MiB (arena 37.0 of 170.0 MiB) | large blocks 0, 0.0 MiB (peak 8.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 84.0 MiB | VitaGL free: vram 78.4 MiB, ram 31.5 MiB | GIL switches 1/s
+[  113.755] mem: heap in use 38.4 MiB (arena 39.7 of 170.0 MiB) | large blocks 0, 0.0 MiB (peak 8.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 84.0 MiB | VitaGL free: vram 78.4 MiB, ram 31.5 MiB | GIL switches 2/s
+[  128.778] mem: heap in use 47.0 MiB (arena 48.4 of 170.0 MiB) | large blocks 0, 0.0 MiB (peak 8.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 84.0 MiB | VitaGL free: vram 78.4 MiB, ram 31.5 MiB | GIL switches 2/s
+[  143.804] mem: heap in use 47.0 MiB (arena 48.4 of 170.0 MiB) | large blocks 0, 0.0 MiB (peak 8.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 84.0 MiB | VitaGL free: vram 78.4 MiB, ram 31.5 MiB | GIL switches 0/s
+[  158.828] mem: heap in use 47.0 MiB (arena 48.4 of 170.0 MiB) | large blocks 0, 0.0 MiB (peak 8.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 84.0 MiB | VitaGL free: vram 78.4 MiB, ram 31.5 MiB | GIL switches 0/s
+[  173.849] mem: heap in use 47.0 MiB (arena 48.4 of 170.0 MiB) | large blocks 0, 0.0 MiB (peak 8.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 84.0 MiB | VitaGL free: vram 78.4 MiB, ram 31.5 MiB | GIL switches 0/s
+[  181.385] renpy: 175 script files skipped.
+[  181.468] renpy: Loading script took 125928 ms
+[  182.468] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x4047023d
+[  182.485] renpy: Loading save slot metadata took 1017 ms
+[  182.858] renpy: Loading persistent took 373 ms
+[  183.730] renpy: Failed to initialize steam: ModuleNotFoundError("No module named '_ctypes'")
+[  183.843] renpy: Set script version to: (8, 3, 7)
+[  184.062] renpy: Full traceback:
+[  184.084] renpy:   File "game/00src/phone/phone/config.rpy", line 1, in script
+[  184.106] renpy:     init -100 python in phone.discussion:
+[  184.123] renpy:   File "renpy.zip/renpy/ast.py", line 1193, in execute
+[  184.147] renpy:   File "renpy.zip/renpy/python.py", line 1276, in py_exec_bytecode
+[  184.162] renpy:   File "game/00src/phone/phone/config.rpy", line 4, in <module>
+[  184.185] renpy:     config.exit_transition = easeoutbottom
+[  184.207] renpy:     ^^^^^^                                
+[  184.226] renpy: NameError: name 'config' is not defined
+[  184.252] renpy: While running game code:
+[  184.270] renpy:   File "game/00src/phone/phone/config.rpy", line 1, in script
+[  184.293] renpy:     init -100 python in phone.discussion:
+[  184.310] renpy:   File "game/00src/phone/phone/config.rpy", line 4, in <module>
+[  184.333] renpy:     config.exit_transition = easeoutbottom
+[  184.352] renpy:     ^^^^^^                                
+[  184.372] renpy: NameError: name 'config' is not defined
+[  184.429] renpy: DPI scale factor: 1.000000
+[  188.869] mem: heap in use 47.5 MiB (arena 48.6 of 170.0 MiB) | large blocks 0, 0.0 MiB (peak 8.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 83.0 MiB | VitaGL free: vram 78.4 MiB, ram 31.5 MiB | GIL switches 8/s
+[  190.035] thread: created 'SDLAudioP1' prio 0x0 stack 64 KiB affinity 0x0 by 'RPVT00001' -> 0x403c03f9
+[  190.046] audio: SDL_OpenAudio 48000 Hz, 2 channels, 2048-sample buffers (42 ms) -> 0
+[  190.059] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x4017044d
+[  190.086] renpy: Interface start took 7219 ms
+[  190.123] renpy: Initializing gles2 renderer:
+[  190.139] renpy: primary display bounds: (0, 0, 960, 544)
+[  190.161] renpy: swap interval: 1 frames
+[  190.182] renpy: Windowed mode.
+[  190.196] glbridge: SDL_CreateWindow requested 786x442, created 960x544, flags=0x0000202a (OPENGL stripped, served by VitaGL) -> 0x83946fb8
+[  190.212] glbridge: SDL_GL_CreateContext -> VitaGL context, drawable 960x544
+[  190.232] renpy: UGUU couldn't find b'glBeginTransformFeedback': b'VitaGL does not provide glBeginTransformFeedbackNV'
+[  190.255] renpy: UGUU couldn't find b'glBlendColor': b'VitaGL does not provide glBlendColorEXT'
+[  190.275] renpy: UGUU couldn't find b'glClearBufferfi': b'VitaGL does not provide glClearBufferfi'
+[  190.298] renpy: UGUU couldn't find b'glClearBufferfv': b'VitaGL does not provide glClearBufferfv'
+[  190.322] renpy: UGUU couldn't find b'glClearBufferiv': b'VitaGL does not provide glClearBufferiv'
+[  190.343] renpy: UGUU couldn't find b'glClearBufferuiv': b'VitaGL does not provide glClearBufferuiv'
+[  190.358] renpy: UGUU couldn't find b'glCompressedTexImage3D': b'VitaGL does not provide glCompressedTexImage3DARB'
+[  190.379] renpy: UGUU couldn't find b'glCompressedTexSubImage2D': b'VitaGL does not provide glCompressedTexSubImage2DARB'
+[  190.401] renpy: UGUU couldn't find b'glCompressedTexSubImage3D': b'VitaGL does not provide glCompressedTexSubImage3DARB'
+[  190.425] renpy: UGUU couldn't find b'glCopyTexSubImage3D': b'VitaGL does not provide glCopyTexSubImage3DEXT'
+[  190.451] renpy: UGUU couldn't find b'glDetachShader': b'VitaGL does not provide glDetachShader'
+[  190.470] renpy: UGUU couldn't find b'glDrawBuffers': b'VitaGL does not provide glDrawBuffersEXT'
+[  190.496] renpy: UGUU couldn't find b'glEndTransformFeedback': b'VitaGL does not provide glEndTransformFeedbackNV'
+[  190.517] renpy: UGUU couldn't find b'glFramebufferTextureLayer': b'VitaGL does not provide glFramebufferTextureLayerEXT'
+[  190.546] renpy: UGUU couldn't find b'glGetBufferPointerv': b'VitaGL does not provide glGetBufferPointervOES'
+[  190.572] renpy: UGUU couldn't find b'glGetFragDataLocation': b'VitaGL does not provide glGetFragDataLocationEXT'
+[  190.592] renpy: UGUU couldn't find b'glGetIntegeri_v': b'VitaGL does not provide glGetIntegerIndexedvEXT'
+[  190.614] renpy: UGUU couldn't find b'glGetQueryiv': b'VitaGL does not provide glGetQueryivARB'
+[  190.635] renpy: UGUU couldn't find b'glGetRenderbufferParameteriv': b'VitaGL does not provide glGetRenderbufferParameterivEXT'
+[  190.662] renpy: UGUU couldn't find b'glGetTexParameterfv': b'VitaGL does not provide glGetTexParameterfv'
+[  190.685] renpy: UGUU couldn't find b'glGetTexParameteriv': b'VitaGL does not provide glGetTexParameteriv'
+[  190.715] renpy: UGUU couldn't find b'glGetTransformFeedbackVarying': b'VitaGL does not provide glGetTransformFeedbackVaryingEXT'
+[  190.743] renpy: UGUU couldn't find b'glGetUniformfv': b'VitaGL does not provide glGetUniformfvARB'
+[  190.765] renpy: UGUU couldn't find b'glGetUniformiv': b'VitaGL does not provide glGetUniformivARB'
+[  190.782] renpy: UGUU couldn't find b'glGetUniformuiv': b'VitaGL does not provide glGetUniformuivEXT'
+[  190.804] renpy: UGUU couldn't find b'glGetVertexAttribIiv': b'VitaGL does not provide glGetVertexAttribIivEXT'
+[  190.820] renpy: UGUU couldn't find b'glGetVertexAttribIuiv': b'VitaGL does not provide glGetVertexAttribIuivEXT'
+[  190.842] renpy: UGUU couldn't find b'glIsBuffer': b'VitaGL does not provide glIsBufferARB'
+[  190.859] renpy: UGUU couldn't find b'glIsQuery': b'VitaGL does not provide glIsQueryARB'
+[  190.881] renpy: UGUU couldn't find b'glIsShader': b'VitaGL does not provide glIsShader'
+[  190.898] renpy: UGUU couldn't find b'glIsVertexArray': b'VitaGL does not provide glIsVertexArrayOES'
+[  190.919] renpy: UGUU couldn't find b'glRenderbufferStorageMultisample': b'VitaGL does not provide glRenderbufferStorageMultisampleNV'
+[  190.936] renpy: UGUU couldn't find b'glSampleCoverage': b'VitaGL does not provide glSampleCoverageARB'
+[  190.958] renpy: UGUU couldn't find b'glTexImage3D': b'VitaGL does not provide glTexImage3DEXT'
+[  190.975] renpy: UGUU couldn't find b'glTexParameterfv': b'VitaGL does not provide glTexParameterfv'
+[  190.997] renpy: UGUU couldn't find b'glTexSubImage3D': b'VitaGL does not provide glTexSubImage3DEXT'
+[  191.014] renpy: UGUU couldn't find b'glTransformFeedbackVaryings': b'VitaGL does not provide glTransformFeedbackVaryingsEXT'
+[  191.036] renpy: UGUU couldn't find b'glUniform1ui': b'VitaGL does not provide glUniform1uiEXT'
+[  191.054] renpy: UGUU couldn't find b'glUniform1uiv': b'VitaGL does not provide glUniform1uivEXT'
+[  191.076] renpy: UGUU couldn't find b'glUniform2ui': b'VitaGL does not provide glUniform2uiEXT'
+[  191.096] renpy: UGUU couldn't find b'glUniform2uiv': b'VitaGL does not provide glUniform2uivEXT'
+[  191.122] renpy: UGUU couldn't find b'glUniform3ui': b'VitaGL does not provide glUniform3uiEXT'
+[  191.145] renpy: UGUU couldn't find b'glUniform3uiv': b'VitaGL does not provide glUniform3uivEXT'
+[  191.168] renpy: UGUU couldn't find b'glUniform4ui': b'VitaGL does not provide glUniform4uiEXT'
+[  191.193] renpy: UGUU couldn't find b'glUniform4uiv': b'VitaGL does not provide glUniform4uivEXT'
+[  191.211] renpy: UGUU couldn't find b'glUniformMatrix2x3fv': b'VitaGL does not provide glUniformMatrix2x3fvNV'
+[  191.289] renpy: UGUU couldn't find b'glUniformMatrix2x4fv': b'VitaGL does not provide glUniformMatrix2x4fvNV'
+[  191.306] renpy: UGUU couldn't find b'glUniformMatrix3x2fv': b'VitaGL does not provide glUniformMatrix3x2fvNV'
+[  191.326] renpy: UGUU couldn't find b'glUniformMatrix3x4fv': b'VitaGL does not provide glUniformMatrix3x4fvNV'
+[  191.345] renpy: UGUU couldn't find b'glUniformMatrix4x2fv': b'VitaGL does not provide glUniformMatrix4x2fvNV'
+[  191.367] renpy: UGUU couldn't find b'glUniformMatrix4x3fv': b'VitaGL does not provide glUniformMatrix4x3fvNV'
+[  191.385] renpy: UGUU couldn't find b'glValidateProgram': b'VitaGL does not provide glValidateProgramARB'
+[  191.410] renpy: UGUU couldn't find b'glVertexAttribI4i': b'VitaGL does not provide glVertexAttribI4iEXT'
+[  191.432] renpy: UGUU couldn't find b'glVertexAttribI4iv': b'VitaGL does not provide glVertexAttribI4ivEXT'
+[  191.456] renpy: UGUU couldn't find b'glVertexAttribI4ui': b'VitaGL does not provide glVertexAttribI4uiEXT'
+[  191.479] renpy: UGUU couldn't find b'glVertexAttribI4uiv': b'VitaGL does not provide glVertexAttribI4uivEXT'
+[  191.500] renpy: UGUU couldn't find b'glVertexAttribIPointer': b'VitaGL does not provide glVertexAttribIPointerEXT'
+[  191.527] renpy: Vendor: 'Rinnegatamante'
+[  191.543] renpy: Renderer: 'SGX543MP4+'
+[  191.565] renpy: Version: 'OpenGL ES 2.0 VitaGL'
+[  191.584] renpy: Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (255, 65280, 16711680, 4278190080), 'shifts': (0, 8, 16, 24), 'losses': (0, 0, 0, 0), 'current_w': 960, 'current_h': 544, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+[  191.607] renpy: Screen sizes: virtual=(1280, 720) physical=(960, 544) drawable=(960, 544)
+[  191.625] renpy: Maximum texture size: 2048x2048
+[  191.668] glbridge: colour renderbuffer 0x82c0f858 2048x2048 (format 0x8058) served by texture 1
+[  191.675] glbridge: depth renderbuffer 2048x2048 (format 0x81a6) not allocated: Ren'Py's 2D drawing does not use depth (3D stage gl_depth unsupported, D-045)
+[  191.686] glbridge: colour renderbuffer 0x82c0f85a 1x1 (format 0x8058) served by texture 2
+[  191.714] renpy: Could not open 'cache/shaders.txt':
+[  191.748] thread: created 'SDLTimer' prio 0x0 stack 64 KiB affinity 0x0 by 'RPVT00001' -> 0x401904a3
+[  191.823] renpy: controller: '000098d550535669746120436f6e7400' 'PSVita Controller' 1
+[  191.837] files: 75 entries of the game could not be read from the memory card
+[  191.879] movies: 7 converted movies replace their originals (ux0:data/RenPy-Vita/cache/WaniGame-1.10.2-DEMO-steam)
+[  191.891] overlay: installed (Select opens the RenPy-Vita menu; Triangle opens the keyboard for text inputs)
+[  192.939] io: thread RPVT00001: 92 reads (4385 KiB), 1 seeks, 690 ms reading, longest 35 ms
+[  193.184] overlay: warmed up in 1278 ms (fonts, glyphs, corner images)
+[  194.058] renpy: Full traceback:
+[  194.081] renpy:   File "game/00src/phone/phone/config.rpy", line 1, in script
+[  194.108] renpy:     init -100 python in phone.discussion:
+[  194.135] renpy:   File "renpy.zip/renpy/ast.py", line 1193, in execute
+[  194.152] renpy:   File "renpy.zip/renpy/python.py", line 1276, in py_exec_bytecode
+[  194.174] renpy:   File "game/00src/phone/phone/config.rpy", line 4, in <module>
+[  194.193] renpy:     config.exit_transition = easeoutbottom
+[  194.219] renpy:     ^^^^^^                                
+[  194.242] renpy: NameError: name 'config' is not defined
+[  194.275] renpy: During handling of the above exception, another exception occurred:
+[  194.305] renpy: Traceback (most recent call last):
+[  194.332] renpy:   File "renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+[  194.349] renpy:   File "renpy.zip/renpy/main.py", line 488, in main
+[  194.372] renpy:   File "renpy.zip/renpy/ast.py", line 1077, in execute_init
+[  194.391] renpy:   File "game/00src/phone/phone/config.rpy", line 1, in script
+[  194.414] renpy:     init -100 python in phone.discussion:
+[  194.437] renpy:   File "game/00src/phone/phone/config.rpy", line 1, in script
+[  194.459] renpy:     init -100 python in phone.discussion:
+[  194.483] renpy:   File "renpy.zip/renpy/display/error.py", line 135, in report_exception
+[  194.501] renpy:   File "renpy.zip/renpy/game.py", line 278, in invoke_in_new_context
+[  194.523] renpy:   File "renpy.zip/renpy/display/scenelists.py", line 590, in remove
+[  194.544] renpy:   File "renpy.zip/renpy/display/scenelists.py", line 490, in hide_or_replace
+[  194.627] renpy:   File "renpy.zip/renpy/display/screen.py", line 553, in _handles_event
+[  194.653] renpy:   File "renpy.zip/renpy/display/screen.py", line 715, in update
+[  194.671] renpy:   File "game/screens.rpy", line 1957, in execute
+[  194.693] renpy:     screen notify(message):
+[  194.711] renpy:   File "game/screens.rpy", line 1957, in execute
+[  194.734] renpy:     screen notify(message):
+[  194.757] renpy:   File "game/screens.rpy", line 1962, in execute
+[  194.779] renpy:     frame at notify_appear:
+[  194.801] renpy:   File "game/screens.rpy", line 1962, in keywords
+[  194.820] renpy:     frame at notify_appear:
+[  194.843] renpy:   File "renpy.zip/renpy/python.py", line 1308, in py_eval
+[  194.873] renpy:   File "renpy.zip/renpy/python.py", line 1301, in py_eval_bytecode
+[  194.891] renpy:   File "game/screens.rpy", line 1962, in <module>
+[  194.913] renpy:     frame at notify_appear:
+[  194.936] renpy:              ^^^^^^^^^^^^^ 
+[  194.958] renpy: NameError: name 'notify_appear' is not defined
+[  194.988] renpy: While running game code:
+[  195.015] renpy:   File "game/00src/phone/phone/config.rpy", line 1, in script
+[  195.032] renpy:     init -100 python in phone.discussion:
+[  195.060] renpy:   File "game/00src/phone/phone/config.rpy", line 4, in <module>
+[  195.071] renpy:     config.exit_transition = easeoutbottom
+[  195.082] renpy:     ^^^^^^                                
+[  195.097] renpy: NameError: name 'config' is not defined
+[  195.110] renpy: During handling of the above exception, another exception occurred:
+[  195.134] renpy: Traceback (most recent call last):
+[  195.150] renpy:   File "game/00src/phone/phone/config.rpy", line 1, in script
+[  195.156] renpy:     init -100 python in phone.discussion:
+[  195.170] renpy:   File "game/00src/phone/phone/config.rpy", line 1, in script
+[  195.191] renpy:     init -100 python in phone.discussion:
+[  195.212] renpy:   File "game/screens.rpy", line 1957, in execute
+[  195.227] renpy:     screen notify(message):
+[  195.248] renpy:   File "game/screens.rpy", line 1957, in execute
+[  195.269] renpy:     screen notify(message):
+[  195.284] renpy:   File "game/screens.rpy", line 1962, in execute
+[  195.306] renpy:     frame at notify_appear:
+[  195.326] renpy:   File "game/screens.rpy", line 1962, in keywords
+[  195.342] renpy:     frame at notify_appear:
+[  195.363] renpy:   File "game/screens.rpy", line 1962, in <module>
+[  195.384] renpy:     frame at notify_appear:
+[  195.400] renpy:              ^^^^^^^^^^^^^ 
+[  195.421] renpy: NameError: name 'notify_appear' is not defined
+[  195.666] renpy: Traceback (most recent call last):
+[  195.689] renpy:   File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+[  195.716] renpy:     node.execute()
+[  195.729] renpy:   File "app0:/renpy.zip/renpy/ast.py", line 1193, in execute
+[  195.755] renpy:     renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
+[  195.779] renpy:   File "app0:/renpy.zip/renpy/python.py", line 1276, in py_exec_bytecode
+[  195.792] renpy:     exec(bytecode, globals, locals)
+[  195.813] renpy:   File "game/00src/phone/phone/config.rpy", line 4, in <module>
+[  195.839] renpy:     config.exit_transition = easeoutbottom
+[  195.860] renpy:     ^^^^^^
+[  195.881] renpy: NameError: name 'config' is not defined
+[  195.912] renpy: During handling of the above exception, another exception occurred:
+[  195.951] renpy: Traceback (most recent call last):
+[  195.992] renpy:   File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+[  196.007] renpy:     renpy.main.main()
+[  196.040] renpy:   File "app0:/renpy.zip/renpy/main.py", line 488, in main
+[  196.054] renpy:     node.execute_init()
+[  196.075] renpy:   File "app0:/renpy.zip/renpy/ast.py", line 1077, in execute_init
+[  196.097] renpy:     renpy.game.context().run(self.block[0])
+[  196.111] renpy:   File "app0:/renpy.zip/renpy/execution.py", line 696, in run
+[  196.132] renpy:     self.handle_exception()
+[  196.209] renpy:   File "app0:/renpy.zip/renpy/execution.py", line 546, in handle_exception
+[  196.223] renpy:     renpy.display.error.report_exception(te)
+[  196.244] renpy:   File "app0:/renpy.zip/renpy/display/error.py", line 135, in report_exception
+[  196.266] renpy:     renpy.game.invoke_in_new_context(
+[  196.280] renpy:   File "app0:/renpy.zip/renpy/game.py", line 278, in invoke_in_new_context
+[  196.301] renpy:     context = renpy.execution.Context(False, contexts[-1], clear=clear)
+[  196.323] renpy:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[  196.336] renpy:   File "app0:/renpy.zip/renpy/execution.py", line 350, in __init__
+[  196.369] renpy:     self.scene_lists.remove("screens", i, None)
+[  196.383] renpy:   File "app0:/renpy.zip/renpy/display/scenelists.py", line 590, in remove
+[  196.406] renpy:     self.hide_or_replace(layer, remove_index, prefix)
+[  196.428] renpy:   File "app0:/renpy.zip/renpy/display/scenelists.py", line 490, in hide_or_replace
+[  196.442] renpy:     if not oldsle.displayable._handles_event(prefix):
+[  196.462] renpy:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[  196.484] renpy:   File "app0:/renpy.zip/renpy/display/screen.py", line 553, in _handles_event
+[  196.498] renpy:     self.update()
+[  196.518] renpy:   File "app0:/renpy.zip/renpy/display/screen.py", line 715, in update
+[  196.540] renpy:     self.screen.function(**self.scope)
+[  196.554] renpy:   File "app0:/renpy.zip/renpy/sl2/slast.py", line 2703, in __call__
+[  196.574] renpy:     self.execute(context)
+[  196.597] renpy:   File "app0:/renpy.zip/renpy/sl2/slast.py", line 2639, in execute
+[  196.611] renpy:     SLBlock.execute(self.const_ast, context)  # type: ignore
+[  196.631] renpy:     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[  196.653] renpy:   File "app0:/renpy.zip/renpy/sl2/slast.py", line 505, in execute
+[  196.668] renpy:     i.execute(context)
+[  196.690] renpy:   File "app0:/renpy.zip/renpy/sl2/slast.py", line 964, in execute
+[  196.708] renpy:     SLBlock.keywords(self, ctx)
+[  196.726] renpy:   File "app0:/renpy.zip/renpy/sl2/slast.py", line 519, in keywords
+[  196.753] renpy:     context.keywords.update(eval(keyword_exprs, context.globals, context.scope))
+[  196.765] renpy:                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[  196.787] renpy:   File "app0:/renpy.zip/renpy/python.py", line 1308, in py_eval
+[  196.808] renpy:     return py_eval_bytecode(code, globals, locals)
+[  196.828] renpy:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[  196.852] renpy:   File "app0:/renpy.zip/renpy/python.py", line 1301, in py_eval_bytecode
+[  196.867] renpy:     return eval(bytecode, globals, locals)
+[  196.892] renpy:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[  196.905] renpy:   File "game/screens.rpy", line 1962, in <module>
+[  196.925] renpy:     frame at notify_appear:
+[  196.946] renpy:              ^^^^^^^^^^^^^
+[  196.962] renpy: NameError: name 'notify_appear' is not defined
+[  196.995] renpy: During handling of the above exception, another exception occurred:
+[  197.030] renpy: Traceback (most recent call last):
+[  197.045] renpy:   File "app0:/renpy.zip/renpy/editor.py", line 103, in open
+[  197.064] renpy:     subprocess.call(["xdg-open", filename])
+[  197.085] renpy:   File "app0:/python312.zip/subprocess.py", line 392, in call
+[  197.101] renpy:     with Popen(*popenargs, **kwargs) as p:
+[  197.128] renpy:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[  197.141] renpy:   File "app0:/python312.zip/subprocess.py", line 821, in __init__
+[  197.162] renpy:     raise OSError(
+[  197.181] renpy: OSError: [Errno 134] linux does not support processes.
+[  197.375] game: boot: device paths enabled (cwd 'app0:')
+[  197.387] game: boot: renpy.py main() for ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam (renderer gles2)
+[  197.401] game: boot: no console: sys.stderr and sys.stdout discard writes (as upstream null_files)
+[  197.407] game: boot: stack watchdog -> ux0:data/RenPy-Vita/boot_stacks.txt
+[  197.413] game: boot: game returned exit status 1 after 158.68 s
+[  197.422] game: boot: image cache limit in effect: 80.0 MB
+[  197.431] game: ---- log.txt (250 lines, last 60) ----
+[  197.442] game:     File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+[  197.456] game:       renpy.main.main()
+[  197.462] game:     File "app0:/renpy.zip/renpy/main.py", line 488, in main
+[  197.468] game:       node.execute_init()
+[  197.477] game:     File "app0:/renpy.zip/renpy/ast.py", line 1077, in execute_init
+[  197.486] game:       renpy.game.context().run(self.block[0])
+[  197.497] game:     File "app0:/renpy.zip/renpy/execution.py", line 696, in run
+[  197.512] game:       self.handle_exception()
+[  197.517] game:     File "app0:/renpy.zip/renpy/execution.py", line 546, in handle_exception
+[  197.523] game:       renpy.display.error.report_exception(te)
+[  197.532] game:     File "app0:/renpy.zip/renpy/display/error.py", line 135, in report_exception
+[  197.541] game:       renpy.game.invoke_in_new_context(
+[  197.553] game:     File "app0:/renpy.zip/renpy/game.py", line 278, in invoke_in_new_context
+[  197.567] game:       context = renpy.execution.Context(False, contexts[-1], clear=clear)
+[  197.572] game:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[  197.578] game:     File "app0:/renpy.zip/renpy/execution.py", line 350, in __init__
+[  197.587] game:       self.scene_lists.remove("screens", i, None)
+[  197.596] game:     File "app0:/renpy.zip/renpy/display/scenelists.py", line 590, in remove
+[  197.607] game:       self.hide_or_replace(layer, remove_index, prefix)
+[  197.621] game:     File "app0:/renpy.zip/renpy/display/scenelists.py", line 490, in hide_or_replace
+[  197.627] game:       if not oldsle.displayable._handles_event(prefix):
+[  197.633] game:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[  197.641] game:     File "app0:/renpy.zip/renpy/display/screen.py", line 553, in _handles_event
+[  197.652] game:       self.update()
+[  197.664] game:     File "app0:/renpy.zip/renpy/display/screen.py", line 715, in update
+[  197.674] game:       self.screen.function(**self.scope)
+[  197.681] game:     File "app0:/renpy.zip/renpy/sl2/slast.py", line 2703, in __call__
+[  197.690] game:       self.execute(context)
+[  197.700] game:     File "app0:/renpy.zip/renpy/sl2/slast.py", line 2639, in execute
+[  197.715] game:       SLBlock.execute(self.const_ast, context)  # type: ignore
+[  197.721] game:       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[  197.728] game:     File "app0:/renpy.zip/renpy/sl2/slast.py", line 505, in execute
+[  197.737] game:       i.execute(context)
+[  197.748] game:     File "app0:/renpy.zip/renpy/sl2/slast.py", line 964, in execute
+[  197.763] game:       SLBlock.keywords(self, ctx)
+[  197.769] game:     File "app0:/renpy.zip/renpy/sl2/slast.py", line 519, in keywords
+[  197.776] game:       context.keywords.update(eval(keyword_exprs, context.globals, context.scope))
+[  197.785] game:                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[  197.796] game:     File "app0:/renpy.zip/renpy/python.py", line 1308, in py_eval
+[  197.812] game:       return py_eval_bytecode(code, globals, locals)
+[  197.817] game:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[  197.825] game:     File "app0:/renpy.zip/renpy/python.py", line 1301, in py_eval_bytecode
+[  197.836] game:       return eval(bytecode, globals, locals)
+[  197.847] game:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[  197.860] game:     File "game/screens.rpy", line 1962, in <module>
+[  197.866] game:       frame at notify_appear:
+[  197.875] game:                ^^^^^^^^^^^^^
+[  197.885] game:   NameError: name 'notify_appear' is not defined
+[  197.897] game:   
+[  197.962] game:   During handling of the above exception, another exception occurred:
+[  197.969] game:   
+[  197.978] game:   Traceback (most recent call last):
+[  197.988] game:     File "app0:/renpy.zip/renpy/editor.py", line 103, in open
+[  198.003] game:       subprocess.call(["xdg-open", filename])
+[  198.008] game:     File "app0:/python312.zip/subprocess.py", line 392, in call
+[  198.015] game:       with Popen(*popenargs, **kwargs) as p:
+[  198.024] game:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[  198.035] game:     File "app0:/python312.zip/subprocess.py", line 821, in __init__
+[  198.051] game:       raise OSError(
+[  198.057] game:   OSError: [Errno 134] linux does not support processes.
+[  198.063] game: ---- traceback.txt (77 lines, last 40) ----
+[  198.073] game:     File "game/00src/phone/phone/config.rpy", line 4, in <module>
+[  198.084] game:       config.exit_transition = easeoutbottom
+[  198.099] game:       ^^^^^^                                
+[  198.105] game:   NameError: name 'config' is not defined
+[  198.113] game:   
+[  198.123] game:   During handling of the above exception, another exception occurred:
+[  198.135] game:   
+[  198.148] game:   Traceback (most recent call last):
+[  198.153] game:     File "renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+[  198.162] game:     File "renpy.zip/renpy/main.py", line 488, in main
+[  198.173] game:     File "renpy.zip/renpy/ast.py", line 1077, in execute_init
+[  198.184] game:     File "game/00src/phone/phone/config.rpy", line 1, in script
+[  198.195] game:       init -100 python in phone.discussion:
+[  198.202] game:     File "game/00src/phone/phone/config.rpy", line 1, in script
+[  198.211] game:       init -100 python in phone.discussion:
+[  198.221] game:     File "renpy.zip/renpy/display/error.py", line 135, in report_exception
+[  198.235] game:     File "renpy.zip/renpy/game.py", line 278, in invoke_in_new_context
+[  198.240] game:     File "renpy.zip/renpy/display/scenelists.py", line 590, in remove
+[  198.247] game:     File "renpy.zip/renpy/display/scenelists.py", line 490, in hide_or_replace
+[  198.256] game:     File "renpy.zip/renpy/display/screen.py", line 553, in _handles_event
+[  198.267] game:     File "renpy.zip/renpy/display/screen.py", line 715, in update
+[  198.282] game:     File "game/screens.rpy", line 1957, in execute
+[  198.290] game:       screen notify(message):
+[  198.299] game:     File "game/screens.rpy", line 1957, in execute
+[  198.310] game:       screen notify(message):
+[  198.325] game:     File "game/screens.rpy", line 1962, in execute
+[  198.332] game:       frame at notify_appear:
+[  198.342] game:     File "game/screens.rpy", line 1962, in keywords
+[  198.352] game:       frame at notify_appear:
+[  198.368] game:     File "renpy.zip/renpy/python.py", line 1308, in py_eval
+[  198.375] game:     File "renpy.zip/renpy/python.py", line 1301, in py_eval_bytecode
+[  198.384] game:     File "game/screens.rpy", line 1962, in <module>
+[  198.395] game:       frame at notify_appear:
+[  198.410] game:                ^^^^^^^^^^^^^ 
+[  198.418] game:   NameError: name 'notify_appear' is not defined
+[  198.427] game:   
+[  198.438] game:   vita-3.73-armv7l-32bit armv7l
+[  198.453] game:   Ren'Py 8.5.3.26051504+unofficial
+[  198.460] game:    1.10.2-DEMO
+[  198.469] game:   Mon Nov 23 00:57:07 2026
+[  198.480] hangwatch: disarmed (timeout 45 s after the first heartbeat)
+[  198.496] game: ux0:data/RenPy-Vita/games/WaniGame-1.10.2-DEMO-steam RESULT: FAIL
+[  198.731] game: heap in use=52765640 arena=53477376; 163.62 s since launch from the picker
+[  933.357] platform shutdown

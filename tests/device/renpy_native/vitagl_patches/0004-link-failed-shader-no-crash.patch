@@ -1,0 +1,42 @@
+diff --git a/source/custom_shaders.c b/source/custom_shaders.c
+index 08326ae..55b7837 100644
+--- a/source/custom_shaders.c
++++ b/source/custom_shaders.c
+@@ -2305,8 +2305,19 @@ void glDeleteProgram(GLuint prog) {
+ void glGetProgramInfoLog(GLuint program, GLsizei maxLength, GLsizei *length, GLchar *infoLog) {
+ 	THREAD_SAFE()
+ 
++	/* RenPy-Vita patch 0004: always write a terminated string; callers such as
++	 * Ren'Py print the buffer after a failed link, and it was left as it was. */
++	const char *msg = progs[program - 1].status == PROG_LINKED ? "" : "vitaGL: a shader of this program failed to compile (see the Shader Compiler log).";
++	GLsizei n = 0;
++	if (infoLog && maxLength > 0) {
++		n = strlen(msg);
++		if (n > maxLength - 1)
++			n = maxLength - 1;
++		sceClibMemcpy(infoLog, msg, n);
++		infoLog[n] = 0;
++	}
+ 	if (length)
+-		*length = 0;
++		*length = n;
+ }
+ 
+ void glGetProgramiv(GLuint progr, GLenum pname, GLint *params) {
+@@ -2469,6 +2480,16 @@ void glLinkProgram(GLuint progr) {
+ 		glsl_sema_mode = VGL_MODE_POSTPONED;
+ 	}
+ 
++	/* RenPy-Vita patch 0004: a shader that did not compile (GLSL translation or
++	 * the console's compiler rejected it) has no program; the code below would
++	 * read through the NULL program (data abort in sceGxmProgramGetParameterCount,
++	 * RenPy-Vita TEST_REPORT 7di). Leave the program unlinked instead, so
++	 * GL_LINK_STATUS reports GL_FALSE and the caller can report the error. */
++	if (!p->vshader->prog || !p->fshader->prog) {
++		vgl_log("%s:%d: %s: %s shader failed to compile, program %u left unlinked.\n", __FILE__, __LINE__, __func__, p->fshader->prog ? "vertex" : "fragment", progr);
++		return;
++	}
++
+ 	if (p->status == PROG_LINKED) {
+ 		vgl_log("%s:%d: %s: A program has been re-linked. vitaGL doesn't support re-linking, glitches may happen.\n", __FILE__, __LINE__, __func__);
+ 		return;

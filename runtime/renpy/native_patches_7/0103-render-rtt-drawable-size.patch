@@ -1,0 +1,62 @@
+RenPy-Vita (D-068, TEST_REPORT 7ct): Render.render_to_texture at the drawable
+size again, under gl2, for games from before gl2 (config.gl2 off).
+
+Ren'Py documents that Render.render_to_texture returns a texture at the
+drawable resolution, to be blitted with reverse = draw_to_virt, as the
+legacy GL renderer did; gl2 lays its result out at the virtual size, so a
+game following the documentation scales it twice wherever the drawable size
+differs from the virtual size. Lake of Voices (7.0.0) did so for its
+character portraits: twice their size and shifted on the Vita (960x544
+drawable, 1920x1080 virtual). Only games call this method under gl2.
+
+--- a/renpy/renpy/display/render.pyx
++++ b/renpy/renpy/display/render.pyx
+@@ -112,6 +112,38 @@
+     rv.blit(tex, (0, 0))
+     return rv
+ 
++def _renpyvita_drawable_texture(what, tex):
++    """
++    RenPy-Vita (native patch 0103, D-068, TEST_REPORT 7ct): Render.render_to_texture
++    is documented to return a texture at the drawable resolution, to be
++    blitted with reverse = draw_to_virt; the legacy GL renderer did so. The gl2
++    renderer returns one laid out at the virtual size instead, so a game that
++    follows the documentation draws it scaled by draw_to_virt a second time:
++    Lake of Voices (7.0.0) showed its portraits at twice their size, shifted,
++    wherever the screen has fewer pixels than the game (the Vita: half). For a
++    game from before gl2 (config.gl2 off: script_version 7.4.4 or older) the
++    result is laid out at the drawable size again, the gl2 texture drawn
++    scaled into it. Only game code calls this method under gl2 (gl2's own
++    code calls draw.render_to_texture), so the engine is unaffected.
++    """
++
++    draw = renpy.display.draw
++
++    if renpy.config.gl2 or draw is None or draw.info.get("renderer") not in ("gl2", "gles2", "angle2"):
++        return tex
++
++    dpv = draw.draw_per_virt
++    if abs(dpv - 1.0) < 1e-6:
++        return tex
++
++    w, h = tex.get_size()
++    rv = Render(w * dpv, h * dpv)
++    rv.reverse = draw.virt_to_draw
++    rv.forward = draw.draw_to_virt
++    rv.blit(tex, (0, 0))
++    return rv
++
++
+ def adjust_render_cache_times(old_time, new_time):
+     """
+     This adjusts the render cache such that if a render starts at
+@@ -920,6 +952,9 @@
+ 
+         rv = renpy.display.draw.render_to_texture(self, alpha)
+ 
++        # RenPy-Vita (native patch 0103): the documented contract above.
++        rv = _renpyvita_drawable_texture(self, rv)
++
+         # Stash and return the surface.
+         if alpha:
+             self.alpha_surface = rv

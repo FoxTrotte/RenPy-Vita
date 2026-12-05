@@ -1,0 +1,121 @@
+--- a/Modules/timemodule.c	2020-04-19 23:13:39.000000000 +0200
++++ b/Modules/timemodule.c	2026-11-27 01:06:29.831811507 +0100
+@@ -91,6 +91,13 @@
+ extern int riscos_sleep(double);
+ #endif
+ 
++#ifdef PY_VITA_NEWLIB
++/* RenPy-Vita: newlib names the POSIX globals _timezone and _daylight
++   (tzname is its macro for _tzname). */
++#define timezone _timezone
++#define daylight _daylight
++#endif
++
+ /* Forward declarations */
+ static int floatsleep(double);
+ static double floattime(void);
+@@ -1031,11 +1038,27 @@
+    When interrupted (or when another error occurs), return -1 and
+    set an exception; else return 0. */
+ 
++#ifdef __vita__
++#include <psp2/kernel/threadmgr.h>
++#endif
++
+ static int
+ floatsleep(double secs)
+ {
++#if defined(__vita__)
++    /* RenPy-Vita: no select() without descriptors on the Vita (its select
++       is the network stack's); sleep with the kernel's thread delay, in
++       steps that fit its 32-bit microsecond count. Not interruptible, like
++       the Watcom branch below. */
++    Py_BEGIN_ALLOW_THREADS
++    while (secs > 0.0) {
++        double step = secs > 1000.0 ? 1000.0 : secs;
++        sceKernelDelayThread((SceUInt)(step * 1000000.0));
++        secs -= step;
++    }
++    Py_END_ALLOW_THREADS
+ /* XXX Should test for MS_WINDOWS first! */
+-#if defined(HAVE_SELECT) && !defined(__BEOS__) && !defined(__EMX__)
++#elif defined(HAVE_SELECT) && !defined(__BEOS__) && !defined(__EMX__)
+     struct timeval t;
+     double frac;
+     frac = fmod(secs, 1.0);
+--- a/Modules/posixmodule.c	2020-04-19 23:13:39.000000000 +0200
++++ b/Modules/posixmodule.c	2026-11-27 01:06:29.832728933 +0100
+@@ -6093,6 +6093,12 @@
+ }
+ #endif /* HAVE_SETGID */
+ 
++#ifdef PY_VITA_NEWLIB
++/* RenPy-Vita: configure finds setgroups in newlib's stub table, but newlib
++   has no group database (no NGROUPS_MAX, no MAX_GROUPS). */
++#undef HAVE_SETGROUPS
++#endif
++
+ #ifdef HAVE_SETGROUPS
+ PyDoc_STRVAR(posix_setgroups__doc__,
+ "setgroups(list)\n\n\
+--- a/Modules/socketmodule.c	2020-04-19 23:13:39.000000000 +0200
++++ b/Modules/socketmodule.c	2026-11-27 01:25:46.639396716 +0100
+@@ -96,6 +96,17 @@
+ #endif
+ 
+ #include "Python.h"
++
++#ifdef PY_VITA_NEWLIB
++/* RenPy-Vita: newlib on the PS Vita has BSD sockets (over SceNet) but no
++ * h_errno, no service database lookup by port and no protocol database; its
++ * resolver reports no detail, so a failed lookup reads as HOST_NOT_FOUND
++ * (1). As in the CPython 3.12 build (RenPy-Vita TEST_REPORT 7bu). Ren'Py 7
++ * needs the module importable: python-future's builtins import socket. */
++#  ifndef h_errno
++#    define h_errno 1
++#  endif
++#endif
+ #include "structmember.h"
+ #include "timefuncs.h"
+ 
+@@ -3677,9 +3688,13 @@
+             "getservbyport: port must be 0-65535.");
+         return NULL;
+     }
++#ifdef PY_VITA_NEWLIB
++    sp = NULL; /* no service database */
++#else
+     Py_BEGIN_ALLOW_THREADS
+     sp = getservbyport(htons((short)port), proto);
+     Py_END_ALLOW_THREADS
++#endif
+     if (sp == NULL) {
+         PyErr_SetString(socket_error, "port/proto not found");
+         return NULL;
+@@ -3704,8 +3719,8 @@
+ {
+     const char *name;
+     struct protoent *sp;
+-#ifdef __BEOS__
+-/* Not available in BeOS yet. - [cjh] */
++#if defined(__BEOS__) || defined(PY_VITA_NEWLIB)
++/* Not available in BeOS yet. - [cjh] RenPy-Vita: nor on the PS Vita. */
+     PyErr_SetString(socket_error, "getprotobyname not supported");
+     return NULL;
+ #else
+--- a/Lib/subprocess.py	2020-04-19 23:13:39.000000000 +0200
++++ b/Lib/subprocess.py	2026-11-27 01:07:23.160421405 +0100
+@@ -75,7 +75,12 @@
+         import threading
+     except ImportError:
+         threading = None
+-    import fcntl
++    # RenPy-Vita: the PS Vita has no fcntl module (no sys/ioctl.h) and
++    # cannot start processes; Ren'Py imports subprocess at start-up only.
++    try:
++        import fcntl
++    except ImportError:
++        fcntl = None
+     import pickle
+ 
+     # When select or poll has indicated that the file is writable,

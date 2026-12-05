@@ -1,0 +1,106 @@
+--- a/renpy/gl2/gl2texture.pyx	2026-11-23 21:04:56.458592780 +0100
++++ b/renpy/gl2/gl2texture.pyx	2026-11-23 21:04:56.470535491 +0100
+@@ -51,6 +51,20 @@
+ import os as _vita_os
+ _VITA_CPU_PREMULTIPLY = _vita_os.environ.get("RENPY_VITA_CPU_PREMULTIPLY", "0") == "1"
+ 
++# RenPy-Vita (native patch 0004, D-063, TEST_REPORT 7ce): a texture whose
++# properties hold "renpyvita_half" (asked by the image cache in games drawn
++# at twice the screen's resolution or more) is half the surface's size in
++# each direction, made by the CPU premultiply pass from 2x2 blocks
++# (runtime/renpy/native/renpyvita_texture_half.h, copied into src/).
++import time as _vita_time
++
++cdef extern from "renpyvita_texture_half.h":
++    void renpyvita_premultiply_half(unsigned char *dst, const unsigned char *src, int sw, int sh, int pitch, int dw, int dh) nogil
++
++# Textures uploaded by the CPU path: [count, premultiply seconds, upload
++# seconds, of which half-size]; read by the RenPy-Vita launcher's log.
++_vita_upload_stats = [0, 0.0, 0.0, 0]
++
+ cdef void _vita_premultiply(unsigned char *dst, unsigned char *src, int w, int h, int pitch) noexcept nogil:
+     # dst is tight (w * 4 bytes per row); each colour byte becomes
+     # round(c * a / 255), what the upstream FBO pass computes.
+@@ -150,6 +164,10 @@
+ 
+         size = surf.get_size()
+ 
++        # RenPy-Vita (0004): half-size texture; load_surface checked it fits.
++        if properties.get("renpyvita_half"):
++            size = ((size[0] + 1) // 2, (size[1] + 1) // 2)
++
+         rv = Texture(size, self)
+         rv.from_surface(surf, properties)
+ 
+@@ -231,6 +249,15 @@
+         size = surf.get_size()
+         w, h = size
+ 
++        # RenPy-Vita (0004): a half-size texture needs the CPU premultiply
++        # path and must fit in one texture; otherwise upstream's full size.
++        if properties.get("renpyvita_half"):
++            if (_VITA_CPU_PREMULTIPLY and w >= 2 and h >= 2 and
++                    (w + 1) // 2 <= self.max_texture_width and (h + 1) // 2 <= self.max_texture_height):
++                return self.load_one_surface(surf, 0, 0, 0, 0, properties)
++
++            properties = { k : v for k, v in properties.items() if k != "renpyvita_half" }
++
+         if (w <= self.max_texture_width) and (h <= self.max_texture_height):
+             return self.load_one_surface(surf, 0, 0, 0, 0, properties)
+ 
+@@ -493,6 +520,11 @@
+         if _VITA_CPU_PREMULTIPLY and self.load_gltexture_cpu_premultiplied():
+             return
+ 
++        # RenPy-Vita (0004): the CPU path could not run; upstream's path
++        # uploads the surface as it is, so it must have the texture's size.
++        if self.properties.get("renpyvita_half") and self.surface.get_size() != (self.width, self.height):
++            self.surface = renpy.display.pgrender.transform_scale(self.surface, (self.width, self.height))
++
+         draw = self.loader.draw
+ 
+         s = PySurface_AsSurface(self.surface)
+@@ -579,15 +611,29 @@
+         cdef unsigned char *buf
+         cdef int w = self.width
+         cdef int h = self.height
++        cdef int sw, sh
++        cdef double t0, t1, t2
+ 
++        t0 = _vita_time.perf_counter()
+         s = PySurface_AsSurface(self.surface)
+ 
+         buf = <unsigned char *> malloc(<size_t> w * <size_t> h * 4)
+         if buf == NULL:
+             return False
+ 
+-        with nogil:
+-            _vita_premultiply(buf, <unsigned char *> s.pixels, w, h, s.pitch)
++        sw = s.w
++        sh = s.h
++
++        if self.properties.get("renpyvita_half") and (sw != w or sh != h):
++            # RenPy-Vita (0004): half size, from 2x2 blocks.
++            with nogil:
++                renpyvita_premultiply_half(buf, <unsigned char *> s.pixels, sw, sh, s.pitch, w, h)
++            _vita_upload_stats[3] += 1
++        else:
++            with nogil:
++                _vita_premultiply(buf, <unsigned char *> s.pixels, w, h, s.pitch)
++
++        t1 = _vita_time.perf_counter()
+ 
+         glGenTextures(1, &premultiplied)
+         glActiveTexture(GL_TEXTURE0)
+@@ -597,6 +643,11 @@
+         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, buf)
+         free(buf)
+ 
++        t2 = _vita_time.perf_counter()
++        _vita_upload_stats[0] += 1
++        _vita_upload_stats[1] += t1 - t0
++        _vita_upload_stats[2] += t2 - t1
++
+         self.mipmap_texture(premultiplied, w, h, self.properties)
+ 
+         self.number = premultiplied

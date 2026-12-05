@@ -1,0 +1,28 @@
+--- a/renpy/module/renpysound_core.c
++++ b/renpy/module/renpysound_core.c
+@@ -591,8 +591,17 @@
+     }
+ 
+     if (c >= num_channels) {
++        /* RenPy-Vita (native patch 0006): grow the array with the audio
++         * callback locked out. The callback walks channels[] on SDL's audio
++         * thread and keeps a pointer into it while it mixes a channel, so
++         * a realloc that moved the array left it writing into freed memory
++         * and then mixing a channel whose `playing` held a float (device
++         * crash, TEST_REPORT 7ch). Ren'Py adds channels during play: one
++         * per overlapping sound ("audio 0", "audio 1", ...) and per movie. */
++        LOCK_AUDIO();
+         struct Channel *extended_channels = realloc(channels, sizeof(struct Channel) * (c + 1));
+         if (extended_channels == NULL) {
++            UNLOCK_AUDIO();
+             error(RPS_ERROR);
+             error_msg = "Unable to allocate additional channels.";
+             return -1;
+@@ -613,6 +622,7 @@
+         }
+ 
+         num_channels = c + 1;
++        UNLOCK_AUDIO();
+     }
+ 
+     return 0;

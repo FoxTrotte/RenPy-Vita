@@ -1,0 +1,32 @@
+--- a/renpy/module/libhydrogen/impl/random.h
++++ b/renpy/module/libhydrogen/impl/random.h
+@@ -15,6 +15,8 @@
+ # include "random/nrf52832.h"
+ #elif defined(_WIN32)
+ # include "random/windows.h"
++#elif defined(__vita__)
++# include "random/vita.h"
+ #elif defined(__wasi__)
+ # include "random/wasi.h"
+ #elif defined(__linux__) && defined(__KERNEL__)
+--- a/renpy/module/libhydrogen/impl/random/vita.h
++++ b/renpy/module/libhydrogen/impl/random/vita.h
+@@ -0,0 +1,18 @@
++/* RenPy-Vita: PlayStation Vita entropy source for libhydrogen.
++ * sceKernelGetRandomNumber returns kernel CSPRNG output; it accepts at
++ * most 64 bytes per call, so the state is filled in chunks. */
++#include <psp2/kernel/rng.h>
++
++static int
++hydro_random_init(void)
++{
++    size_t off = 0;
++    while (off < sizeof hydro_random_context.state) {
++        size_t n = sizeof hydro_random_context.state - off;
++        if (n > 64) n = 64;
++        if (sceKernelGetRandomNumber(hydro_random_context.state + off, n) < 0) return -1;
++        off += n;
++    }
++    hydro_random_context.counter = ~LOAD64_LE(hydro_random_context.state);
++    return 0;
++}

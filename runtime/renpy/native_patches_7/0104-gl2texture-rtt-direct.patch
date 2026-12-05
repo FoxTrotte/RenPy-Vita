@@ -1,0 +1,153 @@
+RenPy-Vita (D-068, TEST_REPORT 7ct, 7cu): render-to-texture into the texture itself.
+
+GL2's from_render draws into the shared renderbuffer framebuffer and copies
+the result with glCopyTexImage2D; VitaGL serves that copy by reading the
+pixels back after waiting for the GPU (TEST_REPORT 7br: ~250 ms per 1080p).
+Lake of Voices renders its character portraits into textures every frame:
+3 frames per second on the device. With RENPY_VITA_RTT_DIRECT=1 (set by the
+RenPy-Vita launcher) the new texture is attached to a framebuffer and drawn
+into directly:
+- without mipmaps (VitaGL would build them ahead of the queued draws);
+- one framebuffer per texture size, the last four sizes (VitaGL rebuilds a
+  framebuffer's depth buffer and render target when the size changes);
+- only when VitaGL has the texture, its depth buffer and 8 MiB free, and
+  only when the texture really got memory (renpyvita_gl_storage.h): VitaGL
+  reports neither failure, and drawing into a texture without memory
+  powered the Vita off (7cu). Otherwise the copy path, as upstream;
+- never inside another direct render to texture (copy path).
+
+--- a/renpy/renpy/gl2/gl2texture.pyx
++++ b/renpy/renpy/gl2/gl2texture.pyx
+@@ -51,6 +51,60 @@
+ import os as _vita_os
+ _VITA_CPU_PREMULTIPLY = _vita_os.environ.get("RENPY_VITA_CPU_PREMULTIPLY", "0") == "1"
+ 
++# RenPy-Vita (native patch 0104, D-068, TEST_REPORT 7ct): render-to-texture
++# draws straight into the texture, attached to a framebuffer of its own,
++# instead of into the shared renderbuffer followed by glCopyTexImage2D, which
++# VitaGL serves by reading the pixels back after waiting for the GPU (7br).
++# Lake of Voices redraws its portraits into textures every frame: 3 fps.
++# One framebuffer per texture size, the last few sizes: VitaGL gives each
++# framebuffer a depth buffer and a render target for its colour size, and
++# rebuilds both when an attachment of another size arrives (portraits of two
++# sizes would do so every frame). The last texture stays attached.
++# Set by the RenPy-Vita launcher (RENPY_VITA_RTT_DIRECT=1).
++_VITA_RTT_DIRECT = _vita_os.environ.get("RENPY_VITA_RTT_DIRECT", "0") == "1"
++_VITA_RTT_SIZES = 4
++_vita_rtt_fbos = { }        # (tw, th) -> framebuffer
++_vita_rtt_order = [ ]       # sizes, least recently used first
++
++cdef extern from "renpyvita_gl_storage.h":
++    # Whether the bound texture got memory: the pinned VitaGL sets no error
++    # when it cannot allocate one, and drawing into a texture without memory
++    # powered the Vita off (TEST_REPORT 7cu).
++    int renpyvita_bound_texture_has_storage()
++    # VitaGL's free memory (video and RAM pools), for the margin below.
++    double renpyvita_gpu_free_bytes()
++
++# The direct path also needs a depth buffer and a render target, which
++# VitaGL allocates when the scene starts and cannot report failing: it is
++# taken only with this much free beyond the texture and its depth buffer.
++_VITA_RTT_MARGIN = 8 * 1024 * 1024
++
++# Render-to-textures that used the copy path for want of memory.
++_vita_rtt_fallbacks = [ 0 ]
++
++cdef GLuint _vita_rtt_framebuffer(int tw, int th):
++    """
++    RenPy-Vita (0104): the framebuffer for textures of this size.
++    """
++
++    cdef GLuint fbo
++    key = (tw, th)
++
++    if key in _vita_rtt_fbos:
++        _vita_rtt_order.remove(key)
++        _vita_rtt_order.append(key)
++        return _vita_rtt_fbos[key]
++
++    if len(_vita_rtt_order) >= _VITA_RTT_SIZES:
++        old = _vita_rtt_order.pop(0)
++        fbo = _vita_rtt_fbos.pop(old)
++        glDeleteFramebuffers(1, &fbo)
++
++    glGenFramebuffers(1, &fbo)
++    _vita_rtt_fbos[key] = fbo
++    _vita_rtt_order.append(key)
++    return fbo
++
+ # RenPy-Vita (native patch 0004, D-063, TEST_REPORT 7ce): a texture whose
+ # properties hold "renpyvita_half" (asked by the image cache in games drawn
+ # at twice the screen's resolution or more) is half the surface's size in
+@@ -415,6 +469,14 @@
+             "pixel_perfect" : properties.get("pixel_perfect", False),
+             }
+ 
++        if _VITA_RTT_DIRECT:
++            # RenPy-Vita (0104): no mipmaps. VitaGL builds them by
++            # reallocating the texture and downscaling it on the CPU or with
++            # an unsynchronised transfer, ahead of the queued draws into it.
++            self.properties["mipmap"] = False
++            properties = dict(properties)
++            properties["mipmap"] = False
++
+         cw, ch = size = what.get_size()
+ 
+         loader = self.loader
+@@ -454,8 +516,17 @@
+ 
+         glGenTextures(1, &premultiplied)
+ 
++        # RenPy-Vita (0104): draw into the texture itself when there is
++        # memory to spare and no direct render to texture is in progress
++        # (they are prepared before the screen is drawn, so none should be).
++        previous_fbo = draw.current_fbo
++        direct = _VITA_RTT_DIRECT and previous_fbo not in _vita_rtt_fbos.values()
++        if direct and renpyvita_gpu_free_bytes() < 2.0 * tw * th * 4 + _VITA_RTT_MARGIN:
++            direct = False
++
+         # Bind the framebuffer.
+-        draw.change_fbo(draw.fbo)
++        if not direct:
++            draw.change_fbo(draw.fbo)
+ 
+         # Project the child from virtual space to the screen space.
+         cdef Matrix transform
+@@ -463,6 +534,21 @@
+ 
+         self.allocate_texture(premultiplied, tw, th, properties)
+ 
++        # The texture is the framebuffer's colour, when it got memory
++        # (allocate_texture leaves it bound).
++        if direct and not renpyvita_bound_texture_has_storage():
++            direct = False
++            draw.change_fbo(draw.fbo)
++
++        if _VITA_RTT_DIRECT and not direct:
++            _vita_rtt_fallbacks[0] += 1
++            if _vita_rtt_fallbacks[0] in (1, 10, 100, 1000, 10000):
++                renpy.display.log.write("RenPy-Vita: render to texture %dx%d by copy (low video memory or nested); %d so far", tw, th, _vita_rtt_fallbacks[0])
++
++        if direct:
++            draw.change_fbo(_vita_rtt_framebuffer(tw, th))
++            glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, premultiplied, 0)
++
+         # Set up the viewport.
+         glViewport(0, 0, tw, th)
+ 
+@@ -477,8 +563,13 @@
+         context = renpy.gl2.gl2draw.GL2DrawingContext(draw, tw, th)
+         context.draw(what, transform)
+ 
+-        glBindTexture(GL_TEXTURE_2D, premultiplied)
+-        glCopyTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 0, 0, tw, th, 0)
++        if not direct:
++            glBindTexture(GL_TEXTURE_2D, premultiplied)
++            glCopyTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 0, 0, tw, th, 0)
++        else:
++            # Back to the framebuffer bound before, so the texture is
++            # sampled from outside its own framebuffer.
++            draw.change_fbo(previous_fbo)
+ 
+         self.mipmap_texture(premultiplied, tw, th, properties)
+ 

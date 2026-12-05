@@ -1,0 +1,34 @@
+boot_stacks: every 5.0 s while ux0:data/RenPy-Vita/games/ZATO runs
+
+==== snapshot 1 at +5.0 s ====
+-- thread preloader (-0x7c7d2838)
+  File "app0:/python27.zip/threading.py", line 774, in __bootstrap
+  File "app0:/python27.zip/threading.py", line 801, in __bootstrap_inner
+  File "app0:/python27.zip/threading.py", line 754, in run
+  File "app0:/renpy7.zip/renpy/display/im.py", line 511, in preload_thread_main
+  File "app0:/python27.zip/threading.py", line 340, in wait
+-- thread renpy-vita-freeze-watch (-0x7d2250a8)
+  File "app0:/python27.zip/threading.py", line 774, in __bootstrap
+  File "app0:/python27.zip/threading.py", line 801, in __bootstrap_inner
+  File "app0:/python27.zip/threading.py", line 754, in run
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (-0x7d090768)
+  File "app0:/renpy7_check.py", line 126, in run_game
+    return _launch_game(game_base)
+  File "app0:/renpy7_check.py", line 93, in _launch_game
+    booted = launcher["boot_game"](RENPY7_BASE, game, DATA, fixture=fixture_src is not None)
+  File "app0:/vita_launcher.py", line 5495, in boot_game
+    stop_watchdog()
+  File "app0:/r7/renpy.py", line 300, in main
+    renpy.bootstrap.bootstrap(renpy_base)
+  File "app0:/renpy7.zip/renpy/bootstrap.py", line 423, in bootstrap
+  File "app0:/renpy7.zip/renpy/error.py", line 253, in report_exception
+  File "app0:/renpy7.zip/renpy/log.py", line 279, in write
+  File "app0:/vita_launcher.py", line 5222, in log_write
+    return rv
+  File "app0:/renpy7.zip/renpy/log.py", line 185, in write
+  File "app0:/renpy7.zip/renpy/log.py", line 154, in open
+  File "app0:/vita_launcher.py", line 5222, in log_write
+    return rv
+  File "app0:/renpy7.zip/renpy/log.py", line 185, in write

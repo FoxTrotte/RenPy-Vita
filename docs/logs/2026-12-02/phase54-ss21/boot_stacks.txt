@@ -1,0 +1,2205 @@
+boot_stacks: every 5.0 s while ux0:data/RenPy-Vita/games/summertimesaga-21.0.0-wip.8194-pc runs
+(snapshots before 251 dropped: file passed 1048576 bytes)
+
+==== snapshot 251 at +1276.3 s ====
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "<string>", line 695, in run_game
+  File "<string>", line 653, in _launch_game
+  File "app0:/vita_launcher.py", line 5273, in boot_game
+    module.main()
+  File "app0:/renpy.py", line 300, in main
+    renpy.bootstrap.bootstrap(renpy_base)
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 2251, in execute
+    self.call("execute")
+  File "app0:/renpy.zip/renpy/ast.py", line 2205, in call
+    return renpy.statements.call(method, parsed, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/statements.py", line 381, in call
+    return method(parsed, *args, **kwargs)
+  File "renpy/common/000statements.rpy", line 698, in execute_call_screen
+    store._return = renpy.call_screen(name, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/exports/statementexports.py", line 341, in call_screen
+    rv = renpy.ui.interact(mouse="screen", type="screen", roll_forward=roll_forward)
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+  File "app0:/renpy.zip/renpy/display/core.py", line 3019, in interact_core
+    ev = self.event_wait()
+  File "app0:/renpy.zip/renpy/display/core.py", line 1644, in event_wait
+    ev = pygame.event.wait()
+
+==== snapshot 252 at +1281.4 s ====
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "<string>", line 695, in run_game
+  File "<string>", line 653, in _launch_game
+  File "app0:/vita_launcher.py", line 5273, in boot_game
+    module.main()
+  File "app0:/renpy.py", line 300, in main
+    renpy.bootstrap.bootstrap(renpy_base)
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 2251, in execute
+    self.call("execute")
+  File "app0:/renpy.zip/renpy/ast.py", line 2205, in call
+    return renpy.statements.call(method, parsed, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/statements.py", line 381, in call
+    return method(parsed, *args, **kwargs)
+  File "renpy/common/000statements.rpy", line 698, in execute_call_screen
+    store._return = renpy.call_screen(name, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/exports/statementexports.py", line 341, in call_screen
+    rv = renpy.ui.interact(mouse="screen", type="screen", roll_forward=roll_forward)
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+  File "app0:/renpy.zip/renpy/display/core.py", line 3019, in interact_core
+    ev = self.event_wait()
+  File "app0:/renpy.zip/renpy/display/core.py", line 1644, in event_wait
+    ev = pygame.event.wait()
+
+==== snapshot 253 at +1286.4 s ====
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "<string>", line 695, in run_game
+  File "<string>", line 653, in _launch_game
+  File "app0:/vita_launcher.py", line 5273, in boot_game
+    module.main()
+  File "app0:/renpy.py", line 300, in main
+    renpy.bootstrap.bootstrap(renpy_base)
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 2251, in execute
+    self.call("execute")
+  File "app0:/renpy.zip/renpy/ast.py", line 2205, in call
+    return renpy.statements.call(method, parsed, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/statements.py", line 381, in call
+    return method(parsed, *args, **kwargs)
+  File "renpy/common/000statements.rpy", line 698, in execute_call_screen
+    store._return = renpy.call_screen(name, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/exports/statementexports.py", line 341, in call_screen
+    rv = renpy.ui.interact(mouse="screen", type="screen", roll_forward=roll_forward)
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+  File "app0:/renpy.zip/renpy/display/core.py", line 2842, in interact_core
+    self.draw_screen(root_widget, fullscreen_video, (not fullscreen_video) or video_frame_drawn)
+  File "app0:/renpy.zip/renpy/display/core.py", line 1286, in draw_screen
+    renpy.display.draw.draw_screen(surftree)
+
+==== snapshot 254 at +1291.4 s ====
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "<string>", line 695, in run_game
+  File "<string>", line 653, in _launch_game
+  File "app0:/vita_launcher.py", line 5273, in boot_game
+    module.main()
+  File "app0:/renpy.py", line 300, in main
+    renpy.bootstrap.bootstrap(renpy_base)
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 2251, in execute
+    self.call("execute")
+  File "app0:/renpy.zip/renpy/ast.py", line 2205, in call
+    return renpy.statements.call(method, parsed, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/statements.py", line 381, in call
+    return method(parsed, *args, **kwargs)
+  File "renpy/common/000statements.rpy", line 698, in execute_call_screen
+    store._return = renpy.call_screen(name, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/exports/statementexports.py", line 341, in call_screen
+    rv = renpy.ui.interact(mouse="screen", type="screen", roll_forward=roll_forward)
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+  File "app0:/renpy.zip/renpy/display/core.py", line 3019, in interact_core
+    ev = self.event_wait()
+  File "app0:/renpy.zip/renpy/display/core.py", line 1644, in event_wait
+    ev = pygame.event.wait()
+
+==== snapshot 255 at +1296.5 s ====
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "<string>", line 695, in run_game
+  File "<string>", line 653, in _launch_game
+  File "app0:/vita_launcher.py", line 5273, in boot_game
+    module.main()
+  File "app0:/renpy.py", line 300, in main
+    renpy.bootstrap.bootstrap(renpy_base)
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 2251, in execute
+    self.call("execute")
+  File "app0:/renpy.zip/renpy/ast.py", line 2205, in call
+    return renpy.statements.call(method, parsed, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/statements.py", line 381, in call
+    return method(parsed, *args, **kwargs)
+  File "renpy/common/000statements.rpy", line 698, in execute_call_screen
+    store._return = renpy.call_screen(name, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/exports/statementexports.py", line 341, in call_screen
+    rv = renpy.ui.interact(mouse="screen", type="screen", roll_forward=roll_forward)
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+  File "app0:/renpy.zip/renpy/display/core.py", line 3019, in interact_core
+    ev = self.event_wait()
+  File "app0:/renpy.zip/renpy/display/core.py", line 1644, in event_wait
+    ev = pygame.event.wait()
+
+==== snapshot 256 at +1301.5 s ====
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "<string>", line 695, in run_game
+  File "<string>", line 653, in _launch_game
+  File "app0:/vita_launcher.py", line 5273, in boot_game
+    module.main()
+  File "app0:/renpy.py", line 300, in main
+    renpy.bootstrap.bootstrap(renpy_base)
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 2251, in execute
+    self.call("execute")
+  File "app0:/renpy.zip/renpy/ast.py", line 2205, in call
+    return renpy.statements.call(method, parsed, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/statements.py", line 381, in call
+    return method(parsed, *args, **kwargs)
+  File "renpy/common/000statements.rpy", line 698, in execute_call_screen
+    store._return = renpy.call_screen(name, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/exports/statementexports.py", line 341, in call_screen
+    rv = renpy.ui.interact(mouse="screen", type="screen", roll_forward=roll_forward)
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+  File "app0:/renpy.zip/renpy/display/core.py", line 2842, in interact_core
+    self.draw_screen(root_widget, fullscreen_video, (not fullscreen_video) or video_frame_drawn)
+  File "app0:/renpy.zip/renpy/display/core.py", line 1286, in draw_screen
+    renpy.display.draw.draw_screen(surftree)
+
+==== snapshot 257 at +1306.6 s ====
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "app0:/renpy.zip/renpy/display/screen.py", line 503, in visit_all
+    callback(self)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2709, in <lambda>
+    root_widget.visit_all(lambda d: d.per_interact())
+  File "app0:/renpy.zip/renpy/display/screen.py", line 514, in per_interact
+    self.update()
+  File "app0:/renpy.zip/renpy/display/screen.py", line 715, in update
+    self.screen.function(**self.scope)
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 2703, in __call__
+    self.execute(context)
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 2639, in execute
+    SLBlock.execute(self.const_ast, context)  # type: ignore
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 505, in execute
+    i.execute(context)
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 1451, in execute
+    i.execute(context)
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 2137, in execute
+    ast.execute(ctx)
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 2639, in execute
+    SLBlock.execute(self.const_ast, context)  # type: ignore
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 505, in execute
+    i.execute(context)
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 1451, in execute
+    i.execute(context)
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 2137, in execute
+    ast.execute(ctx)
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 2639, in execute
+    SLBlock.execute(self.const_ast, context)  # type: ignore
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 505, in execute
+    i.execute(context)
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 1112, in execute
+    i.execute(ctx)
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 1112, in execute
+    i.execute(ctx)
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 2144, in execute
+    if self.variable:
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 2639, in execute
+    SLBlock.execute(self.const_ast, context)  # type: ignore
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 503, in execute
+    for i in self.children:
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 1289, in execute
+    context.children.append(d)
+  File "app0:/renpy.zip/renpy/display/transform.py", line 906, in take_execution_state
+    self.child.take_execution_state(t.child)
+  File "app0:/renpy.zip/renpy/atl.py", line 489, in take_execution_state
+    if self.child is renpy.display.motion.null:
+  File "app0:/renpy.zip/renpy/atl.py", line 670, in compile
+    return block
+  File "app0:/renpy.zip/renpy/atl.py", line 849, in compile
+    return Block(self.loc, statements)
+  File "app0:/renpy.zip/renpy/atl.py", line 1867, in compile
+    return On(self.loc, handlers)
+  File "app0:/renpy.zip/renpy/atl.py", line 849, in compile
+    return Block(self.loc, statements)
+  File "app0:/renpy.zip/renpy/atl.py", line 1227, in compile
+    return Interpolation(self.loc, warper, duration, properties, self.revolution, circles, splines)
+  File "app0:/renpy.zip/renpy/atl.py", line 1382, in __init__
+    self.circles = circles
+  File "app0:/renpy.zip/renpy/atl.py", line 783, in __init__
+    self.loc = loc
+
+==== snapshot 258 at +1311.7 s ====
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "<string>", line 695, in run_game
+  File "<string>", line 653, in _launch_game
+  File "app0:/vita_launcher.py", line 5273, in boot_game
+    module.main()
+  File "app0:/renpy.py", line 300, in main
+    renpy.bootstrap.bootstrap(renpy_base)
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 2251, in execute
+    self.call("execute")
+  File "app0:/renpy.zip/renpy/ast.py", line 2205, in call
+    return renpy.statements.call(method, parsed, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/statements.py", line 381, in call
+    return method(parsed, *args, **kwargs)
+  File "renpy/common/000statements.rpy", line 698, in execute_call_screen
+    store._return = renpy.call_screen(name, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/exports/statementexports.py", line 341, in call_screen
+    rv = renpy.ui.interact(mouse="screen", type="screen", roll_forward=roll_forward)
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+  File "app0:/renpy.zip/renpy/display/core.py", line 2842, in interact_core
+    self.draw_screen(root_widget, fullscreen_video, (not fullscreen_video) or video_frame_drawn)
+  File "app0:/renpy.zip/renpy/display/core.py", line 1279, in draw_screen
+    surftree = renpy.display.render.render_screen(
+  File "app0:/vita_launcher.py", line 4501, in screen_clip_render_screen
+    rv = _SCREEN_CLIP["orig"](root, width, height)
+  File "app0:/renpy.zip/renpy/display/layout.py", line 896, in render
+    surf = render(child, width, height, cst, cat)
+  File "app0:/renpy.zip/renpy/display/transition.py", line 375, in render
+    top = render(self.new_widget, width, height, st, at)
+  File "app0:/renpy.zip/renpy/display/layout.py", line 947, in render
+    return rv
+  File "app0:/renpy.zip/renpy/display/layout.py", line 947, in render
+    return rv
+  File "app0:/renpy.zip/renpy/display/screen.py", line 784, in render
+    return rv
+  File "app0:/renpy.zip/renpy/display/layout.py", line 947, in render
+    return rv
+  File "app0:/renpy.zip/renpy/display/layout.py", line 1507, in render
+    return rv
+  File "app0:/renpy.zip/renpy/display/layout.py", line 947, in render
+    return rv
+  File "app0:/renpy.zip/renpy/display/displayable.py", line 541, in place
+    return pos
+  File "app0:/renpy.zip/renpy/display/displayable.py", line 440, in get_placement
+    return self.style.get_placement()
+
+==== snapshot 259 at +1316.8 s ====
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "<string>", line 695, in run_game
+  File "<string>", line 653, in _launch_game
+  File "app0:/vita_launcher.py", line 5273, in boot_game
+    module.main()
+  File "app0:/renpy.py", line 300, in main
+    renpy.bootstrap.bootstrap(renpy_base)
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 2251, in execute
+    self.call("execute")
+  File "app0:/renpy.zip/renpy/ast.py", line 2205, in call
+    return renpy.statements.call(method, parsed, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/statements.py", line 381, in call
+    return method(parsed, *args, **kwargs)
+  File "renpy/common/000statements.rpy", line 698, in execute_call_screen
+    store._return = renpy.call_screen(name, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/exports/statementexports.py", line 341, in call_screen
+    rv = renpy.ui.interact(mouse="screen", type="screen", roll_forward=roll_forward)
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+  File "app0:/renpy.zip/renpy/display/core.py", line 3019, in interact_core
+    ev = self.event_wait()
+  File "app0:/renpy.zip/renpy/display/core.py", line 1304, in draw_screen
+    if self.first_frame:
+
+==== snapshot 260 at +1321.8 s ====
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "<string>", line 695, in run_game
+  File "<string>", line 653, in _launch_game
+  File "app0:/vita_launcher.py", line 5273, in boot_game
+    module.main()
+  File "app0:/renpy.py", line 300, in main
+    renpy.bootstrap.bootstrap(renpy_base)
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 2935, in execute
+    Say.execute(self)
+  File "app0:/renpy.zip/renpy/ast.py", line 994, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/exports/sayexports.py", line 129, in say
+    who(what, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/character.py", line 1565, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+  File "app0:/renpy.zip/renpy/character.py", line 1220, in do_display
+    display_say(who, what, self.do_show, **display_args)
+  File "app0:/renpy.zip/renpy/character.py", line 902, in display_say
+    rv = renpy.ui.interact(mouse="say", type=type, roll_forward=roll_forward)
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+  File "app0:/renpy.zip/renpy/display/core.py", line 2842, in interact_core
+    self.draw_screen(root_widget, fullscreen_video, (not fullscreen_video) or video_frame_drawn)
+  File "app0:/renpy.zip/renpy/display/core.py", line 1286, in draw_screen
+    renpy.display.draw.draw_screen(surftree)
+
+==== snapshot 261 at +1326.9 s ====
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "<string>", line 695, in run_game
+  File "<string>", line 653, in _launch_game
+  File "app0:/vita_launcher.py", line 5273, in boot_game
+    module.main()
+  File "app0:/renpy.py", line 300, in main
+    renpy.bootstrap.bootstrap(renpy_base)
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 2935, in execute
+    Say.execute(self)
+  File "app0:/renpy.zip/renpy/ast.py", line 994, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/exports/sayexports.py", line 129, in say
+    who(what, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/character.py", line 1565, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+  File "app0:/renpy.zip/renpy/character.py", line 1220, in do_display
+    display_say(who, what, self.do_show, **display_args)
+  File "app0:/renpy.zip/renpy/character.py", line 902, in display_say
+    rv = renpy.ui.interact(mouse="say", type=type, roll_forward=roll_forward)
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+  File "app0:/renpy.zip/renpy/display/core.py", line 3019, in interact_core
+    ev = self.event_wait()
+  File "app0:/renpy.zip/renpy/display/core.py", line 1304, in draw_screen
+    if self.first_frame:
+
+==== snapshot 262 at +1331.9 s ====
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 2935, in execute
+    Say.execute(self)
+  File "app0:/renpy.zip/renpy/ast.py", line 994, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/exports/sayexports.py", line 129, in say
+    who(what, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/character.py", line 1565, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+  File "app0:/renpy.zip/renpy/character.py", line 1220, in do_display
+    display_say(who, what, self.do_show, **display_args)
+  File "app0:/renpy.zip/renpy/character.py", line 902, in display_say
+    rv = renpy.ui.interact(mouse="say", type=type, roll_forward=roll_forward)
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+  File "app0:/renpy.zip/renpy/display/core.py", line 2709, in interact_core
+    root_widget.visit_all(lambda d: d.per_interact())
+  File "app0:/renpy.zip/renpy/display/displayable.py", line 460, in visit_all
+    d.visit_all(callback, seen)
+  File "app0:/renpy.zip/renpy/display/displayable.py", line 460, in visit_all
+    d.visit_all(callback, seen)
+  File "app0:/renpy.zip/renpy/display/displayable.py", line 460, in visit_all
+    d.visit_all(callback, seen)
+  File "app0:/renpy.zip/renpy/display/screen.py", line 508, in visit_all
+    self.child.visit_all(callback, seen=None)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2709, in <lambda>
+    root_widget.visit_all(lambda d: d.per_interact())
+  File "app0:/renpy.zip/renpy/display/screen.py", line 514, in per_interact
+    self.update()
+  File "app0:/renpy.zip/renpy/display/screen.py", line 760, in update
+    return self.widgets
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 2709, in __call__
+    current_screen.use_cache = context.new_use_cache
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 2639, in execute
+    SLBlock.execute(self.const_ast, context)  # type: ignore
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 503, in execute
+    for i in self.children:
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 1289, in execute
+    context.children.append(d)
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 1289, in execute
+    context.children.append(d)
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 1289, in execute
+    context.children.append(d)
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 544, in keywords
+    if style_prefix is not NotGiven:
+  File "app0:/renpy.zip/renpy/python.py", line 1308, in py_eval
+    return py_eval_bytecode(code, globals, locals)
+  File "app0:/renpy.zip/renpy/python.py", line 1301, in py_eval_bytecode
+    return eval(bytecode, globals, locals)
+
+==== snapshot 263 at +1337.0 s ====
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "<string>", line 695, in run_game
+  File "<string>", line 653, in _launch_game
+  File "app0:/vita_launcher.py", line 5273, in boot_game
+    module.main()
+  File "app0:/renpy.py", line 300, in main
+    renpy.bootstrap.bootstrap(renpy_base)
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 2251, in execute
+    self.call("execute")
+  File "app0:/renpy.zip/renpy/ast.py", line 2205, in call
+    return renpy.statements.call(method, parsed, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/statements.py", line 381, in call
+    return method(parsed, *args, **kwargs)
+  File "renpy/common/000statements.rpy", line 698, in execute_call_screen
+    store._return = renpy.call_screen(name, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/exports/statementexports.py", line 341, in call_screen
+    rv = renpy.ui.interact(mouse="screen", type="screen", roll_forward=roll_forward)
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+  File "app0:/renpy.zip/renpy/display/core.py", line 3019, in interact_core
+    ev = self.event_wait()
+  File "app0:/renpy.zip/renpy/display/core.py", line 1644, in event_wait
+    ev = pygame.event.wait()
+
+==== snapshot 264 at +1342.0 s ====
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "<string>", line 695, in run_game
+  File "<string>", line 653, in _launch_game
+  File "app0:/vita_launcher.py", line 5273, in boot_game
+    module.main()
+  File "app0:/renpy.py", line 300, in main
+    renpy.bootstrap.bootstrap(renpy_base)
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 2935, in execute
+    Say.execute(self)
+  File "app0:/renpy.zip/renpy/ast.py", line 994, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/exports/sayexports.py", line 129, in say
+    who(what, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/character.py", line 1565, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+  File "app0:/renpy.zip/renpy/character.py", line 1220, in do_display
+    display_say(who, what, self.do_show, **display_args)
+  File "app0:/renpy.zip/renpy/character.py", line 902, in display_say
+    rv = renpy.ui.interact(mouse="say", type=type, roll_forward=roll_forward)
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+  File "app0:/renpy.zip/renpy/display/core.py", line 2842, in interact_core
+    self.draw_screen(root_widget, fullscreen_video, (not fullscreen_video) or video_frame_drawn)
+  File "app0:/renpy.zip/renpy/display/core.py", line 1286, in draw_screen
+    renpy.display.draw.draw_screen(surftree)
+
+==== snapshot 265 at +1347.1 s ====
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "<string>", line 695, in run_game
+  File "<string>", line 653, in _launch_game
+  File "app0:/vita_launcher.py", line 5273, in boot_game
+    module.main()
+  File "app0:/renpy.py", line 300, in main
+    renpy.bootstrap.bootstrap(renpy_base)
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 2935, in execute
+    Say.execute(self)
+  File "app0:/renpy.zip/renpy/ast.py", line 994, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/exports/sayexports.py", line 129, in say
+    who(what, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/character.py", line 1565, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+  File "app0:/renpy.zip/renpy/character.py", line 1220, in do_display
+    display_say(who, what, self.do_show, **display_args)
+  File "app0:/renpy.zip/renpy/character.py", line 902, in display_say
+    rv = renpy.ui.interact(mouse="say", type=type, roll_forward=roll_forward)
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+  File "app0:/renpy.zip/renpy/display/core.py", line 2842, in interact_core
+    self.draw_screen(root_widget, fullscreen_video, (not fullscreen_video) or video_frame_drawn)
+  File "app0:/renpy.zip/renpy/display/core.py", line 1286, in draw_screen
+    renpy.display.draw.draw_screen(surftree)
+
+==== snapshot 266 at +1352.1 s ====
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "<string>", line 695, in run_game
+  File "<string>", line 653, in _launch_game
+  File "app0:/vita_launcher.py", line 5273, in boot_game
+    module.main()
+  File "app0:/renpy.py", line 300, in main
+    renpy.bootstrap.bootstrap(renpy_base)
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 2935, in execute
+    Say.execute(self)
+  File "app0:/renpy.zip/renpy/ast.py", line 994, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/exports/sayexports.py", line 129, in say
+    who(what, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/character.py", line 1565, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+  File "app0:/renpy.zip/renpy/character.py", line 1220, in do_display
+    display_say(who, what, self.do_show, **display_args)
+  File "app0:/renpy.zip/renpy/character.py", line 902, in display_say
+    rv = renpy.ui.interact(mouse="say", type=type, roll_forward=roll_forward)
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+  File "app0:/renpy.zip/renpy/display/core.py", line 3263, in interact_core
+    rv = root_widget.event(ev, x, y, 0)
+  File "app0:/renpy.zip/renpy/display/core.py", line 1304, in draw_screen
+    if self.first_frame:
+  File "app0:/renpy.zip/renpy/gl2/gl2shadercache.py", line 315, in get
+    return rv
+
+==== snapshot 267 at +1357.2 s ====
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "<string>", line 695, in run_game
+  File "<string>", line 653, in _launch_game
+  File "app0:/vita_launcher.py", line 5273, in boot_game
+    module.main()
+  File "app0:/renpy.py", line 300, in main
+    renpy.bootstrap.bootstrap(renpy_base)
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 2251, in execute
+    self.call("execute")
+  File "app0:/renpy.zip/renpy/ast.py", line 2205, in call
+    return renpy.statements.call(method, parsed, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/statements.py", line 381, in call
+    return method(parsed, *args, **kwargs)
+  File "renpy/common/000statements.rpy", line 488, in execute_pause
+    renpy.pause()
+  File "app0:/renpy.zip/renpy/exports/statementexports.py", line 191, in pause
+    rv = renpy.ui.interact(mouse="pause", type="pause", roll_forward=roll_forward, pause=delay, pause_modal=modal)
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+  File "app0:/renpy.zip/renpy/display/core.py", line 2842, in interact_core
+    self.draw_screen(root_widget, fullscreen_video, (not fullscreen_video) or video_frame_drawn)
+  File "app0:/renpy.zip/renpy/display/core.py", line 1304, in draw_screen
+    if self.first_frame:
+
+==== snapshot 268 at +1362.3 s ====
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "<string>", line 695, in run_game
+  File "<string>", line 653, in _launch_game
+  File "app0:/vita_launcher.py", line 5273, in boot_game
+    module.main()
+  File "app0:/renpy.py", line 300, in main
+    renpy.bootstrap.bootstrap(renpy_base)
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 2935, in execute
+    Say.execute(self)
+  File "app0:/renpy.zip/renpy/ast.py", line 994, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/exports/sayexports.py", line 129, in say
+    who(what, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/character.py", line 1565, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+  File "app0:/renpy.zip/renpy/character.py", line 1220, in do_display
+    display_say(who, what, self.do_show, **display_args)
+  File "app0:/renpy.zip/renpy/character.py", line 902, in display_say
+    rv = renpy.ui.interact(mouse="say", type=type, roll_forward=roll_forward)
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+  File "app0:/renpy.zip/renpy/display/core.py", line 2937, in interact_core
+    if renpy.display.render.check_redraws():
+  File "app0:/renpy.zip/renpy/display/core.py", line 1304, in draw_screen
+    if self.first_frame:
+  File "app0:/renpy.zip/renpy/color.py", line 206, in __new__
+    return super().__new__(cls, (r, g, b, a))
+
+==== snapshot 269 at +1367.3 s ====
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "<string>", line 695, in run_game
+  File "<string>", line 653, in _launch_game
+  File "app0:/vita_launcher.py", line 5273, in boot_game
+    module.main()
+  File "app0:/renpy.py", line 300, in main
+    renpy.bootstrap.bootstrap(renpy_base)
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 2251, in execute
+    self.call("execute")
+  File "app0:/renpy.zip/renpy/ast.py", line 2205, in call
+    return renpy.statements.call(method, parsed, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/statements.py", line 381, in call
+    return method(parsed, *args, **kwargs)
+  File "renpy/common/000statements.rpy", line 698, in execute_call_screen
+    store._return = renpy.call_screen(name, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/exports/statementexports.py", line 341, in call_screen
+    rv = renpy.ui.interact(mouse="screen", type="screen", roll_forward=roll_forward)
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+  File "app0:/renpy.zip/renpy/display/core.py", line 3019, in interact_core
+    ev = self.event_wait()
+  File "app0:/renpy.zip/renpy/display/core.py", line 1644, in event_wait
+    ev = pygame.event.wait()
+
+==== snapshot 270 at +1372.4 s ====
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "app0:/renpy.py", line 300, in main
+    renpy.bootstrap.bootstrap(renpy_base)
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 2251, in execute
+    self.call("execute")
+  File "app0:/renpy.zip/renpy/ast.py", line 2205, in call
+    return renpy.statements.call(method, parsed, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/statements.py", line 381, in call
+    return method(parsed, *args, **kwargs)
+  File "renpy/common/000statements.rpy", line 698, in execute_call_screen
+    store._return = renpy.call_screen(name, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/exports/statementexports.py", line 341, in call_screen
+    rv = renpy.ui.interact(mouse="screen", type="screen", roll_forward=roll_forward)
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+  File "app0:/renpy.zip/renpy/display/core.py", line 2709, in interact_core
+    root_widget.visit_all(lambda d: d.per_interact())
+  File "app0:/renpy.zip/renpy/display/displayable.py", line 460, in visit_all
+    d.visit_all(callback, seen)
+  File "app0:/renpy.zip/renpy/display/displayable.py", line 460, in visit_all
+    d.visit_all(callback, seen)
+  File "app0:/renpy.zip/renpy/display/displayable.py", line 460, in visit_all
+    d.visit_all(callback, seen)
+  [Previous line repeated 1 more time]
+  File "app0:/renpy.zip/renpy/display/screen.py", line 508, in visit_all
+    self.child.visit_all(callback, seen=None)
+  File "app0:/renpy.zip/renpy/display/displayable.py", line 460, in visit_all
+    d.visit_all(callback, seen)
+  File "app0:/renpy.zip/renpy/display/displayable.py", line 462, in visit_all
+    callback(self)
+  File "app0:/renpy.zip/renpy/display/displayable.py", line 462, in visit_all
+    callback(self)
+  File "app0:/renpy.zip/renpy/display/displayable.py", line 462, in visit_all
+    callback(self)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2709, in <lambda>
+    root_widget.visit_all(lambda d: d.per_interact())
+  File "app0:/renpy.zip/renpy/display/behavior.py", line 1102, in per_interact
+    super(Button, self).per_interact()
+  File "app0:/renpy.zip/renpy/display/behavior.py", line 1063, in is_sensitive
+    return is_sensitive(self.action)
+  File "app0:/renpy.zip/renpy/display/behavior.py", line 502, in is_sensitive
+    return action.get_sensitive()
+  File "game/saga/store.py", line 21, in get_sensitive
+  File "game/saga/event.py", line 146, in peek
+  File "game/saga/event.py", line 86, in find
+
+==== snapshot 271 at +1377.5 s ====
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "<string>", line 695, in run_game
+  File "<string>", line 653, in _launch_game
+  File "app0:/vita_launcher.py", line 5273, in boot_game
+    module.main()
+  File "app0:/renpy.py", line 300, in main
+    renpy.bootstrap.bootstrap(renpy_base)
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 2251, in execute
+    self.call("execute")
+  File "app0:/renpy.zip/renpy/ast.py", line 2205, in call
+    return renpy.statements.call(method, parsed, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/statements.py", line 381, in call
+    return method(parsed, *args, **kwargs)
+  File "renpy/common/000statements.rpy", line 698, in execute_call_screen
+    store._return = renpy.call_screen(name, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/exports/statementexports.py", line 341, in call_screen
+    rv = renpy.ui.interact(mouse="screen", type="screen", roll_forward=roll_forward)
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+  File "app0:/renpy.zip/renpy/display/core.py", line 2842, in interact_core
+    self.draw_screen(root_widget, fullscreen_video, (not fullscreen_video) or video_frame_drawn)
+  File "app0:/renpy.zip/renpy/display/core.py", line 1304, in draw_screen
+    if self.first_frame:
+
+==== snapshot 272 at +1382.6 s ====
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "<string>", line 695, in run_game
+  File "<string>", line 653, in _launch_game
+  File "app0:/vita_launcher.py", line 5273, in boot_game
+    module.main()
+  File "app0:/renpy.py", line 300, in main
+    renpy.bootstrap.bootstrap(renpy_base)
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 2251, in execute
+    self.call("execute")
+  File "app0:/renpy.zip/renpy/ast.py", line 2205, in call
+    return renpy.statements.call(method, parsed, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/statements.py", line 381, in call
+    return method(parsed, *args, **kwargs)
+  File "renpy/common/000statements.rpy", line 698, in execute_call_screen
+    store._return = renpy.call_screen(name, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/exports/statementexports.py", line 341, in call_screen
+    rv = renpy.ui.interact(mouse="screen", type="screen", roll_forward=roll_forward)
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+  File "app0:/renpy.zip/renpy/display/core.py", line 2525, in interact_core
+    renpy.display.predict.displayable(w)
+  File "app0:/renpy.zip/renpy/display/predict.py", line 59, in displayable
+    d.visit_all(lambda i: i.predict_one())
+  File "app0:/renpy.zip/renpy/display/displayable.py", line 460, in visit_all
+    d.visit_all(callback, seen)
+  File "app0:/renpy.zip/renpy/display/displayable.py", line 460, in visit_all
+    d.visit_all(callback, seen)
+  File "app0:/renpy.zip/renpy/display/screen.py", line 508, in visit_all
+    self.child.visit_all(callback, seen=None)
+  File "app0:/renpy.zip/renpy/display/displayable.py", line 460, in visit_all
+    d.visit_all(callback, seen)
+  File "app0:/renpy.zip/renpy/display/displayable.py", line 460, in visit_all
+    d.visit_all(callback, seen)
+  File "app0:/renpy.zip/renpy/display/displayable.py", line 462, in visit_all
+    callback(self)
+  File "app0:/renpy.zip/renpy/display/predict.py", line 59, in <lambda>
+    d.visit_all(lambda i: i.predict_one())
+  File "app0:/renpy.zip/renpy/display/im.py", line 658, in predict_one
+    renpy.display.predict.image(self.get_oversampled_image())
+  File "app0:/renpy.zip/renpy/display/im.py", line 469, in get_texture
+    self.get(im, texture=True)
+  File "<RenPy-Vita renpy.display.im half-size images>", line 228, in _renpyvita_cache_get
+  File "app0:/renpy.zip/renpy/display/im.py", line 797, in load
+    surf = renpy.display.pgrender.load_image(f, filename)
+  File "app0:/renpy.zip/renpy/display/pgrender.py", line 181, in load_image
+    surf = pygame.image.load(f, renpy.exports.fsencode(filename), size=size)
+
+==== snapshot 273 at +1387.6 s ====
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "<string>", line 695, in run_game
+  File "<string>", line 653, in _launch_game
+  File "app0:/vita_launcher.py", line 5273, in boot_game
+    module.main()
+  File "app0:/renpy.py", line 300, in main
+    renpy.bootstrap.bootstrap(renpy_base)
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 2251, in execute
+    self.call("execute")
+  File "app0:/renpy.zip/renpy/ast.py", line 2205, in call
+    return renpy.statements.call(method, parsed, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/statements.py", line 381, in call
+    return method(parsed, *args, **kwargs)
+  File "renpy/common/000statements.rpy", line 698, in execute_call_screen
+    store._return = renpy.call_screen(name, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/exports/statementexports.py", line 341, in call_screen
+    rv = renpy.ui.interact(mouse="screen", type="screen", roll_forward=roll_forward)
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+  File "app0:/renpy.zip/renpy/display/core.py", line 2842, in interact_core
+    self.draw_screen(root_widget, fullscreen_video, (not fullscreen_video) or video_frame_drawn)
+  File "app0:/renpy.zip/renpy/display/core.py", line 1304, in draw_screen
+    if self.first_frame:
+
+==== snapshot 274 at +1392.7 s ====
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "<string>", line 695, in run_game
+  File "<string>", line 653, in _launch_game
+  File "app0:/vita_launcher.py", line 5273, in boot_game
+    module.main()
+  File "app0:/renpy.py", line 300, in main
+    renpy.bootstrap.bootstrap(renpy_base)
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 2251, in execute
+    self.call("execute")
+  File "app0:/renpy.zip/renpy/ast.py", line 2205, in call
+    return renpy.statements.call(method, parsed, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/statements.py", line 381, in call
+    return method(parsed, *args, **kwargs)
+  File "renpy/common/000statements.rpy", line 698, in execute_call_screen
+    store._return = renpy.call_screen(name, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/exports/statementexports.py", line 341, in call_screen
+    rv = renpy.ui.interact(mouse="screen", type="screen", roll_forward=roll_forward)
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+  File "app0:/renpy.zip/renpy/display/core.py", line 3019, in interact_core
+    ev = self.event_wait()
+  File "app0:/renpy.zip/renpy/display/core.py", line 1644, in event_wait
+    ev = pygame.event.wait()
+
+==== snapshot 275 at +1397.7 s ====
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "<string>", line 695, in run_game
+  File "<string>", line 653, in _launch_game
+  File "app0:/vita_launcher.py", line 5273, in boot_game
+    module.main()
+  File "app0:/renpy.py", line 300, in main
+    renpy.bootstrap.bootstrap(renpy_base)
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 2251, in execute
+    self.call("execute")
+  File "app0:/renpy.zip/renpy/ast.py", line 2205, in call
+    return renpy.statements.call(method, parsed, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/statements.py", line 381, in call
+    return method(parsed, *args, **kwargs)
+  File "renpy/common/000statements.rpy", line 698, in execute_call_screen
+    store._return = renpy.call_screen(name, *args, **kwargs)
+  File "app0:/renpy.zip/renpy/exports/statementexports.py", line 341, in call_screen
+    rv = renpy.ui.interact(mouse="screen", type="screen", roll_forward=roll_forward)
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+  File "app0:/renpy.zip/renpy/display/core.py", line 2842, in interact_core
+    self.draw_screen(root_widget, fullscreen_video, (not fullscreen_video) or video_frame_drawn)
+  File "app0:/renpy.zip/renpy/display/core.py", line 1304, in draw_screen
+    if self.first_frame:
+
+==== snapshot 276 at +1402.7 s ====
+-- thread Thread-10 (autosave_thread_function) (0x8beb2fb8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/loadsave.py", line 259, in autosave_thread_function
+    renpy.exports.take_screenshot(background=True)
+  File "app0:/renpy.zip/renpy/exports/displayexports.py", line 617, in take_screenshot
+    renpy.game.interface.take_screenshot(scale, background=background, keep_existing=keep_existing)
+  File "app0:/renpy.zip/renpy/display/core.py", line 1334, in take_screenshot
+    if not self.bgscreenshot_event.wait(1.0):
+  File "app0:/python312.zip/threading.py", line 655, in wait
+    signaled = self._cond.wait(timeout)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-3 (periodic_thread_main) (0x835054e8)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/audio/audio.py", line 1293, in periodic_thread_main
+    periodic_condition.wait(0.05)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread Thread-2 (run_scan_thread) (0x835d8bf0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/savelocation.py", line 665, in run_scan_thread
+    scan_thread_condition.wait(5.0)
+  File "app0:/python312.zip/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+-- thread preloader (0x835dfec0)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/renpy.zip/renpy/display/im.py", line 509, in preload_thread_main
+    self.preload_lock.wait()
+  File "app0:/python312.zip/threading.py", line 355, in wait
+    waiter.acquire()
+-- thread renpy-vita-freeze-watch (0x830b3990)
+  File "app0:/python312.zip/threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "app0:/python312.zip/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "app0:/python312.zip/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "app0:/vita_launcher.py", line 257, in run
+    time.sleep(period)  # not Event.wait: see the stack watchdog (7al)
+-- thread MainThread (0x82e07a10)
+  File "<string>", line 695, in run_game
+  File "<string>", line 653, in _launch_game
+  File "app0:/vita_launcher.py", line 5273, in boot_game
+    module.main()
+  File "app0:/renpy.py", line 300, in main
+    renpy.bootstrap.bootstrap(renpy_base)
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 596, in main
+    run(restart)
+  File "app0:/renpy.zip/renpy/main.py", line 137, in run
+    renpy.execution.run_context(True)
+  File "app0:/renpy.zip/renpy/execution.py", line 1050, in run_context
+    context.run()
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 1825, in execute
+    choice = renpy.exports.menu(choices, self.set, args, kwargs, item_arguments)
+  File "app0:/renpy.zip/renpy/exports/menuexports.py", line 135, in menu
+    rv = renpy.store.menu(new_items)
+  File "game/saga/renpy/menu.py", line 24, in menu
+  File "app0:/renpy.zip/renpy/exports/menuexports.py", line 418, in display_menu
+    rv = renpy.ui.interact(mouse="menu", type=type, roll_forward=roll_forward)
+  File "app0:/renpy.zip/renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+  File "app0:/renpy.zip/renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+  File "app0:/renpy.zip/renpy/display/core.py", line 3015, in interact_core
+    ev = self.event_poll()
+  File "app0:/renpy.zip/renpy/display/core.py", line 1304, in draw_screen
+    if self.first_frame:

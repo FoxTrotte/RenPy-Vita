@@ -1,0 +1,314 @@
+[    0.008] RenPy-Vita 0.1.0 (RPVT00001) starting
+[    0.008] log file: ux0:data/RenPy-Vita/log.txt
+[    0.009] build: host | host
+[    0.009] app: RenPy-Vita 0.1.0 title=RPVT00001
+[    0.014] startup: S1 ctor101-reached
+[    0.015] startup: S2 ctor65535-reached
+[    0.015] S3 main-reached (constructors: first=ran last=ran)
+[    0.015] S0 imm_anchor=0x81117935 reloc_anchor=0x81117935 delta=0
+[    0.016] S0 image loaded at its link address (or no relocations exist)
+[    0.016] S5 init_array start=0x82200000 end=0x82200024 count=9
+[    0.024] S6 modid=0x40010001 name=RenPyVita
+[    0.032] S6 seg0 vaddr=0x8103D000 memsz=0x010DF1EC
+[    0.038] S6 seg1 vaddr=0x82200000 memsz=0x00794384
+[    0.044] S6 seg2 vaddr=0x00000000 memsz=0x00000000
+[    0.053] S7 firmware=3.73 code=0x03730000
+[    0.063] S8 memory available=1 size=16 ram_free=0x03000000 cdram_free=0x07000000 phycont_free=0x01A00000
+[    0.072] heap: newlib heap 286 MiB (user RAM free before it: 334 MiB; SDK default 128 MiB) - D-042
+[    0.081] webp: libwebp (vdpm 1.6.0) lossy OK exact | alpha OK exact | lossless OK exact -> PASS
+[    0.089] webp: SDL_image IMG_Load_RW: lossy OK | alpha OK | lossless OK
+[    0.098] memory at launch: ram_free=50331648 cdram_free=117440512 phycont_free=27262976
+[    0.111] shader compiler: ur0:data/libshacccg.suprx
+[    1.123] renderer: vglInitWithCustomSizes returned 0 (0 = normal full-resolution init, 1 = resolution was clamped)
+[    1.137] renderer: VitaGL initialised, 960x544, legacy 1 MiB + ram 12 MiB + vram 96 MiB + phycont 2 MiB + cdlg 1 MiB pools
+[    1.149] GL_VENDOR: Rinnegatamante
+[    1.162] GL_RENDERER: SGX543MP4+
+[    1.168] GL_VERSION: OpenGL ES 2.0 VitaGL
+[    1.174] GL_MAX_TEXTURE_SIZE: 4096
+[    1.182] GL_MAX_RENDERBUFFER_SIZE: 4096
+[    1.191] GL_MAX_VIEWPORT_DIMS: 4096 x 4096
+[    1.201] GL_EXTENSIONS: GL_AMD_compressed_ATC_texture GL_ARB_fragment_shader GL_ARB_framebuffer_object GL_ARB_get_program_binary GL_ARB_multitexture GL_ARB_sampler_objects GL_ARB_shading_language_100 GL_ARB_texture_compression GL_ARB_texture_compression_rgtc GL_ARB_vertex_buffer_object GL_EXT_abgr GL_EXT_bgra GL_EXT_color_buffer_half_float GL_EXT_debug_marker GL_EXT_direct_state_access GL_EXT_draw_instanced GL_EXT_framebuffer_object GL_EXT_map_buffer_range GL_EXT_packed_depth_stencil GL_EXT_packed_float GL_EXT_read_format_bgra GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_dxt3 GL_EXT_texture_compression_dxt5 GL_EXT_texture_compression_s3tc GL_EXT_texture_env_add GL_EXT_texture_env_combine GL_ARB_texture_env_dot3 GL_EXT_texture_format_BGRA8888 GL_EXT_Cg_shader GL_IMG_texture_compression_pvrtc GL_IMG_user_clip_plane GL_NVX_gpu_memory_info GL_NV_fbo_color_attachments GL_OES_compressed_ETC1_RGB8_textur...
+[    2.236] renderer: proof frame drawn (clear + swap)
+[    4.298] picker: [0] boot_game | title="boot_game" (folder) | playable | Ren'Py ? py0 | rpyc=1 rpy=1 rpa=0 img=0 audio=0 video=0 bytes=545407 | exe=no icon=no | played 83s | Ren'Py version unknown
+[    4.313] picker: [1] Methods-1.0-market | title="Methods" (launcher) | playable | Ren'Py 8.3.0.24082114 py3 | rpyc=33 rpy=0 rpa=1 img=2 audio=0 video=0 bytes=352778860 | exe=yes icon=no | played 720s
+[    4.321] picker: [2] Echo-1.01-pc | title="Echo" (config.name) | unsupported | Ren'Py 7.2.2 py2 | rpyc=49 rpy=48 rpa=0 img=1045 audio=305 video=1 bytes=696597604 | exe=yes icon=yes | played 0s | made with Ren'Py 7.2.2 (Python 2); needs Ren'Py 8
+[    4.327] picker: 3 entries (2 playable) in 1.06 s
+[    4.335] picker: ready (D-040); X play, Triangle options
+[    4.647] picker: slow frame 301 ms (buttons 0x000)
+[    4.818] picker: slow frame 160 ms (buttons 0x000)
+[    7.818] picker: slow frame 160 ms (buttons 0x002)
+[   12.280] picker: 442 frames in 10.0 s, mean 17.8 ms, max 301 ms
+[   16.446] picker: slow frame 213 ms (buttons 0x040)
+[   20.201] picker: slow frame 197 ms (buttons 0x002)
+[   22.353] picker: slow frame 196 ms (buttons 0x002)
+[   22.362] picker: 571 frames in 10.1 s, mean 17.5 ms, max 213 ms
+[   25.193] picker: chose [1] Methods-1.0-market (ux0:data/RenPy-Vita/games/Methods-1.0-market)
+[   25.375] picker: textures live=24 bytes=4162180 before release
+[   25.388] game: chosen Methods-1.0-market | Methods | Ren'Py 8.3.0.24082114 | base ux0:data/RenPy-Vita/games/Methods-1.0-market
+[   25.399] renderer: shutdown (textures still owned by caller must be destroyed first)
+[   25.412] python: phase 9 start, user ram free=32505856
+[   25.418] python: [1/7] registered 60 upstream native modules (renpy.*, _renpy) and _renpyvita
+[   25.426] python: found stdlib app0:/python312.zip
+[   25.439] python: [2/7] config with 1 stdlib search path(s)
+[   25.453] python: found renpy package app0:/renpy.zip
+[   25.958] python: [3/7] initialised, Python 3.12.8 (main, Nov 21 2026, 13:41:38) [GCC 15.2.0] (0.49 s)
+[   26.156] python: env sys.path=['app0:/python312.zip', 'app0:/renpy.zip']
+[   26.171] python: env sys.flags.no_site=1
+[   26.177] python: env cwd='app0:'
+[   26.184] python: env stat app0:/python312.zip size=6907140
+[   26.193] python: env zipimporter app0:/python312.zip entries=1030
+[   26.204] python: env stat app0:/renpy.zip size=2611369
+[   26.215] python: env zipimporter app0:/renpy.zip entries=368
+[   26.233] python: [4/7] executed Python, text=renpy-vita-332833500
+[   28.020] python: [5/7] imported renpy.pydict in 1.78 s
+[   28.028] python: [5/7] renpy.__file__=app0:/renpy.zip/renpy/__init__.pyc
+[   28.041] python: [5/7] DictItems/find_changes check passed
+[   28.154] python: [6/7] PyMem_RawMalloc 8 MiB write-read-verified and freed
+[   28.167] python: [7/7] done, user ram 32505856 -> 32505856 bytes
+[   28.180] python: RESULT: PASS
+[   28.186] game: starting ux0:data/RenPy-Vita/games/Methods-1.0-market
+[   28.194] hangwatch: armed (timeout 45 s after the first heartbeat)
+[   29.157] boot: entering upstream renpy.py main() (live line; the full report follows when it returns)
+[   31.479] glbridge: SDL_CreateWindow requested 1920x1080, created 960x544, flags=0x0000001a (OPENGL stripped, served by VitaGL) -> 0x82b4b488
+[   31.504] glbridge: window surface 1920x1080 for window 0x82b4b488 (presplash) -> 0x82caa7b8
+[   32.660] glbridge: presplash 1920x1080 shown at 960x540
+[   41.702] boot: image cache default 48 MB (upstream 400); config.mipmap False (upstream True)
+[   43.197] mem: heap in use 25.5 MiB (arena 26.5 of 286.0 MiB) | user RAM free 28.0 MiB | VitaGL free: vram 33.8 MiB, ram 7.5 MiB
+[   45.162] renpy: 2026-11-21 23:48:03 UTC
+[   45.179] renpy: vita-3.73-armv7l-32bit
+[   45.194] renpy: Ren'Py 8.5.3.26051504+unofficial
+[   45.201] renpy: METHODS DEMO
+[   45.208] renpy: 1.0
+[   45.217] renpy: Built at 2024-09-16 21:03:27 UTC
+[   45.228] renpy: Early init took 3425 ms
+[   46.166] renpy: Loading error handling took 1043 ms
+[   58.214] mem: heap in use 40.8 MiB (arena 42.2 of 286.0 MiB) | user RAM free 28.0 MiB | VitaGL free: vram 33.8 MiB, ram 7.5 MiB
+[   64.277] renpy: Loading script took 18111 ms
+[   65.085] renpy: Loading save slot metadata took 808 ms
+[   65.101] renpy: Loading persistent took 13 ms
+[   65.773] renpy: Failed to initialize steam: ModuleNotFoundError("No module named '_ctypes'")
+[   65.918] renpy: Set script version to: (7, 3, 5)
+[   66.247] renpy:  - Init at game/options.rpy:13 took 254 ms.
+[   67.069] renpy: Running init code took 1971 ms
+[   67.511] renpy: Loading analysis data took 442 ms
+[   68.346] renpy: Analyze and compile ATL took 825 ms
+[   68.421] renpy: Reloading save slot metadata took 77 ms
+[   68.444] renpy: Dump and make backups took 21 ms
+[   68.468] renpy: Cleaning cache took 22 ms
+[   68.490] renpy: Making clean stores took 28 ms
+[   69.736] renpy: Initial gc took 1241 ms
+[   69.761] renpy: DPI scale factor: 1.000000
+[   69.831] renpy: Creating interface object took 99 ms
+[   69.872] renpy: Init translation took 39 ms
+[   69.894] renpy: Cleaning stores took 2 ms
+[   71.070] renpy: Load screen analysis took 1178 ms
+[   71.121] renpy: Analyze screens took 49 ms
+[   71.144] renpy: Save screen analysis took 21 ms
+[   71.164] renpy: Save pyanalysis took 27 ms
+[   71.179] renpy: Save bytecode took 12 ms
+[   71.219] renpy: Running _start took 38 ms
+[   73.229] mem: heap in use 52.0 MiB (arena 54.2 of 286.0 MiB) | user RAM free 27.0 MiB | VitaGL free: vram 33.8 MiB, ram 7.5 MiB
+[   83.588] renpy: Interface start took 12366 ms
+[   83.624] renpy: Initializing gles2 renderer:
+[   83.639] renpy: primary display bounds: (0, 0, 960, 544)
+[   83.659] renpy: swap interval: 1 frames
+[   83.687] renpy: Fullscreen mode.
+[   83.693] glbridge: SDL_CreateWindow requested 0x0, created 960x544, flags=0x0000302b (OPENGL stripped, served by VitaGL) -> 0x83435b40
+[   83.699] glbridge: SDL_GL_CreateContext -> VitaGL context, drawable 960x544
+[   83.730] renpy: UGUU couldn't find b'glBeginTransformFeedback': b'VitaGL does not provide glBeginTransformFeedbackNV'
+[   83.758] renpy: UGUU couldn't find b'glBlendColor': b'VitaGL does not provide glBlendColorEXT'
+[   83.771] renpy: UGUU couldn't find b'glClearBufferfi': b'VitaGL does not provide glClearBufferfi'
+[   83.790] renpy: UGUU couldn't find b'glClearBufferfv': b'VitaGL does not provide glClearBufferfv'
+[   83.818] renpy: UGUU couldn't find b'glClearBufferiv': b'VitaGL does not provide glClearBufferiv'
+[   83.830] renpy: UGUU couldn't find b'glClearBufferuiv': b'VitaGL does not provide glClearBufferuiv'
+[   83.854] renpy: UGUU couldn't find b'glCompressedTexImage3D': b'VitaGL does not provide glCompressedTexImage3DARB'
+[   83.881] renpy: UGUU couldn't find b'glCompressedTexSubImage2D': b'VitaGL does not provide glCompressedTexSubImage2DARB'
+[   83.897] renpy: UGUU couldn't find b'glCompressedTexSubImage3D': b'VitaGL does not provide glCompressedTexSubImage3DARB'
+[   83.919] renpy: UGUU couldn't find b'glCopyTexSubImage3D': b'VitaGL does not provide glCopyTexSubImage3DEXT'
+[   83.947] renpy: UGUU couldn't find b'glDetachShader': b'VitaGL does not provide glDetachShader'
+[   83.965] renpy: UGUU couldn't find b'glDrawBuffers': b'VitaGL does not provide glDrawBuffersEXT'
+[   83.985] renpy: UGUU couldn't find b'glEndTransformFeedback': b'VitaGL does not provide glEndTransformFeedbackNV'
+[   84.015] renpy: UGUU couldn't find b'glFramebufferTextureLayer': b'VitaGL does not provide glFramebufferTextureLayerEXT'
+[   84.030] renpy: UGUU couldn't find b'glGetBufferPointerv': b'VitaGL does not provide glGetBufferPointervOES'
+[   84.051] renpy: UGUU couldn't find b'glGetFragDataLocation': b'VitaGL does not provide glGetFragDataLocationEXT'
+[   84.083] renpy: UGUU couldn't find b'glGetIntegeri_v': b'VitaGL does not provide glGetIntegerIndexedvEXT'
+[   84.155] renpy: UGUU couldn't find b'glGetQueryiv': b'VitaGL does not provide glGetQueryivARB'
+[   84.175] renpy: UGUU couldn't find b'glGetRenderbufferParameteriv': b'VitaGL does not provide glGetRenderbufferParameterivEXT'
+[   84.203] renpy: UGUU couldn't find b'glGetTexParameterfv': b'VitaGL does not provide glGetTexParameterfv'
+[   84.216] renpy: UGUU couldn't find b'glGetTexParameteriv': b'VitaGL does not provide glGetTexParameteriv'
+[   84.235] renpy: UGUU couldn't find b'glGetTransformFeedbackVarying': b'VitaGL does not provide glGetTransformFeedbackVaryingEXT'
+[   84.263] renpy: UGUU couldn't find b'glGetUniformfv': b'VitaGL does not provide glGetUniformfvARB'
+[   84.276] renpy: UGUU couldn't find b'glGetUniformiv': b'VitaGL does not provide glGetUniformivARB'
+[   84.296] renpy: UGUU couldn't find b'glGetUniformuiv': b'VitaGL does not provide glGetUniformuivEXT'
+[   84.324] renpy: UGUU couldn't find b'glGetVertexAttribIiv': b'VitaGL does not provide glGetVertexAttribIivEXT'
+[   84.337] renpy: UGUU couldn't find b'glGetVertexAttribIuiv': b'VitaGL does not provide glGetVertexAttribIuivEXT'
+[   84.357] renpy: UGUU couldn't find b'glIsBuffer': b'VitaGL does not provide glIsBufferARB'
+[   84.388] renpy: UGUU couldn't find b'glIsQuery': b'VitaGL does not provide glIsQueryARB'
+[   84.400] renpy: UGUU couldn't find b'glIsShader': b'VitaGL does not provide glIsShader'
+[   84.420] renpy: UGUU couldn't find b'glIsVertexArray': b'VitaGL does not provide glIsVertexArrayOES'
+[   84.452] renpy: UGUU couldn't find b'glRenderbufferStorageMultisample': b'VitaGL does not provide glRenderbufferStorageMultisampleNV'
+[   84.465] renpy: UGUU couldn't find b'glSampleCoverage': b'VitaGL does not provide glSampleCoverageARB'
+[   84.485] renpy: UGUU couldn't find b'glTexImage3D': b'VitaGL does not provide glTexImage3DEXT'
+[   84.517] renpy: UGUU couldn't find b'glTexParameterfv': b'VitaGL does not provide glTexParameterfv'
+[   84.530] renpy: UGUU couldn't find b'glTexSubImage3D': b'VitaGL does not provide glTexSubImage3DEXT'
+[   84.550] renpy: UGUU couldn't find b'glTransformFeedbackVaryings': b'VitaGL does not provide glTransformFeedbackVaryingsEXT'
+[   84.578] renpy: UGUU couldn't find b'glUniform1ui': b'VitaGL does not provide glUniform1uiEXT'
+[   84.594] renpy: UGUU couldn't find b'glUniform1uiv': b'VitaGL does not provide glUniform1uivEXT'
+[   84.619] renpy: UGUU couldn't find b'glUniform2ui': b'VitaGL does not provide glUniform2uiEXT'
+[   84.701] renpy: UGUU couldn't find b'glUniform2uiv': b'VitaGL does not provide glUniform2uivEXT'
+[   84.721] renpy: UGUU couldn't find b'glUniform3ui': b'VitaGL does not provide glUniform3uiEXT'
+[   84.748] renpy: UGUU couldn't find b'glUniform3uiv': b'VitaGL does not provide glUniform3uivEXT'
+[   84.766] renpy: UGUU couldn't find b'glUniform4ui': b'VitaGL does not provide glUniform4uiEXT'
+[   84.790] renpy: UGUU couldn't find b'glUniform4uiv': b'VitaGL does not provide glUniform4uivEXT'
+[   84.806] renpy: UGUU couldn't find b'glUniformMatrix2x3fv': b'VitaGL does not provide glUniformMatrix2x3fvNV'
+[   84.826] renpy: UGUU couldn't find b'glUniformMatrix2x4fv': b'VitaGL does not provide glUniformMatrix2x4fvNV'
+[   84.850] renpy: UGUU couldn't find b'glUniformMatrix3x2fv': b'VitaGL does not provide glUniformMatrix3x2fvNV'
+[   84.868] renpy: UGUU couldn't find b'glUniformMatrix3x4fv': b'VitaGL does not provide glUniformMatrix3x4fvNV'
+[   84.892] renpy: UGUU couldn't find b'glUniformMatrix4x2fv': b'VitaGL does not provide glUniformMatrix4x2fvNV'
+[   84.911] renpy: UGUU couldn't find b'glUniformMatrix4x3fv': b'VitaGL does not provide glUniformMatrix4x3fvNV'
+[   84.936] renpy: UGUU couldn't find b'glValidateProgram': b'VitaGL does not provide glValidateProgramARB'
+[   84.960] renpy: UGUU couldn't find b'glVertexAttribI4i': b'VitaGL does not provide glVertexAttribI4iEXT'
+[   84.978] renpy: UGUU couldn't find b'glVertexAttribI4iv': b'VitaGL does not provide glVertexAttribI4ivEXT'
+[   85.006] renpy: UGUU couldn't find b'glVertexAttribI4ui': b'VitaGL does not provide glVertexAttribI4uiEXT'
+[   85.022] renpy: UGUU couldn't find b'glVertexAttribI4uiv': b'VitaGL does not provide glVertexAttribI4uivEXT'
+[   85.045] renpy: UGUU couldn't find b'glVertexAttribIPointer': b'VitaGL does not provide glVertexAttribIPointerEXT'
+[   85.068] renpy: Vendor: 'Rinnegatamante'
+[   85.088] renpy: Renderer: 'SGX543MP4+'
+[   85.169] renpy: Version: 'OpenGL ES 2.0 VitaGL'
+[   85.187] renpy: Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (255, 65280, 16711680, 4278190080), 'shifts': (0, 8, 16, 24), 'losses': (0, 0, 0, 0), 'current_w': 960, 'current_h': 544, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+[   85.211] renpy: Screen sizes: virtual=(1920, 1080) physical=(960, 544) drawable=(960, 544)
+[   85.230] renpy: Maximum texture size: 1024x1024
+[   85.248] glbridge: colour renderbuffer 0x827e1300 1024x1024 (format 0x8058) served by texture 1
+[   85.260] glbridge: colour renderbuffer 0x827e1302 1x1 (format 0x8058) served by texture 2
+[   88.306] mem: heap in use 51.4 MiB (arena 57.3 of 286.0 MiB) | user RAM free 26.0 MiB | VitaGL free: vram 29.8 MiB, ram 7.5 MiB
+[   89.162] renpy: controller: '000098d550535669746120436f6e7400' 'PSVita Controller' 1
+[   96.182] glbridge: pixel-unpack buffers emulated in RAM (VitaGL has none); first glTexImage2D 1001x564
+[   96.211] glbridge: repacking glTexImage2D rows (row length 2004 px, alignment 4) for VitaGL; first 1001x564
+[  103.322] mem: heap in use 57.4 MiB (arena 62.0 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 6.1 MiB, ram 4.0 MiB
+[  104.911] glbridge: 255 frames in 10.1 s (25.3 fps), longest frame 3050 ms, 14 texture uploads
+[  118.344] mem: heap in use 142.3 MiB (arena 175.1 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 5.1 MiB, ram 1.1 MiB
+[  120.363] glbridge: 216 frames in 15.5 s (14.0 fps), longest frame 7815 ms, 16 texture uploads
+[  130.415] glbridge: 111 frames in 10.1 s (11.0 fps), longest frame 195 ms, 0 texture uploads
+[  133.357] mem: heap in use 96.4 MiB (arena 175.0 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 21.0 MiB, ram 5.8 MiB
+[  148.433] mem: heap in use 118.1 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 2.8 MiB, ram 0.6 MiB
+[  157.742] glbridge: 22 frames in 27.3 s (0.8 fps), longest frame 25525 ms, 16 texture uploads
+[  163.452] mem: heap in use 70.4 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 16.0 MiB, ram 5.3 MiB
+[  176.127] glbridge: 33 frames in 18.4 s (1.8 fps), longest frame 16046 ms, 6 texture uploads
+[  178.464] mem: heap in use 71.0 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 15.3 MiB, ram 5.3 MiB
+[  193.477] mem: heap in use 71.5 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 15.2 MiB, ram 5.3 MiB
+[  193.611] glbridge: 97 frames in 17.5 s (5.5 fps), longest frame 11232 ms, 1 texture uploads
+[  208.505] mem: heap in use 72.0 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 15.2 MiB, ram 5.3 MiB
+[  208.831] glbridge: 14 frames in 15.2 s (0.9 fps), longest frame 14229 ms, 1 texture uploads
+[  223.521] mem: heap in use 71.8 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 15.2 MiB, ram 5.3 MiB
+[  226.660] glbridge: 63 frames in 17.8 s (3.5 fps), longest frame 8326 ms, 1 texture uploads
+[  236.671] glbridge: 155 frames in 10.0 s (15.5 fps), longest frame 107 ms, 0 texture uploads
+[  238.544] mem: heap in use 71.5 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 15.2 MiB, ram 5.3 MiB
+[  246.714] glbridge: 155 frames in 10.0 s (15.4 fps), longest frame 110 ms, 0 texture uploads
+[  253.562] mem: heap in use 71.0 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 15.2 MiB, ram 5.3 MiB
+[  256.758] glbridge: 131 frames in 10.0 s (13.0 fps), longest frame 100 ms, 0 texture uploads
+[  266.801] glbridge: 107 frames in 10.0 s (10.7 fps), longest frame 117 ms, 0 texture uploads
+[  268.582] mem: heap in use 71.0 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 15.2 MiB, ram 5.3 MiB
+[  276.811] glbridge: 106 frames in 10.0 s (10.6 fps), longest frame 101 ms, 0 texture uploads
+[  283.601] mem: heap in use 71.1 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 15.2 MiB, ram 5.3 MiB
+[  286.821] glbridge: 107 frames in 10.0 s (10.7 fps), longest frame 117 ms, 0 texture uploads
+[  296.881] glbridge: 107 frames in 10.1 s (10.6 fps), longest frame 100 ms, 0 texture uploads
+[  298.624] mem: heap in use 71.1 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 15.2 MiB, ram 5.3 MiB
+[  306.958] glbridge: 107 frames in 10.1 s (10.6 fps), longest frame 117 ms, 0 texture uploads
+[  313.643] mem: heap in use 71.1 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 15.2 MiB, ram 5.3 MiB
+[  317.001] glbridge: 107 frames in 10.0 s (10.7 fps), longest frame 101 ms, 0 texture uploads
+[  327.094] glbridge: 107 frames in 10.1 s (10.6 fps), longest frame 100 ms, 0 texture uploads
+[  328.667] mem: heap in use 71.1 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 15.2 MiB, ram 5.3 MiB
+[  339.329] glbridge: 101 frames in 12.2 s (8.3 fps), longest frame 2775 ms, 28 texture uploads
+[  343.681] mem: heap in use 81.3 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 12.6 MiB, ram 3.3 MiB
+[  369.148] glbridge: 21 frames in 29.8 s (0.7 fps), longest frame 26755 ms, 8 texture uploads
+[  379.316] glbridge: 47 frames in 10.2 s (4.6 fps), longest frame 1045 ms, 17 texture uploads
+[  383.994] mem: heap in use 70.0 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 7.4 MiB, ram 1.5 MiB
+[  389.447] glbridge: 58 frames in 10.1 s (5.7 fps), longest frame 256 ms, 0 texture uploads
+[  399.015] mem: heap in use 70.0 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 7.4 MiB, ram 1.5 MiB
+[  399.587] glbridge: 48 frames in 10.1 s (4.7 fps), longest frame 256 ms, 0 texture uploads
+[  409.780] glbridge: 59 frames in 10.2 s (5.8 fps), longest frame 255 ms, 0 texture uploads
+[  414.028] mem: heap in use 70.2 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 7.4 MiB, ram 1.5 MiB
+[  419.801] glbridge: 58 frames in 10.0 s (5.8 fps), longest frame 255 ms, 0 texture uploads
+[  429.042] mem: heap in use 70.6 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 7.4 MiB, ram 1.5 MiB
+[  429.884] glbridge: 60 frames in 10.1 s (6.0 fps), longest frame 255 ms, 25 texture uploads
+[  444.055] mem: heap in use 71.2 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 7.3 MiB, ram 1.5 MiB
+[  459.073] mem: heap in use 71.2 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 7.3 MiB, ram 1.5 MiB
+[  461.166] glbridge: 33 frames in 31.3 s (1.1 fps), longest frame 27181 ms, 23 texture uploads
+[  474.085] mem: heap in use 71.3 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 7.4 MiB, ram 1.5 MiB
+[  489.101] mem: heap in use 71.3 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 7.4 MiB, ram 1.5 MiB
+[  496.341] glbridge: 52 frames in 35.2 s (1.5 fps), longest frame 27909 ms, 16 texture uploads
+[  504.122] mem: heap in use 72.0 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 7.3 MiB, ram 1.5 MiB
+[  519.138] mem: heap in use 72.0 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 7.3 MiB, ram 1.5 MiB
+[  528.468] glbridge: 26 frames in 32.1 s (0.8 fps), longest frame 28028 ms, 24 texture uploads
+[  534.151] mem: heap in use 70.6 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 7.4 MiB, ram 1.5 MiB
+[  538.666] glbridge: 61 frames in 10.2 s (6.0 fps), longest frame 2882 ms, 40 texture uploads
+[  548.794] glbridge: 55 frames in 10.1 s (5.4 fps), longest frame 294 ms, 0 texture uploads
+[  549.175] mem: heap in use 77.2 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 11.2 MiB, ram 3.5 MiB
+[  564.190] mem: heap in use 77.5 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 11.1 MiB, ram 3.5 MiB
+[  566.918] glbridge: 4 frames in 18.1 s (0.2 fps), longest frame 17694 ms, 13 texture uploads
+[  579.211] mem: heap in use 75.0 MiB (arena 161.6 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 13.8 MiB, ram 3.5 MiB
+[  581.370] glbridge: 53 frames in 14.5 s (3.7 fps), longest frame 10432 ms, 9 texture uploads
+[  594.232] mem: heap in use 120.9 MiB (arena 182.5 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 1.5 MiB, ram 1.5 MiB
+[  599.742] glbridge: 122 frames in 18.4 s (6.6 fps), longest frame 16342 ms, 12 texture uploads
+[  609.248] mem: heap in use 78.8 MiB (arena 182.5 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 20.2 MiB, ram 5.5 MiB
+[  609.857] glbridge: 96 frames in 10.1 s (9.5 fps), longest frame 203 ms, 0 texture uploads
+[  620.012] glbridge: 48 frames in 10.2 s (4.7 fps), longest frame 306 ms, 4 texture uploads
+[  624.262] mem: heap in use 78.6 MiB (arena 182.5 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 10.3 MiB, ram 5.5 MiB
+[  630.022] glbridge: 123 frames in 10.0 s (12.3 fps), longest frame 1279 ms, 24 texture uploads
+[  639.283] mem: heap in use 63.8 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 0.9 MiB, ram 0.9 MiB
+[  654.300] mem: heap in use 63.8 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 0.9 MiB, ram 0.9 MiB
+[  658.105] glbridge: 140 frames in 28.1 s (5.0 fps), longest frame 23002 ms, 8 texture uploads
+[  668.269] glbridge: 211 frames in 10.2 s (20.8 fps), longest frame 823 ms, 20 texture uploads
+[  669.322] mem: heap in use 66.1 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 5.0 MiB, ram 2.9 MiB
+[  678.283] glbridge: 185 frames in 10.0 s (18.5 fps), longest frame 840 ms, 11 texture uploads
+[  684.344] mem: heap in use 66.9 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 13.0 MiB, ram 2.9 MiB
+[  688.289] glbridge: 125 frames in 10.0 s (12.5 fps), longest frame 1208 ms, 28 texture uploads
+[  698.315] glbridge: 171 frames in 10.0 s (17.1 fps), longest frame 1394 ms, 16 texture uploads
+[  699.363] mem: heap in use 79.4 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 11.0 MiB, ram 1.4 MiB
+[  708.337] glbridge: 115 frames in 10.0 s (11.5 fps), longest frame 1406 ms, 22 texture uploads
+[  714.379] mem: heap in use 71.1 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 10.7 MiB, ram 1.7 MiB
+[  718.369] glbridge: 133 frames in 10.0 s (13.3 fps), longest frame 258 ms, 0 texture uploads
+[  728.412] glbridge: 160 frames in 10.0 s (15.9 fps), longest frame 255 ms, 0 texture uploads
+[  729.394] mem: heap in use 71.2 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 10.7 MiB, ram 1.7 MiB
+[  738.575] glbridge: 167 frames in 10.2 s (16.4 fps), longest frame 284 ms, 9 texture uploads
+[  744.409] mem: heap in use 70.7 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 7.4 MiB, ram 1.7 MiB
+[  748.582] glbridge: 145 frames in 10.0 s (14.5 fps), longest frame 557 ms, 3 texture uploads
+[  758.626] glbridge: 203 frames in 10.0 s (20.2 fps), longest frame 250 ms, 13 texture uploads
+[  759.441] mem: heap in use 68.3 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 5.3 MiB, ram 0.6 MiB
+[  768.717] glbridge: 129 frames in 10.1 s (12.8 fps), longest frame 371 ms, 13 texture uploads
+[  774.459] mem: heap in use 72.7 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 7.6 MiB, ram 2.9 MiB
+[  778.752] glbridge: 111 frames in 10.0 s (11.1 fps), longest frame 248 ms, 0 texture uploads
+[  788.756] glbridge: 158 frames in 10.0 s (15.8 fps), longest frame 657 ms, 5 texture uploads
+[  789.526] mem: heap in use 66.1 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 10.2 MiB, ram 2.9 MiB
+[  798.818] glbridge: 120 frames in 10.1 s (11.9 fps), longest frame 835 ms, 14 texture uploads
+[  804.549] mem: heap in use 73.3 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 10.1 MiB, ram 0.9 MiB
+[  818.069] glbridge: 43 frames in 19.3 s (2.2 fps), longest frame 15314 ms, 4 texture uploads
+[  819.568] mem: heap in use 73.6 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 10.1 MiB, ram 0.9 MiB
+[  828.260] glbridge: 130 frames in 10.2 s (12.8 fps), longest frame 251 ms, 0 texture uploads
+[  834.588] mem: heap in use 72.3 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 10.1 MiB, ram 0.9 MiB
+[  838.459] glbridge: 145 frames in 10.2 s (14.2 fps), longest frame 230 ms, 0 texture uploads
+[  848.475] glbridge: 147 frames in 10.0 s (14.7 fps), longest frame 244 ms, 0 texture uploads
+[  849.609] mem: heap in use 72.7 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 10.1 MiB, ram 0.9 MiB
+[  864.593] glbridge: 16 frames in 16.1 s (1.0 fps), longest frame 15449 ms, 0 texture uploads
+[  864.629] mem: heap in use 72.8 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 10.1 MiB, ram 0.9 MiB
+[  879.649] mem: heap in use 73.1 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 10.1 MiB, ram 0.9 MiB
+[  879.791] glbridge: 2 frames in 15.2 s (0.1 fps), longest frame 15084 ms, 0 texture uploads
+[  894.662] mem: heap in use 73.3 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 10.1 MiB, ram 0.9 MiB
+[  909.679] mem: heap in use 73.8 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 10.1 MiB, ram 0.9 MiB
+[  920.035] glbridge: 121 frames in 40.2 s (3.0 fps), longest frame 33420 ms, 28 texture uploads
+[  924.701] mem: heap in use 100.3 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 15.8 MiB, ram 3.8 MiB
+[  930.114] glbridge: 37 frames in 10.1 s (3.7 fps), longest frame 4841 ms, 16 texture uploads
+[  939.717] mem: heap in use 88.6 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 13.5 MiB, ram 5.8 MiB
+[  954.739] mem: heap in use 88.6 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 13.5 MiB, ram 5.8 MiB
+[  956.320] glbridge: 23 frames in 26.2 s (0.9 fps), longest frame 24472 ms, 12 texture uploads
+[  966.350] glbridge: 90 frames in 10.0 s (9.0 fps), longest frame 294 ms, 19 texture uploads
+[  969.752] mem: heap in use 79.7 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 11.4 MiB, ram 3.8 MiB
+[  976.376] glbridge: 94 frames in 10.0 s (9.4 fps), longest frame 208 ms, 0 texture uploads
+[  984.769] mem: heap in use 68.8 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 9.1 MiB, ram 3.5 MiB
+[  987.445] glbridge: 143 frames in 11.1 s (12.9 fps), longest frame 1198 ms, 26 texture uploads
+[  999.792] mem: heap in use 72.9 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 9.6 MiB, ram 1.8 MiB
+[ 1011.736] glbridge: 157 frames in 24.3 s (6.5 fps), longest frame 17538 ms, 9 texture uploads
+[ 1014.813] mem: heap in use 73.4 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 9.6 MiB, ram 1.8 MiB
+[ 1021.765] glbridge: 1 frames in 10.0 s (0.1 fps), longest frame 10030 ms, 1 texture uploads
+[ 1029.832] mem: heap in use 71.3 MiB (arena 176.9 of 286.0 MiB) | user RAM free 25.0 MiB | VitaGL free: vram 7.0 MiB, ram 2.7 MiB
+[ 1031.769] glbridge: 157 frames in 10.0 s (15.7 fps), longest frame 770 ms, 21 texture uploads

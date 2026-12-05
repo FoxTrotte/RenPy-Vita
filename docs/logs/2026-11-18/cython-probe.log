@@ -1,0 +1,8 @@
+=== RenPy-Vita Cython module probe ===
+[ OK ] registered built-in modules renpy, renpy.pydict
+[ OK ] found stdlib app0:/python312.zip
+[ OK ] Py_InitializeFromConfig, Python 3.12.8 (main, Nov 17 2026, 02:36:04) [GCC 15.2.0]
+[ OK ] imported renpy.pydict
+[INFO] (old_snapshot, changes) = ({'alpha': 1, 'beta': 2, 'gamma': 3}, {'beta': 2, 'gamma': 3, 'delta': 'DELETED'})
+[ OK ] renpy.pydict DictItems/find_changes
+=== RESULT: PASS ===

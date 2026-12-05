@@ -1,0 +1,22 @@
+--- a/Python/thread_pthread.h
++++ b/Python/thread_pthread.h
+@@ -141,9 +141,19 @@
+     // XXX We need to check the return code?
+     pthread_condattr_init(&ca);
+     // XXX We need to run pthread_condattr_destroy() during runtime fini.
++#ifndef __vita__
+     if (pthread_condattr_setclock(&ca, CLOCK_MONOTONIC) == 0) {
+         condattr_monotonic = &ca;  // Use monotonic clock
+     }
++#else
++    // RenPy-Vita: the Vita's pthread-embedded accepts
++    // pthread_condattr_setclock(CLOCK_MONOTONIC) but pthread_cond_timedwait
++    // ignores it and always measures the deadline against CLOCK_REALTIME
++    // (sem_timedwait -> pte_relmillisecs -> ftime). A monotonic deadline is
++    // then decades in the past and every timed wait (GIL hand-off,
++    // Lock.acquire(timeout), Condition/Event.wait) returns at once
++    // (TEST_REPORT 7al). Keep the system clock, which it does honour.
++#endif
+ # undef ca
+ #endif  // CONDATTR_MONOTONIC
+ }

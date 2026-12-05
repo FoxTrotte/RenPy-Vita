@@ -1,0 +1,141 @@
+=== THREADS ===
+    RPVT00001
+        ID: 0x40010003
+        Stop reason: 0x30004 (Data abort exception)
+        Status: 0x1 (Running)
+        PC: 0x81b186fe (RenPyVita@1 + 0xae76fe)
+    SceCommonDialogWorker
+        ID: 0x400100c3
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe0007764 (SceLibKernel@1 + 0x6304)
+    vitaGL Garbage Collector
+        ID: 0x4001011b
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe0007764 (SceLibKernel@1 + 0x6304)
+    SceGxmDisplayQueue
+        ID: 0x40010127
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe0007b74 (SceLibKernel@1 + 0x6714)
+    pthread
+        ID: 0x40640205
+        Stop reason: 0x0 (No reason)
+        Status: 0x2 ()
+        PC: 0xe0007764 (SceLibKernel@1 + 0x6304)
+    pthread
+        ID: 0x400c0305
+        Stop reason: 0x0 (No reason)
+        Status: 0x2 ()
+        PC: 0xe0007764 (SceLibKernel@1 + 0x6304)
+    SDLTimer
+        ID: 0x40560365
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe0007764 (SceLibKernel@1 + 0x6304)
+    SDLAudioP1
+        ID: 0x403603fb
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0x81babac8 (RenPyVita@1 + 0xb7aac8)
+    pthread
+        ID: 0x404203fd
+        Stop reason: 0x0 (No reason)
+        Status: 0x2 ()
+        PC: 0xe0007764 (SceLibKernel@1 + 0x6304)
+
+=== THREAD "RPVT00001" <0x40010003> CRASHED (Data abort exception) ===
+
+DISASSEMBLY AROUND PC: 0x81b186fe (ARM):
+
+81ae76ee <scene_reset+0x1da>:
+81ae76ee:	8266      	.short	0x8266
+81ae76f0:	82667b40 	.word	0x82667b40
+81ae76f4:	3008      	adds	r0, #8
+81ae76f6:	f092 eb94 	blx	81b79e20 <sceGxmColorSurfaceGetData>
+81ae76fa:	6835      	ldr	r5, [r6, #0]
+81ae76fc:	6e6b      	ldr	r3, [r5, #100]	@ 0x64
+!!! 		69da      	ldr	r2, [r3, #28] !!!
+81ae7700:	4290      	cmp	r0, r2
+81ae7702:	f000 8118 	beq.w	81ae7936 <scene_reset+0x422>
+81ae7706:	e9d3 2003 	ldrd	r2, r0, [r3, #12]
+81ae770a:	8b59      	ldrh	r1, [r3, #26]
+81ae770c:	Address 0x81ae770c is out of bounds.
+
+
+
+DISASSEMBLY AROUND LR: 0x81b186fa (Thumb):
+
+81ae76ea <scene_reset+0x1d6>:
+81ae76ea:	e747      	b.n	81ae757c <scene_reset+0x68>
+81ae76ec:	82667cb8 	.word	0x82667cb8
+81ae76f0:	82667b40 	.word	0x82667b40
+81ae76f4:	3008      	adds	r0, #8
+81ae76f6:	f092 eb94 	blx	81b79e20 <sceGxmColorSurfaceGetData>
+!!! 		6835      	ldr	r5, [r6, #0] !!!
+81ae76fc:	6e6b      	ldr	r3, [r5, #100]	@ 0x64
+81ae76fe:	69da      	ldr	r2, [r3, #28]
+81ae7700:	4290      	cmp	r0, r2
+81ae7702:	f000 8118 	beq.w	81ae7936 <scene_reset+0x422>
+81ae7706:	e9d3 2003 	ldrd	r2, r0, [r3, #12]
+
+REGISTERS:
+    R0: 0x0
+    R1: 0x648f159a
+    R2: 0x8289a634
+    R3: 0x0
+    R4: 0x827772d8
+    R5: 0x82905b30
+    R6: 0x82905b28
+    R7: 0x822ff3dc
+    R8: 0x83d99508
+    R9: 0x82b10460
+    R10: 0x82218c2c
+    R11: 0x8222895c
+    R12: 0xe009c45c
+    SP: 0x8217fb20
+    PC: 0x81b186fe (RenPyVita@1 + 0xae76fe)
+    LR: 0x81b186fb (RenPyVita@1 + 0xae76fb)
+
+STACK CONTENTS AROUND SP:
+          0x8217fae0: 0x8217faf8
+          0x8217fae4: 0x8217fda8
+          0x8217fae8: 0x8319e8e8
+          0x8217faec: 0x8217fb84
+          0x8217faf0: 0x83193af0
+          0x8217faf4: 0x82aa95a0
+          0x8217faf8: 0x82a30130
+          0x8217fafc: 0x82aa9520
+          0x8217fb00: 0x82eef1a0
+          0x8217fb04: 0x82261960 (RenPyVita@2 + 0x61960)
+          0x8217fb08: 0x8319c3f8
+          0x8217fb0c: 0x814bf835 (RenPyVita@1 + 0x48e835)
+          0x8217fb10: 0x3fffffff
+          0x8217fb14: 0x82a301ae
+          0x8217fb18: 0x827772d8 (RenPyVita@2 + 0x5772d8)
+          0x8217fb1c: 0x81b1866b (RenPyVita@1 + 0xae766b)
+    SP => 0x8217fb20: 0x841d0308
+          0x8217fb24: 0x8217fb88
+          0x8217fb28: 0x81496cdd (RenPyVita@1 + 0x465cdd)
+          0x8217fb2c: 0x839b37d8
+          0x8217fb30: 0x82232390 (RenPyVita@2 + 0x32390)
+          0x8217fb34: 0x1
+          0x8217fb38: 0x839b37f8
+          0x8217fb3c: 0x814c18b7 (RenPyVita@1 + 0x4908b7)
+          0x8217fb40: 0x841d4900
+          0x8217fb44: 0x841d48f0
+          0x8217fb48: 0x8319c3f8
+          0x8217fb4c: 0x841d4900
+          0x8217fb50: 0x0
+          0x8217fb54: 0x814c18b7 (RenPyVita@1 + 0x4908b7)
+          0x8217fb58: 0x841d4900
+          0x8217fb5c: 0x82777ce8 (RenPyVita@2 + 0x577ce8)
+          0x8217fb60: 0x4000
+          0x8217fb64: 0x0
+          0x8217fb68: 0x9ad0
+          0x8217fb6c: 0x83d99508
+          0x8217fb70: 0x82b10460
+          0x8217fb74: 0x82218c2c (RenPyVita@2 + 0x18c2c)
+          0x8217fb78: 0x8222895c (RenPyVita@2 + 0x2895c)
+          0x8217fb7c: 0x81b1f1f7 (RenPyVita@1 + 0xaee1f7)

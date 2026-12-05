@@ -1,0 +1,17 @@
+--- a/renpy/gl2/gl2draw.pyx	2026-11-22 02:20:11.960306854 +0100
++++ b/renpy/gl2/gl2draw.pyx	2026-11-22 02:20:23.677940730 +0100
+@@ -1178,7 +1178,13 @@
+                 what.add_mipmap()
+             return what
+ 
+-        if what.cached_texture is not None:
++        # RenPy-Vita (native patch 0002, TEST_REPORT 7bj): the image cache stores
++        # the result of load_texture() as cached_texture, and for a surface
++        # larger than the maximum texture size that is a Render of tiles, not
++        # a Texture. Returning it here made load_all_textures fail with
++        # "Cannot convert Render to GL2Model" when such an image is a mesh
++        # child (shaders, matrixcolor, blur...). Render the tiles instead.
++        if what.cached_texture is not None and isinstance(what.cached_texture, Texture):
+             if need_mipmap:
+                 what.cached_texture.add_mipmap()
+             return what.cached_texture

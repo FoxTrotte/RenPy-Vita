@@ -1,0 +1,26 @@
+# Build outputs
+/build-vita/
+/build-host/
+/build-*/
+*.elf
+*.velf
+*.self
+*.vpk
+*.o
+*.a
+param.sfo
+eboot.bin
+
+# Host caches and Python
+__pycache__/
+*.pyc
+.venv/
+.cache/
+.renpy-vita-cache/
+
+# Editor / OS noise
+.DS_Store
+*.swp
+*~
+*:Zone.Identifier
+.ruff_cache/

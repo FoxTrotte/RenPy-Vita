@@ -1,0 +1,33 @@
+--- a/Modules/Setup.stdlib.in	2024-12-03 19:42:41.000000000 +0100
++++ b/Modules/Setup.stdlib.in	2026-11-08 01:07:59.644758426 +0100
+@@ -23,7 +23,7 @@
+ 
+ # Build modules statically or as shared extensions
+ # *shared* / *static*
+-*@MODULE_BUILDTYPE@*
++*static*
+ 
+ 
+ ############################################################################
+@@ -116,10 +116,10 @@
+ @MODULE_NIS_TRUE@nis nismodule.c
+ # needs sys/soundcard.h or linux/soundcard.h (Linux, FreeBSD)
+ @MODULE_OSSAUDIODEV_TRUE@ossaudiodev ossaudiodev.c
+-@MODULE__POSIXSUBPROCESS_TRUE@_posixsubprocess _posixsubprocess.c
+-@MODULE_RESOURCE_TRUE@resource resource.c
++#@MODULE__POSIXSUBPROCESS_TRUE@_posixsubprocess _posixsubprocess.c
++#@MODULE_RESOURCE_TRUE@resource resource.c
+ @MODULE_SELECT_TRUE@select selectmodule.c
+ @MODULE__SOCKET_TRUE@_socket socketmodule.c
+ # AIX has shadow passwords, but does not provide getspent API
+ @MODULE_SPWD_TRUE@spwd spwdmodule.c
+ @MODULE_SYSLOG_TRUE@syslog syslogmodule.c
+@@ -127,7 +127,7 @@
+ 
+ # multiprocessing
+ @MODULE__POSIXSHMEM_TRUE@_posixshmem _multiprocessing/posixshmem.c
+-@MODULE__MULTIPROCESSING_TRUE@_multiprocessing _multiprocessing/multiprocessing.c _multiprocessing/semaphore.c
++#@MODULE__MULTIPROCESSING_TRUE@_multiprocessing _multiprocessing/multiprocessing.c _multiprocessing/semaphore.c
+ 
+ 
+ ############################################################################

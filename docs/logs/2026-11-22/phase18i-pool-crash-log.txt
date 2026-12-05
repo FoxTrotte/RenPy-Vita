@@ -1,0 +1,36 @@
+[    0.009] RenPy-Vita 0.1.0 (RPVT00001) starting
+[    0.009] log file: ux0:data/RenPy-Vita/log.txt
+[    0.010] build: host | host
+[    0.010] app: RenPy-Vita 0.1.0 title=RPVT00001
+[    0.016] startup: S1 ctor101-reached
+[    0.016] startup: S2 ctor65535-reached
+[    0.016] S3 main-reached (constructors: first=ran last=ran)
+[    0.017] S0 imm_anchor=0x8114A96D reloc_anchor=0x8114A96D delta=0
+[    0.017] S0 image loaded at its link address (or no relocations exist)
+[    0.018] S5 init_array start=0x82200000 end=0x82200024 count=9
+[    0.027] S6 modid=0x40010001 name=RenPyVita
+[    0.042] S6 seg0 vaddr=0x81070000 memsz=0x010DF45C
+[    0.048] S6 seg1 vaddr=0x82200000 memsz=0x00794384
+[    0.054] S6 seg2 vaddr=0x00000000 memsz=0x00000000
+[    0.061] S7 firmware=3.73 code=0x03730000
+[    0.070] S8 memory available=1 size=16 ram_free=0x07000000 cdram_free=0x07000000 phycont_free=0x01A00000
+[    0.080] heap: newlib heap 222 MiB (user RAM free before it: 334 MiB; SDK default 128 MiB) - D-042
+[    0.094] webp: libwebp (vdpm 1.6.0) lossy OK exact | alpha OK exact | lossless OK exact -> PASS
+[    0.108] webp: SDL_image IMG_Load_RW: lossy OK | alpha OK | lossless OK
+[    0.123] memory at launch: ram_free=117440512 cdram_free=117440512 phycont_free=27262976
+[    0.182] shader compiler: ur0:data/libshacccg.suprx
+[    2.038] renderer: vglInitWithCustomSizes returned 0 (0 = normal full-resolution init, 1 = resolution was clamped)
+[    2.045] renderer: VitaGL initialised, 960x544, legacy 1 MiB + ram 72 MiB + vram 104 MiB + phycont 2 MiB + cdlg 1 MiB pools, no MSAA (D-044)
+[    2.055] GL_VENDOR: Rinnegatamante
+[    2.065] GL_RENDERER: SGX543MP4+
+[    2.075] GL_VERSION: OpenGL ES 2.0 VitaGL
+[    2.087] GL_MAX_TEXTURE_SIZE: 4096
+[    2.102] GL_MAX_RENDERBUFFER_SIZE: 4096
+[    2.108] GL_MAX_VIEWPORT_DIMS: 4096 x 4096
+[    2.113] GL_EXTENSIONS: GL_AMD_compressed_ATC_texture GL_ARB_fragment_shader GL_ARB_framebuffer_object GL_ARB_get_program_binary GL_ARB_multitexture GL_ARB_sampler_objects GL_ARB_shading_language_100 GL_ARB_texture_compression GL_ARB_texture_compression_rgtc GL_ARB_vertex_buffer_object GL_EXT_abgr GL_EXT_bgra GL_EXT_color_buffer_half_float GL_EXT_debug_marker GL_EXT_direct_state_access GL_EXT_draw_instanced GL_EXT_framebuffer_object GL_EXT_map_buffer_range GL_EXT_packed_depth_stencil GL_EXT_packed_float GL_EXT_read_format_bgra GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_dxt3 GL_EXT_texture_compression_dxt5 GL_EXT_texture_compression_s3tc GL_EXT_texture_env_add GL_EXT_texture_env_combine GL_ARB_texture_env_dot3 GL_EXT_texture_format_BGRA8888 GL_EXT_Cg_shader GL_IMG_texture_compression_pvrtc GL_IMG_user_clip_plane GL_NVX_gpu_memory_info GL_NV_fbo_color_attachments GL_OES_compressed_ETC1_RGB8_textur...
+[    3.134] renderer: proof frame drawn (clear + swap)
+[    4.738] picker: [0] boot_game | title="boot_game" (folder) | playable | Ren'Py ? py0 | rpyc=1 rpy=1 rpa=0 img=0 audio=0 video=0 bytes=545407 | exe=no icon=no | played 83s | Ren'Py version unknown
+[    4.751] picker: [1] Methods-1.0-market | title="Methods" (launcher) | playable | Ren'Py 8.3.0.24082114 py3 | rpyc=33 rpy=0 rpa=1 img=2 audio=0 video=0 bytes=352849243 | exe=yes icon=no | played 1903s
+[    4.764] picker: [2] Echo-1.01-pc | title="Echo" (config.name) | unsupported | Ren'Py 7.2.2 py2 | rpyc=49 rpy=48 rpa=0 img=1045 audio=305 video=1 bytes=696597604 | exe=yes icon=yes | played 0s | made with Ren'Py 7.2.2 (Python 2); needs Ren'Py 8
+[    4.776] picker: 3 entries (2 playable) in 0.60 s
+[    4.791] picker: ready (D-040); X play, Triangle options

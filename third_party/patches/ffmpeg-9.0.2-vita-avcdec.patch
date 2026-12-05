@@ -1,0 +1,34 @@
+diff -ru a/configure b/configure
+--- a/configure	2026-11-22 22:22:09.194849335 +0100
++++ b/configure	2026-11-22 22:22:09.220871430 +0100
+@@ -3630,6 +3630,7 @@
+ h264_amf_decoder_deps="amf"
+ h264_cuvid_decoder_deps="cuvid"
+ h264_cuvid_decoder_select="h264_mp4toannexb_bsf"
++h264_vita_decoder_select="h264_mp4toannexb_bsf h264parse"
+ h264_d3d12va_encoder_select="cbs_h264 d3d12va_encode"
+ h264_mediacodec_decoder_deps="mediacodec"
+ h264_mediacodec_decoder_select="h264_mp4toannexb_bsf h264_parser"
+diff -ru a/libavcodec/Makefile b/libavcodec/Makefile
+--- a/libavcodec/Makefile	2026-11-22 22:22:09.194730034 +0100
++++ b/libavcodec/Makefile	2026-11-22 22:22:09.219843648 +0100
+@@ -433,6 +433,7 @@
+ OBJS-$(CONFIG_H264_AMF_ENCODER)        += amfenc_h264.o
+ OBJS-$(CONFIG_H264_AMF_DECODER)        += amfdec.o
+ OBJS-$(CONFIG_H264_CUVID_DECODER)      += cuviddec.o
++OBJS-$(CONFIG_H264_VITA_DECODER)       += vitaavcdec.o
+ OBJS-$(CONFIG_H264_D3D12VA_ENCODER)    += d3d12va_encode_h264.o h264_levels.o \
+                                           h2645data.o hw_base_encode_h264.o
+ OBJS-$(CONFIG_H264_MEDIACODEC_DECODER) += mediacodecdec.o
+diff -ru a/libavcodec/allcodecs.c b/libavcodec/allcodecs.c
+--- a/libavcodec/allcodecs.c	2026-11-22 22:22:09.194805625 +0100
++++ b/libavcodec/allcodecs.c	2026-11-22 22:22:09.219537297 +0100
+@@ -864,6 +864,8 @@
+ extern const FFCodec ff_h264_amf_encoder;
+ extern const FFCodec ff_h264_amf_decoder;
+ extern const FFCodec ff_h264_cuvid_decoder;
++/* RenPy-Vita: the Vita's hardware decoder (SceAvcdec); configure reads the next line */
++extern const FFCodec ff_h264_vita_decoder;
+ extern const FFCodec ff_h264_d3d12va_encoder;
+ extern const FFCodec ff_h264_mf_encoder;
+ extern const FFCodec ff_h264_nvenc_encoder;

@@ -1,0 +1,65 @@
+--- a/renpy/display/render.pyx
++++ b/renpy/display/render.pyx
+@@ -71,6 +71,47 @@
+ # false otherwise.
+ models = False
+ 
++# RenPy-Vita (native patch 0008, D-067, TEST_REPORT 7cj): True when the
++# image cache uploads half-size textures (D-063/D-064, set by the launcher).
++# Render.canvas() then uploads its surface at half size too, in games drawn
++# at half the screen's pixels per game pixel or less.
++_renpyvita_canvas_half = False
++
++
++def _renpyvita_half_canvas(surf, width, height):
++    """
++    RenPy-Vita (0008): a half-size texture of a canvas surface, drawn at
++    the canvas's size, or None to keep upstream's full-size upload. A
++    1920x1080 drawing game uploaded an 8 MB texture per stroke and ran the
++    Vita's GPU memory dry (1-4 s per frame); half size is 2 MB and the screen
++    shows no more.
++    """
++
++    draw = renpy.display.draw
++
++    if draw is None or getattr(draw, "draw_per_virt", 1.0) > 0.51:
++        return None
++
++    sw, sh = surf.get_size()
++    if sw < 2 or sh < 2 or width <= 0 or height <= 0:
++        return None
++
++    tex = draw.load_texture(surf, False, { "renpyvita_half" : True })
++    tw, th = tex.get_size()
++
++    if (tw, th) == (sw, sh):
++        # The loader kept the full size (no CPU premultiply path, or the
++        # half size would not fit in one texture).
++        return tex
++
++    # As the image cache's half-size images (vita_launcher IMAGE_HALF): the
++    # child maps the canvas's layout units onto the texture's pixels.
++    rv = Render(width, height)
++    rv.forward = Matrix2D(tw / width, 0, 0, th / height)
++    rv.reverse = Matrix2D(width / tw, 0, 0, height / th)
++    rv.blit(tex, (0, 0))
++    return rv
++
+ def adjust_render_cache_times(old_time, new_time):
+     """
+     This adjusts the render cache such that if a render starts at
+@@ -1564,6 +1605,14 @@
+ 
+         mutated_surface(surf)
+ 
++        # RenPy-Vita (0008): half-size upload; the game still draws on the
++        # full-size surface.
++        if _renpyvita_canvas_half and models:
++            half = _renpyvita_half_canvas(surf, self.width, self.height)
++            if half is not None:
++                self.blit(half, (0, 0))
++                return Canvas(surf)
++
+         self.blit(surf, (0, 0))
+ 
+         return Canvas(surf)

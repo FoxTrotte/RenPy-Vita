@@ -1,0 +1,82 @@
+=== THREADS ===
+    RPVT00001
+        ID: 0x40010003
+        Stop reason: 0x0 (No reason)
+        Status: 0x1 (Running)
+        PC: 0x81525f52 (RenPyVita@1 + 0x4e0f52)
+    SceCommonDialogWorker
+        ID: 0x400100c3
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe0007764 (SceLibKernel@1 + 0x6304)
+    vitaGL Garbage Collector
+        ID: 0x4001011b
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe0007764 (SceLibKernel@1 + 0x6304)
+    SceGxmDisplayQueue
+        ID: 0x40010127
+        Stop reason: 0x0 (No reason)
+        Status: 0x8 (Waiting)
+        PC: 0xe0007b74 (SceLibKernel@1 + 0x6714)
+    pthread
+        ID: 0x400c0305
+        Stop reason: 0x0 (No reason)
+        Status: 0x2 ()
+        PC: 0xe0007764 (SceLibKernel@1 + 0x6304)
+    pthread
+        ID: 0x402b0383
+        Stop reason: 0x30004 (Data abort exception)
+        Status: 0x1 (Running)
+        PC: 0x81b97cc4 (RenPyVita@1 + 0xb52cc4)
+
+=== THREAD "pthread" <0x402b0383> CRASHED (Data abort exception) ===
+
+DISASSEMBLY AROUND PC: 0x81b97cc4 (ARM):
+
+81b52cb4 <strlcpy+0x5c>:
+	...
+
+81b52cc0 <strlen>:
+81b52cc0:	f890 f000 	pld	[r0]
+!!! 		e96d 4502 	strd	r4, r5, [sp, #-8]! !!!
+81b52cc8:	f020 0107 	bic.w	r1, r0, #7
+81b52ccc:	f06f 0c00 	mvn.w	ip, #0
+81b52cd0:	f010 0407 	ands.w	r4, r0, #7
+
+
+DISASSEMBLY AROUND LR: 0x81b8fc10 (Thumb):
+
+81b4ac00 <__resolve_path+0x144>:
+81b4ac00:	8f01      	ldrh	r1, [r0, #56]	@ 0x38
+81b4ac02:	eba0 060a 	sub.w	r6, r0, sl
+81b4ac06:	2c00      	cmp	r4, #0
+81b4ac08:	d189      	bne.n	81b4ab1e <__resolve_path+0x62>
+81b4ac0a:	e7cd      	b.n	81b4aba8 <__resolve_path+0xec>
+81b4ac0c:	f008 f858 	bl	81b52cc0 <strlen>
+!!! 		f5b0 6f80 	cmp.w	r0, #1024	@ 0x400 !!!
+81b4ac14:	4604      	mov	r4, r0
+81b4ac16:	d2e0      	bcs.n	81b4abda <__resolve_path+0x11e>
+81b4ac18:	f10d 0908 	add.w	r9, sp, #8
+81b4ac1c:	1c42      	adds	r2, r0, #1
+81b4ac1e:	4629      	mov	r1, r5
+
+REGISTERS:
+    R0: 0x83f90134
+    R1: 0x82173190
+    R2: 0x4
+    R3: 0x64
+    R4: 0x83f90130
+    R5: 0x83f90134
+    R6: 0x831f5210
+    R7: 0x1
+    R8: 0x200000
+    R9: 0x82a7ecd0
+    R10: 0x82173190
+    R11: 0x1
+    R12: 0x83f90133
+    SP: 0x82172958
+    PC: 0x81b97cc4 (RenPyVita@1 + 0xb52cc4)
+    LR: 0x81b8fc11 (RenPyVita@1 + 0xb4ac11)
+
+STACK CONTENTS AROUND SP:

@@ -1,0 +1,194 @@
+[    0.006] RenPy-Vita 0.1.0 (RPVT00001) starting
+[    0.006] log file: ux0:data/RenPy-Vita/log.txt
+[    0.007] build: host | host
+[    0.007] app: RenPy-Vita 0.1.0 title=RPVT00001
+[    0.013] startup: S1 ctor101-reached
+[    0.013] startup: S2 ctor65535-reached
+[    0.014] S3 main-reached (constructors: first=ran last=ran)
+[    0.014] S0 imm_anchor=0x8113F7B1 reloc_anchor=0x8113F7B1 delta=0
+[    0.015] S0 image loaded at its link address (or no relocations exist)
+[    0.015] S5 init_array start=0x82200000 end=0x82200024 count=9
+[    0.024] S6 modid=0x40010001 name=RenPyVita
+[    0.030] S6 seg0 vaddr=0x81065000 memsz=0x010C9BCC
+[    0.036] S6 seg1 vaddr=0x82200000 memsz=0x00793BE4
+[    0.044] S6 seg2 vaddr=0x00000000 memsz=0x00000000
+[    0.054] S7 firmware=3.73 code=0x03730000
+[    0.063] S8 memory available=1 size=16 ram_free=0x06200000 cdram_free=0x07000000 phycont_free=0x01A00000
+[    0.075] memory at launch: ram_free=102760448 cdram_free=117440512 phycont_free=27262976
+[    0.087] shader compiler: ur0:data/libshacccg.suprx
+[    1.090] renderer: vglInitWithCustomSizes returned 0 (0 = normal full-resolution init, 1 = resolution was clamped)
+[    1.098] renderer: VitaGL initialised, 960x544, legacy 1 MiB + ram 12 MiB + vram 96 MiB + phycont 2 MiB + cdlg 1 MiB pools
+[    1.104] GL_VENDOR: Rinnegatamante
+[    1.112] GL_RENDERER: SGX543MP4+
+[    1.122] GL_VERSION: OpenGL ES 2.0 VitaGL
+[    1.131] GL_MAX_TEXTURE_SIZE: 4096
+[    1.143] GL_MAX_RENDERBUFFER_SIZE: 4096
+[    1.154] GL_MAX_VIEWPORT_DIMS: 4096 x 4096
+[    1.167] GL_EXTENSIONS: GL_AMD_compressed_ATC_texture GL_ARB_fragment_shader GL_ARB_framebuffer_object GL_ARB_get_program_binary GL_ARB_multitexture GL_ARB_sampler_objects GL_ARB_shading_language_100 GL_ARB_texture_compression GL_ARB_texture_compression_rgtc GL_ARB_vertex_buffer_object GL_EXT_abgr GL_EXT_bgra GL_EXT_color_buffer_half_float GL_EXT_debug_marker GL_EXT_direct_state_access GL_EXT_draw_instanced GL_EXT_framebuffer_object GL_EXT_map_buffer_range GL_EXT_packed_depth_stencil GL_EXT_packed_float GL_EXT_read_format_bgra GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_dxt3 GL_EXT_texture_compression_dxt5 GL_EXT_texture_compression_s3tc GL_EXT_texture_env_add GL_EXT_texture_env_combine GL_ARB_texture_env_dot3 GL_EXT_texture_format_BGRA8888 GL_EXT_Cg_shader GL_IMG_texture_compression_pvrtc GL_IMG_user_clip_plane GL_NVX_gpu_memory_info GL_NV_fbo_color_attachments GL_OES_compressed_ETC1_RGB8_textur...
+[    2.191] renderer: proof frame drawn (clear + swap)
+[    2.375] asset: loaded app0:assets/background.jpg: 960x544, 3 source channel(s), 2088960 decoded bytes
+[    2.397] renderer: texture id=1 960x544 (2088960 bytes)
+[    2.428] asset: loaded app0:assets/sprite.png: 256x256, 4 source channel(s), 262144 decoded bytes
+[    2.441] renderer: texture id=2 256x256 (262144 bytes)
+[    2.467] asset: loaded app0:assets/sprite_opaque.png: 256x256, 4 source channel(s), 262144 decoded bytes
+[    2.482] renderer: texture id=3 256x256 (262144 bytes)
+[    2.586] asset: loaded app0:assets/photo.jpg: 512x512, 3 source channel(s), 1048576 decoded bytes
+[    2.600] renderer: texture id=4 512x512 (1048576 bytes)
+[    2.606] app: ready; controls: stick/dpad move, L/R scale, Square/Circle opacity, Select/L3 scene, R3 animation, R1 texture, L1 large texture, Triangle debug, Start exit
+[    2.614] renderer: textures=4 bytes=3661824
+[    2.623] selftest: phase 1/8 "1 layer" layers=1 opaque=0 large=0 animate_all=0
+[    2.633] selftest: automatic sequence of 8 phases; Select switches to manual, Start exits
+[    2.661] stats: fps=26.8 median=16.14ms p95=16.14ms layers=1 sprites=3 draws=15 binds=3 submit=15.62ms
+[    2.675] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[    3.676] stats: fps=60.1 median=16.66ms p95=16.70ms layers=1 sprites=3 draws=15 binds=3 submit=2.56ms
+[    3.682] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[    4.677] stats: fps=59.9 median=16.66ms p95=16.70ms layers=1 sprites=3 draws=15 binds=3 submit=2.65ms
+[    4.685] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[    5.628] selftest: result "1 layer" median=16.66ms p95=16.70ms fps=59.9 draws=15 sprites=3
+[    5.637] selftest: phase 2/8 "10 layers" layers=10 opaque=0 large=0 animate_all=0
+[    5.677] stats: fps=60.0 median=16.66ms p95=26.01ms layers=10 sprites=12 draws=15 binds=3 submit=2.61ms
+[    5.689] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[    6.678] stats: fps=59.9 median=16.66ms p95=16.70ms layers=10 sprites=12 draws=15 binds=3 submit=2.63ms
+[    6.685] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[    7.680] stats: fps=59.9 median=16.66ms p95=16.70ms layers=10 sprites=12 draws=15 binds=3 submit=2.66ms
+[    7.689] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[    8.630] selftest: result "10 layers" median=16.66ms p95=16.70ms fps=59.9 draws=15 sprites=12
+[    8.642] selftest: phase 3/8 "30 layers" layers=30 opaque=0 large=0 animate_all=0
+[    8.680] stats: fps=59.9 median=16.68ms p95=29.80ms layers=30 sprites=32 draws=15 binds=3 submit=2.75ms
+[    8.687] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[    9.681] stats: fps=59.9 median=16.66ms p95=16.70ms layers=30 sprites=32 draws=15 binds=3 submit=2.78ms
+[    9.691] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   10.683] stats: fps=59.9 median=16.66ms p95=16.70ms layers=30 sprites=32 draws=15 binds=3 submit=2.78ms
+[   10.695] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   11.633] selftest: result "30 layers" median=16.66ms p95=16.70ms fps=59.9 draws=15 sprites=32
+[   11.640] selftest: phase 4/8 "60 layers" layers=60 opaque=0 large=0 animate_all=0
+[   11.683] stats: fps=59.9 median=16.70ms p95=18.86ms layers=60 sprites=62 draws=15 binds=3 submit=2.77ms
+[   11.693] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   12.685] stats: fps=59.9 median=16.66ms p95=16.71ms layers=60 sprites=62 draws=15 binds=3 submit=2.81ms
+[   12.697] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   13.686] stats: fps=59.9 median=16.66ms p95=16.70ms layers=60 sprites=62 draws=15 binds=3 submit=2.86ms
+[   13.692] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   14.636] selftest: result "60 layers" median=16.66ms p95=16.70ms fps=59.9 draws=15 sprites=62
+[   14.646] selftest: phase 5/8 "100 layers" layers=100 opaque=0 large=0 animate_all=0
+[   14.686] stats: fps=59.9 median=16.70ms p95=25.78ms layers=100 sprites=102 draws=15 binds=3 submit=3.08ms
+[   14.698] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   15.688] stats: fps=59.9 median=16.66ms p95=16.70ms layers=100 sprites=102 draws=15 binds=3 submit=3.09ms
+[   15.694] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   16.689] stats: fps=59.9 median=16.66ms p95=16.70ms layers=100 sprites=102 draws=15 binds=3 submit=3.09ms
+[   16.698] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   17.639] selftest: result "100 layers" median=16.66ms p95=16.70ms fps=59.9 draws=15 sprites=102
+[   17.652] selftest: phase 6/8 "100 layers, opaque" layers=100 opaque=1 large=0 animate_all=0
+[   17.689] stats: fps=59.9 median=16.26ms p95=30.26ms layers=100 sprites=102 draws=15 binds=3 submit=3.00ms
+[   17.696] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   18.690] stats: fps=59.9 median=16.66ms p95=16.71ms layers=100 sprites=102 draws=15 binds=3 submit=3.03ms
+[   18.700] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   19.641] selftest: result "100 layers, opaque" median=16.66ms p95=16.71ms fps=59.9 draws=15 sprites=102
+[   19.653] selftest: phase 7/8 "100 layers, large tex" layers=100 opaque=0 large=1 animate_all=0
+[   19.725] stats: fps=11.9 median=84.04ms p95=84.04ms layers=100 sprites=102 draws=15 binds=3 submit=3.01ms
+[   19.732] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   20.726] stats: fps=27.0 median=33.36ms p95=50.07ms layers=100 sprites=102 draws=15 binds=3 submit=3.09ms
+[   20.736] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   21.643] selftest: result "100 layers, large tex" median=33.35ms p95=50.07ms fps=25.1 draws=15 sprites=102
+[   21.659] selftest: phase 8/8 "100 layers, all animated" layers=100 opaque=0 large=0 animate_all=1
+[   21.727] stats: fps=24.0 median=50.06ms p95=50.06ms layers=100 sprites=102 draws=15 binds=3 submit=3.01ms
+[   21.735] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   22.728] stats: fps=59.9 median=16.66ms p95=16.70ms layers=100 sprites=102 draws=15 binds=3 submit=3.07ms
+[   22.740] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   23.729] stats: fps=59.9 median=16.66ms p95=16.70ms layers=100 sprites=102 draws=15 binds=3 submit=3.14ms
+[   23.735] memory: textures=4/3.5 MiB ram_free=80.0 MiB cdram_free=0 B phycont_free=24.0 MiB gl_vram_free=40.9 MiB
+[   24.646] selftest: result "100 layers, all animated" median=16.66ms p95=16.70ms fps=59.9 draws=15 sprites=102
+[   24.658] selftest: ---- summary ----
+[   24.670] selftest: 1 layer                    median= 16.66ms p95= 16.70ms fps= 59.9 draws= 15 sprites=  3
+[   24.680] selftest: 10 layers                  median= 16.66ms p95= 16.70ms fps= 59.9 draws= 15 sprites= 12
+[   24.688] selftest: 30 layers                  median= 16.66ms p95= 16.70ms fps= 59.9 draws= 15 sprites= 32
+[   24.698] selftest: 60 layers                  median= 16.66ms p95= 16.70ms fps= 59.9 draws= 15 sprites= 62
+[   24.708] selftest: 100 layers                 median= 16.66ms p95= 16.70ms fps= 59.9 draws= 15 sprites=102
+[   24.723] selftest: 100 layers, opaque         median= 16.66ms p95= 16.71ms fps= 59.9 draws= 15 sprites=102
+[   24.729] selftest: 100 layers, large tex      median= 33.35ms p95= 50.07ms fps= 25.1 draws= 15 sprites=102
+[   24.737] selftest: 100 layers, all animated   median= 16.66ms p95= 16.70ms fps= 59.9 draws= 15 sprites=102
+[   24.750] selftest: finished, exiting
+[   24.761] app: shutting down
+[   24.777] renderer: shutdown (textures still owned by caller must be destroyed first)
+[   24.783] selftest: phase 9 python-in-app starting
+[   24.790] python: phase 9 start, user ram free=83886080
+[   24.800] python: [1/7] registered 60 upstream native modules (renpy.*, _renpy)
+[   24.814] python: found stdlib app0:/python312.zip
+[   24.832] python: [2/7] config with 1 stdlib search path(s)
+[   24.840] python: found renpy package app0:/renpy.zip
+[   25.345] python: [3/7] initialised, Python 3.12.8 (main, Nov 17 2026, 02:36:04) [GCC 15.2.0] (0.49 s)
+[   25.547] python: env sys.path=['app0:/python312.zip', 'app0:/renpy.zip']
+[   25.561] python: env sys.flags.no_site=1
+[   25.574] python: env cwd='app0:'
+[   25.580] python: env stat app0:/python312.zip size=6907140
+[   25.589] python: env zipimporter app0:/python312.zip entries=1030
+[   25.600] python: env stat app0:/renpy.zip size=2611369
+[   25.612] python: env zipimporter app0:/renpy.zip entries=368
+[   25.627] python: [4/7] executed Python, text=renpy-vita-332833500
+[   27.444] python: [5/7] imported renpy.pydict in 1.81 s
+[   27.454] python: [5/7] renpy.__file__=app0:/renpy.zip/renpy/__init__.pyc
+[   27.468] python: [5/7] DictItems/find_changes check passed
+[   27.586] python: [6/7] PyMem_RawMalloc 8 MiB write-read-verified and freed
+[   27.593] python: [7/7] done, user ram 83886080 -> 83886080 bytes
+[   27.600] python: RESULT: PASS
+[   27.609] selftest: phase 10 rpyc-container starting
+[   27.620] rpyc: phase 10 start
+[   27.636] rpyc: reading app0:assets/fixture_script.rpyc (valid)
+[   27.646] rpyc: valid: format=rpyc2 size=222 slots=2 digest=1 warnings=0
+[   27.655] rpyc: valid slot 1: offset=46 length=80
+[   27.664] rpyc: valid slot 2: offset=126 length=80
+[   27.676] rpyc: valid: slot 2 decompressed to 77 bytes (trailing 0), pickle-5 header verified
+[   27.691] rpyc: reading app0:assets/fixture_script_corrupt.rpyc (corrupt)
+[   27.701] rpyc: corrupt: format=rpyc2 size=222 slots=2 digest=1 warnings=0
+[   27.712] rpyc: corrupt slot 1: offset=46 length=80
+[   27.723] rpyc: corrupt slot 2: offset=126 length=80
+[   27.739] rpyc: corrupt: rejected as expected: slot is not a valid zlib stream (-11)
+[   27.745] rpyc: RESULT: PASS
+[   27.754] selftest: phase 11 renpy-package starting
+[   27.765] renpy: phase 11 container read start
+[   27.784] renpy: ast payload 116 bytes (trailing 0)
+[   27.796] renpy: hostile payload 53 bytes (trailing 0)
+[   27.807] renpy: package check start
+[   27.818] renpy: [1/6] imported renpy from renpy.zip in 0.00 s: Ren'Py 8.5.3.26051504+unofficial (script_version=5003000)
+[   27.834] renpy: [1/6] renpy.__file__=app0:/renpy.zip/renpy/__init__.pyc
+[   27.866] renpy: [2/6] imported renpy.object
+[   28.122] renpy: [3/6] imported renpy.ast, Say and Menu are classes
+[   28.236] renpy: [4/6] loaded app0:/renpy_check.py
+[   28.255] renpy: [5/6] payload unpickled: version=5003000 types=Say,Menu
+[   28.262] renpy: [6/6] hostile payload (os.system): refused
+[   28.271] renpy: RESULT: PASS (0.45 s)
+[   28.282] renpy: phase 11 RESULT: PASS
+[   28.352] selftest: phase 12 renpy-script starting
+[   28.358] script: phase 12 container read start
+[   28.370] script: app0:assets/fixture_script_ast.rpyc 290 bytes raw
+[   28.384] script: app0:assets/fixture_script_hostile.rpyc 184 bytes raw
+[   28.863] script: renpy.script version=5003000 format=rpyc2 slot=2
+[   28.872] script: payload version=5003000 statements=2 types=Say,Menu
+[   28.881] script: hostile payload (os.system): refused
+[   28.892] script: hostile detail: blocked global os.system
+[   28.908] script: RESULT: PASS (0.51 s)
+[   28.914] renpy: phase 12 RESULT: PASS
+[   28.924] selftest: phase 13 real-script starting
+[   28.934] game: phase 13 real-script start
+[   28.955] game: app0:assets/fixture_game.rpyc 1142 bytes format=rpyc2 slots=2 digest=1
+[   28.964] game: slot 2 payload 962 bytes (trailing 0)
+[   29.064] game: slot 2 version=5003000 statements=3 labels=start,next
+[   29.077] game: slot 2 top=Label,Label,Return start=Scene,Show,TranslateSay,Menu
+[   29.093] game: slot 2 say="Hello from the fixture." menu=2 [Continue?|Stop.] jump=next
+[   29.099] game: slot 2 RESULT: PASS (0.13 s)
+[   29.109] game: slot 1 payload 923 bytes (trailing 0)
+[   29.209] game: slot 1 version=5003000 statements=3 labels=start,next
+[   29.227] game: slot 1 top=Label,Label,Return start=Scene,Show,Say,Menu
+[   29.234] game: slot 1 say="Hello from the fixture." menu=2 [Continue?|Stop.] jump=next
+[   29.243] game: slot 1 RESULT: PASS (0.12 s)
+[   29.296] game: bomb rejected as expected: slot decompresses past the safety cap (-12)
+[   29.314] game: phase 13 RESULT: PASS
+[   29.321] selftest: phase 14 engine-import starting
+[   29.330] engine: phase 14 engine-import start, user ram free=83886080, heap in use=4899992 arena=7036928
+[   40.488] engine: renpy.import_all(): ok in 10.84 s
+[   40.507] engine: native modules: 60/60 loaded (60 by import_all), 0.00 s for the rest
+[   40.513] engine: sys.modules: 422 total, 221 renpy.*; store names: 209
+[   40.522] engine: renpy.version: Ren'Py 8.5.3.26051504+unofficial
+[   40.533] engine: user ram free=83886080 (delta 0 KiB); heap in use=17781576 (delta 12579 KiB) arena=18747392; 11.20 s
+[   40.549] engine: phase 14 RESULT: PASS
+[   40.556] app: python phase 9 PASS; rpyc phase 10 PASS; renpy phase 11 PASS; script phase 12 PASS; real-script phase 13 PASS; engine-import phase 14 PASS; exiting
+[   40.565] platform shutdown

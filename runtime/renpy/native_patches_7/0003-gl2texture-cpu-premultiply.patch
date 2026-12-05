@@ -1,0 +1,106 @@
+--- a/renpy/renpy/gl2/gl2texture.pyx
++++ b/renpy/renpy/gl2/gl2texture.pyx
+@@ -41,6 +41,47 @@
+ 
+ import renpy
+ from renpy.uguu.gl cimport *
++
++# RenPy-Vita (native patch 0003, TEST_REPORT 7br): premultiply image alpha on
++# the CPU and upload once, instead of drawing the straight-alpha upload into
++# the FBO and copying it back with glCopyTexImage2D. VitaGL cannot copy from
++# a framebuffer, so that copy was a glReadPixels round trip that also waited
++# for the GPU to finish all queued work: ~250 ms per 1920x1080 image on the
++# device. Enabled by the RenPy-Vita launcher (RENPY_VITA_CPU_PREMULTIPLY=1).
++import os as _vita_os
++_VITA_CPU_PREMULTIPLY = _vita_os.environ.get("RENPY_VITA_CPU_PREMULTIPLY", "0") == "1"
++
++cdef void _vita_premultiply(unsigned char *dst, unsigned char *src, int w, int h, int pitch) noexcept nogil:
++    # dst is tight (w * 4 bytes per row); each colour byte becomes
++    # round(c * a / 255), what the upstream FBO pass computes.
++    cdef int x, y
++    cdef unsigned char *s
++    cdef unsigned char *d
++    cdef unsigned int a, t
++
++    for y in range(h):
++        s = src + y * pitch
++        d = dst + y * w * 4
++        for x in range(w):
++            a = s[3]
++            if a == 255:
++                d[0] = s[0]
++                d[1] = s[1]
++                d[2] = s[2]
++            elif a == 0:
++                d[0] = 0
++                d[1] = 0
++                d[2] = 0
++            else:
++                t = s[0] * a + 128
++                d[0] = <unsigned char> ((t + (t >> 8)) >> 8)
++                t = s[1] * a + 128
++                d[1] = <unsigned char> ((t + (t >> 8)) >> 8)
++                t = s[2] * a + 128
++                d[2] = <unsigned char> ((t + (t >> 8)) >> 8)
++            d[3] = <unsigned char> a
++            s += 4
++            d += 4
+ from renpy.gl2.gl2draw cimport GL2Draw
+ 
+ from renpy.gl2.gl2mesh cimport Mesh
+@@ -428,6 +469,9 @@
+         if self.loaded:
+             return
+ 
++        if _VITA_CPU_PREMULTIPLY and self.load_gltexture_cpu_premultiplied():
++            return
++
+         draw = self.loader.draw
+ 
+         s = PySurface_AsSurface(self.surface)
+@@ -506,6 +550,45 @@
+         self.loaded = True
+         self.surface = None
+ 
++    def load_gltexture_cpu_premultiplied(GLTexture self):
++        """
++        RenPy-Vita (native patch 0003): the result of load_gltexture without
++        the FBO pass. Returns False (nothing done) when the scratch buffer
++        cannot be allocated, so the caller falls back to upstream's path.
++        """
++
++        cdef GLuint premultiplied
++        cdef SDL_Surface *s
++        cdef unsigned char *buf
++        cdef int w = self.width
++        cdef int h = self.height
++
++        s = PySurface_AsSurface(self.surface)
++
++        buf = <unsigned char *> malloc(<size_t> w * <size_t> h * 4)
++        if buf == NULL:
++            return False
++
++        with nogil:
++            _vita_premultiply(buf, <unsigned char *> s.pixels, w, h, s.pitch)
++
++        glGenTextures(1, &premultiplied)
++        glActiveTexture(GL_TEXTURE0)
++        self.allocate_texture(premultiplied, w, h, self.properties)
++        glBindTexture(GL_TEXTURE_2D, premultiplied)
++        glPixelStorei(GL_UNPACK_ROW_LENGTH, 0)
++        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, buf)
++        free(buf)
++
++        self.mipmap_texture(premultiplied, w, h, self.properties)
++
++        self.number = premultiplied
++        self.loader.allocated.add(self.number)
++
++        self.loaded = True
++        self.surface = None
++        return True
++
+     def load_gltexture_premultiplied(GLTexture self):
+         """
+         Loads this texture. When it's loaded, generation and number are set,

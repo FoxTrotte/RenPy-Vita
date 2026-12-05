@@ -1,0 +1,19 @@
+diff --git a/source/misc.c b/source/misc.c
+index 1cad6a5..6f39a06 100644
+--- a/source/misc.c
++++ b/source/misc.c
+@@ -327,9 +327,12 @@ void glViewport(GLint x, GLint y, GLsizei width, GLsizei height) {
+ 	}
+ #endif
+ 
+-	x_scale = width >> 1;
++	// RenPy-Vita patch 0001: exact half extents. With integer shifts a
++	// viewport of odd size covered one pixel less, which left a stale or
++	// empty column/row at the right/bottom of odd-sized render targets.
++	x_scale = width * 0.5f;
+ 	x_port = x + x_scale;
+-	y_scale = -(height >> 1);
++	y_scale = -(height * 0.5f);
+ 	y_port = (is_rendering_display ? DISPLAY_HEIGHT : in_use_framebuffer->height) - y + y_scale;
+ #ifndef HAVE_UNFLIPPED_FBOS
+ 	if (!is_rendering_display) {

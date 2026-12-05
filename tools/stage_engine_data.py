@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Stage the engine data files the VPK ships next to renpy.zip.
+
+Ren'Py needs more than its Python package to start a game:
+
+``renpy.py``
+    upstream's launcher module; ``renpy.bootstrap`` calls back into it as
+    ``renpy.__main__`` (game/log/save directory rules).
+``renpy/common/``
+    the engine's own Ren'Py scripts, fonts and images, loaded with every
+    game. Shipped with their compiled ``.rpyc`` so the Vita does not compile
+    61 scripts on every start; Ren'Py validates each ``.rpyc`` against its
+    ``.rpy`` source digest, so a stale one is recompiled rather than trusted.
+``fixture/boot_game/game/``
+    the synthetic boot fixture (``tests/fixtures/boot_game``), with the
+    ``.rpyc`` produced by the same compiler.
+
+The ``.rpyc`` files come from a host-twin run of the pinned engine
+(``run_host_twin.py ... boot_game``), which is the upstream compiler running
+on the upstream sources: nothing here compiles anything itself. The stager
+refuses to produce a tree in which any script lacks its compiled file.
+
+Also writes ``vpk_files.cmake``: ``set(RENPYVITA_ENGINE_VPK_FILES FILE <src>
+<dst> ...)`` for ``vita_create_vpk``.
+
+Ren'Py 7 (D-068, renpy7.bin) is staged the same way from its own host twin,
+under ``r7/`` in the VPK::
+
+    python3 tools/stage_engine_data.py --twin $B/r7/host-twin --output $B/r7/engine-data \
+        --fixture boot_game7 --prefix r7/ --variable RENPYVITA_R7_ENGINE_VPK_FILES
+
+Usage::
+
+    python3 tools/stage_engine_data.py            # pinned default paths
+"""
+
+from __future__ import annotations
+
+import argparse
+import shutil
+import sys
+from pathlib import Path
+
+BUILD = Path(__file__).resolve().parents[2] / "build-cpython"
+SCRIPT_SUFFIXES = (".rpy", "_ren.py", ".rpym")
+SKIP_DIRS = {"__pycache__", "cache", "saves"}
+SKIP_FILES = {"log.txt", "traceback.txt", "errors.txt"}
+
+
+def compiled_name(path: Path) -> Path | None:
+    name = path.name
+    if name.endswith("_ren.py"):
+        return path.with_name(name[: -len("_ren.py")] + ".rpyc")
+    if name.endswith(".rpy"):
+        return path.with_name(name + "c")
+    if name.endswith(".rpym"):
+        return path.with_name(name + "c")
+    return None
+
+
+def check_compiled(tree: Path) -> list[str]:
+    missing = []
+    for path in sorted(tree.rglob("*")):
+        if not path.is_file() or not path.name.endswith(SCRIPT_SUFFIXES):
+            continue
+        compiled = compiled_name(path)
+        if compiled is None or not compiled.is_file():
+            missing.append(str(path.relative_to(tree)))
+    return missing
+
+
+def copy_filtered(src: Path, dst: Path) -> int:
+    count = 0
+    for path in sorted(src.rglob("*")):
+        rel = path.relative_to(src)
+        if any(part in SKIP_DIRS for part in rel.parts) or path.name in SKIP_FILES:
+            continue
+        target = dst / rel
+        if path.is_dir():
+            target.mkdir(parents=True, exist_ok=True)
+        else:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, target)
+            count += 1
+    return count
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--twin", default=str(BUILD / "host-twin"))
+    parser.add_argument("--output", default=str(BUILD / "engine-data"))
+    parser.add_argument("--fixture", default="boot_game", help="fixture folder under <twin>/games")
+    parser.add_argument("--prefix", default="", help="path of the staged tree inside the VPK (e.g. r7/)")
+    parser.add_argument("--variable", default="RENPYVITA_ENGINE_VPK_FILES", help="CMake list to set")
+    args = parser.parse_args(argv)
+
+    twin = Path(args.twin)
+    out = Path(args.output)
+    common = twin / "base" / "renpy" / "common"
+    game = twin / "games" / args.fixture / "game"
+
+    for tree in (common, game):
+        if not tree.is_dir():
+            print(f"error: {tree} missing; run the host-twin boot first "
+                  "(docs/NATIVE_BUILD.md)", file=sys.stderr)
+            return 1
+        missing = check_compiled(tree)
+        if missing:
+            print(f"error: {len(missing)} script(s) in {tree} have no .rpyc: "
+                  + ", ".join(missing[:8]), file=sys.stderr)
+            return 1
+
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+
+    shutil.copyfile(twin / "base" / "renpy.py", out / "renpy.py")
+    n_common = copy_filtered(common, out / "renpy" / "common")
+    n_game = copy_filtered(game, out / "fixture" / args.fixture / "game")
+
+    entries = []
+    for path in sorted(p for p in out.rglob("*") if p.is_file()):
+        rel = path.relative_to(out).as_posix()
+        if rel == "vpk_files.cmake":
+            continue
+        entries.append(f"  FILE \"{path.as_posix()}\" \"{args.prefix}{rel}\"")
+    (out / "vpk_files.cmake").write_text(
+        "# Generated by tools/stage_engine_data.py. Do not edit.\n"
+        f"set({args.variable}\n" + "\n".join(entries) + "\n)\n",
+        "utf-8",
+    )
+
+    size = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
+    print(f"staged {out}: renpy.py, {n_common} common files, {n_game} fixture "
+          f"files, {size / 1024 / 1024:.1f} MiB; {len(entries)} VPK entries")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

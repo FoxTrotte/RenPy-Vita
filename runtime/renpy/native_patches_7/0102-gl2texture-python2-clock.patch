@@ -1,0 +1,37 @@
+RenPy-Vita (D-068, R7-2): Python 2's time module has no perf_counter.
+
+Patches 0004 and 0007 time the CPU premultiply upload with
+time.perf_counter() (Python 3.3+); under Python 2.7 the first texture
+upload would raise AttributeError. They use renpyvita_seconds() instead
+(runtime/renpy/native/renpyvita_texture_half.h, CLOCK_MONOTONIC, declared
+by 0007), which the loop timing of 0007 already uses.
+
+--- a/renpy/renpy/gl2/gl2texture.pyx
++++ b/renpy/renpy/gl2/gl2texture.pyx
+@@ -608,7 +608,7 @@
+         cdef double t0, t1, t2
+         cdef double loop0, loop_s
+ 
+-        t0 = _vita_time.perf_counter()
++        t0 = renpyvita_seconds()
+         s = PySurface_AsSurface(self.surface)
+ 
+         buf = <unsigned char *> malloc(<size_t> w * <size_t> h * 4)
+@@ -636,7 +636,7 @@
+             renpyvita_premultiply(buf, <unsigned char *> s.pixels, w, h, s.pitch)
+             loop_s = renpyvita_seconds() - loop0
+ 
+-        t1 = _vita_time.perf_counter()
++        t1 = renpyvita_seconds()
+ 
+         glGenTextures(1, &premultiplied)
+         glActiveTexture(GL_TEXTURE0)
+@@ -646,7 +646,7 @@
+         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, buf)
+         free(buf)
+ 
+-        t2 = _vita_time.perf_counter()
++        t2 = renpyvita_seconds()
+         _vita_upload_stats[0] += 1
+         _vita_upload_stats[1] += t1 - t0
+         _vita_upload_stats[2] += t2 - t1

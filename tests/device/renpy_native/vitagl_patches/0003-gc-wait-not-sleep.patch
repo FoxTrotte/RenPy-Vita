@@ -1,0 +1,47 @@
+--- a/source/utils/gpu_utils.c
++++ b/source/utils/gpu_utils.c
+@@ -155,6 +155,22 @@
+ #endif
+ 
+ int unsafe_allocator_counter = 0;
++#if !defined(HAVE_SINGLE_THREADED_GC) || defined(HAVE_PTHREAD)
++/* RenPy-Vita patch 0003: run one garbage collection cycle and wait for it
++ * to finish, instead of requesting it and sleeping one second. The callers
++ * made the GPU idle first (glFinish / sceGxmFinish), so everything queued
++ * for deletion can go at once; the collector returns its slot on gc_mutex[1]
++ * when a cycle is done, so all FRAME_PURGE_FREQ slots back means no cycle
++ * is pending. Waits at most one second, as the sleep did. Out of GPU memory
++ * this was 1-4 s per allocation in Ren'Py games (RenPy-Vita TEST_REPORT 7cj). */
++static void gc_cycle_and_wait(void) {
++	SceUInt timeout = 1000000;
++	sceKernelWaitSema(gc_mutex[1], 1, NULL);
++	sceKernelSignalSema(gc_mutex[0], 1);
++	if (sceKernelWaitSema(gc_mutex[1], FRAME_PURGE_FREQ, &timeout) >= 0)
++		sceKernelSignalSema(gc_mutex[1], FRAME_PURGE_FREQ);
++}
++#endif
+ void *gpu_alloc_mapped_aligned_unsafe_for_cpu(size_t alignment, size_t size) {
+ 	// Performing a garbage collection cycle prior to attempting to allocate the memory again
+ 	unsafe_allocator_counter++;
+@@ -164,9 +180,7 @@
+ #if defined(HAVE_SINGLE_THREADED_GC) && !defined(HAVE_PTHREAD)
+ 	garbage_collector(0, NULL);
+ #else
+-	sceKernelWaitSema(gc_mutex[1], 1, NULL);
+-	sceKernelSignalSema(gc_mutex[0], 1);
+-	sceKernelDelayThread(1000000);
++	gc_cycle_and_wait();
+ #endif
+ 
+ 	// Allocating requested memblock
+@@ -190,9 +204,7 @@
+ #if defined(HAVE_SINGLE_THREADED_GC) && !defined(HAVE_PTHREAD)
+ 	garbage_collector(0, NULL);
+ #else
+-	sceKernelWaitSema(gc_mutex[1], 1, NULL);
+-	sceKernelSignalSema(gc_mutex[0], 1);
+-	sceKernelDelayThread(1000000);
++	gc_cycle_and_wait();
+ #endif
+ 
+ 	// Allocating requested memblock

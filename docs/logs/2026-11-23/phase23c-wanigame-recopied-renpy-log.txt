@@ -1,0 +1,250 @@
+2026-11-22 23:54:46 UTC
+vita-3.73-armv7l-32bit
+Ren'Py 8.5.3.26051504+unofficial
+
+I Wani Hug That Gator DEMO
+1.10.2-DEMO
+Built at 2026-10-04 19:13:08 UTC
+
+Early init took 6564 ms
+Loading error handling took 1231 ms
+175 script files skipped.
+Loading script took 125928 ms
+Loading save slot metadata took 1017 ms
+Loading persistent took 373 ms
+Failed to initialize steam: ModuleNotFoundError("No module named '_ctypes'")
+Set script version to: (8, 3, 7)
+
+Full traceback:
+  File "game/00src/phone/phone/config.rpy", line 1, in script
+    init -100 python in phone.discussion:
+  File "renpy.zip/renpy/ast.py", line 1193, in execute
+  File "renpy.zip/renpy/python.py", line 1276, in py_exec_bytecode
+  File "game/00src/phone/phone/config.rpy", line 4, in <module>
+    config.exit_transition = easeoutbottom
+    ^^^^^^                                
+NameError: name 'config' is not defined
+
+While running game code:
+  File "game/00src/phone/phone/config.rpy", line 1, in script
+    init -100 python in phone.discussion:
+  File "game/00src/phone/phone/config.rpy", line 4, in <module>
+    config.exit_transition = easeoutbottom
+    ^^^^^^                                
+NameError: name 'config' is not defined
+DPI scale factor: 1.000000
+Interface start took 7219 ms
+
+Initializing gles2 renderer:
+primary display bounds: (0, 0, 960, 544)
+swap interval: 1 frames
+Windowed mode.
+UGUU couldn't find b'glBeginTransformFeedback': b'VitaGL does not provide glBeginTransformFeedbackNV'
+UGUU couldn't find b'glBlendColor': b'VitaGL does not provide glBlendColorEXT'
+UGUU couldn't find b'glClearBufferfi': b'VitaGL does not provide glClearBufferfi'
+UGUU couldn't find b'glClearBufferfv': b'VitaGL does not provide glClearBufferfv'
+UGUU couldn't find b'glClearBufferiv': b'VitaGL does not provide glClearBufferiv'
+UGUU couldn't find b'glClearBufferuiv': b'VitaGL does not provide glClearBufferuiv'
+UGUU couldn't find b'glCompressedTexImage3D': b'VitaGL does not provide glCompressedTexImage3DARB'
+UGUU couldn't find b'glCompressedTexSubImage2D': b'VitaGL does not provide glCompressedTexSubImage2DARB'
+UGUU couldn't find b'glCompressedTexSubImage3D': b'VitaGL does not provide glCompressedTexSubImage3DARB'
+UGUU couldn't find b'glCopyTexSubImage3D': b'VitaGL does not provide glCopyTexSubImage3DEXT'
+UGUU couldn't find b'glDetachShader': b'VitaGL does not provide glDetachShader'
+UGUU couldn't find b'glDrawBuffers': b'VitaGL does not provide glDrawBuffersEXT'
+UGUU couldn't find b'glEndTransformFeedback': b'VitaGL does not provide glEndTransformFeedbackNV'
+UGUU couldn't find b'glFramebufferTextureLayer': b'VitaGL does not provide glFramebufferTextureLayerEXT'
+UGUU couldn't find b'glGetBufferPointerv': b'VitaGL does not provide glGetBufferPointervOES'
+UGUU couldn't find b'glGetFragDataLocation': b'VitaGL does not provide glGetFragDataLocationEXT'
+UGUU couldn't find b'glGetIntegeri_v': b'VitaGL does not provide glGetIntegerIndexedvEXT'
+UGUU couldn't find b'glGetQueryiv': b'VitaGL does not provide glGetQueryivARB'
+UGUU couldn't find b'glGetRenderbufferParameteriv': b'VitaGL does not provide glGetRenderbufferParameterivEXT'
+UGUU couldn't find b'glGetTexParameterfv': b'VitaGL does not provide glGetTexParameterfv'
+UGUU couldn't find b'glGetTexParameteriv': b'VitaGL does not provide glGetTexParameteriv'
+UGUU couldn't find b'glGetTransformFeedbackVarying': b'VitaGL does not provide glGetTransformFeedbackVaryingEXT'
+UGUU couldn't find b'glGetUniformfv': b'VitaGL does not provide glGetUniformfvARB'
+UGUU couldn't find b'glGetUniformiv': b'VitaGL does not provide glGetUniformivARB'
+UGUU couldn't find b'glGetUniformuiv': b'VitaGL does not provide glGetUniformuivEXT'
+UGUU couldn't find b'glGetVertexAttribIiv': b'VitaGL does not provide glGetVertexAttribIivEXT'
+UGUU couldn't find b'glGetVertexAttribIuiv': b'VitaGL does not provide glGetVertexAttribIuivEXT'
+UGUU couldn't find b'glIsBuffer': b'VitaGL does not provide glIsBufferARB'
+UGUU couldn't find b'glIsQuery': b'VitaGL does not provide glIsQueryARB'
+UGUU couldn't find b'glIsShader': b'VitaGL does not provide glIsShader'
+UGUU couldn't find b'glIsVertexArray': b'VitaGL does not provide glIsVertexArrayOES'
+UGUU couldn't find b'glRenderbufferStorageMultisample': b'VitaGL does not provide glRenderbufferStorageMultisampleNV'
+UGUU couldn't find b'glSampleCoverage': b'VitaGL does not provide glSampleCoverageARB'
+UGUU couldn't find b'glTexImage3D': b'VitaGL does not provide glTexImage3DEXT'
+UGUU couldn't find b'glTexParameterfv': b'VitaGL does not provide glTexParameterfv'
+UGUU couldn't find b'glTexSubImage3D': b'VitaGL does not provide glTexSubImage3DEXT'
+UGUU couldn't find b'glTransformFeedbackVaryings': b'VitaGL does not provide glTransformFeedbackVaryingsEXT'
+UGUU couldn't find b'glUniform1ui': b'VitaGL does not provide glUniform1uiEXT'
+UGUU couldn't find b'glUniform1uiv': b'VitaGL does not provide glUniform1uivEXT'
+UGUU couldn't find b'glUniform2ui': b'VitaGL does not provide glUniform2uiEXT'
+UGUU couldn't find b'glUniform2uiv': b'VitaGL does not provide glUniform2uivEXT'
+UGUU couldn't find b'glUniform3ui': b'VitaGL does not provide glUniform3uiEXT'
+UGUU couldn't find b'glUniform3uiv': b'VitaGL does not provide glUniform3uivEXT'
+UGUU couldn't find b'glUniform4ui': b'VitaGL does not provide glUniform4uiEXT'
+UGUU couldn't find b'glUniform4uiv': b'VitaGL does not provide glUniform4uivEXT'
+UGUU couldn't find b'glUniformMatrix2x3fv': b'VitaGL does not provide glUniformMatrix2x3fvNV'
+UGUU couldn't find b'glUniformMatrix2x4fv': b'VitaGL does not provide glUniformMatrix2x4fvNV'
+UGUU couldn't find b'glUniformMatrix3x2fv': b'VitaGL does not provide glUniformMatrix3x2fvNV'
+UGUU couldn't find b'glUniformMatrix3x4fv': b'VitaGL does not provide glUniformMatrix3x4fvNV'
+UGUU couldn't find b'glUniformMatrix4x2fv': b'VitaGL does not provide glUniformMatrix4x2fvNV'
+UGUU couldn't find b'glUniformMatrix4x3fv': b'VitaGL does not provide glUniformMatrix4x3fvNV'
+UGUU couldn't find b'glValidateProgram': b'VitaGL does not provide glValidateProgramARB'
+UGUU couldn't find b'glVertexAttribI4i': b'VitaGL does not provide glVertexAttribI4iEXT'
+UGUU couldn't find b'glVertexAttribI4iv': b'VitaGL does not provide glVertexAttribI4ivEXT'
+UGUU couldn't find b'glVertexAttribI4ui': b'VitaGL does not provide glVertexAttribI4uiEXT'
+UGUU couldn't find b'glVertexAttribI4uiv': b'VitaGL does not provide glVertexAttribI4uivEXT'
+UGUU couldn't find b'glVertexAttribIPointer': b'VitaGL does not provide glVertexAttribIPointerEXT'
+Vendor: 'Rinnegatamante'
+Renderer: 'SGX543MP4+'
+Version: 'OpenGL ES 2.0 VitaGL'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (255, 65280, 16711680, 4278190080), 'shifts': (0, 8, 16, 24), 'losses': (0, 0, 0, 0), 'current_w': 960, 'current_h': 544, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1280, 720) physical=(960, 544) drawable=(960, 544)
+Maximum texture size: 2048x2048
+Could not open 'cache/shaders.txt':
+controller: '000098d550535669746120436f6e7400' 'PSVita Controller' 1
+
+Full traceback:
+  File "game/00src/phone/phone/config.rpy", line 1, in script
+    init -100 python in phone.discussion:
+  File "renpy.zip/renpy/ast.py", line 1193, in execute
+  File "renpy.zip/renpy/python.py", line 1276, in py_exec_bytecode
+  File "game/00src/phone/phone/config.rpy", line 4, in <module>
+    config.exit_transition = easeoutbottom
+    ^^^^^^                                
+NameError: name 'config' is not defined
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+  File "renpy.zip/renpy/main.py", line 488, in main
+  File "renpy.zip/renpy/ast.py", line 1077, in execute_init
+  File "game/00src/phone/phone/config.rpy", line 1, in script
+    init -100 python in phone.discussion:
+  File "game/00src/phone/phone/config.rpy", line 1, in script
+    init -100 python in phone.discussion:
+  File "renpy.zip/renpy/display/error.py", line 135, in report_exception
+  File "renpy.zip/renpy/game.py", line 278, in invoke_in_new_context
+  File "renpy.zip/renpy/display/scenelists.py", line 590, in remove
+  File "renpy.zip/renpy/display/scenelists.py", line 490, in hide_or_replace
+  File "renpy.zip/renpy/display/screen.py", line 553, in _handles_event
+  File "renpy.zip/renpy/display/screen.py", line 715, in update
+  File "game/screens.rpy", line 1957, in execute
+    screen notify(message):
+  File "game/screens.rpy", line 1957, in execute
+    screen notify(message):
+  File "game/screens.rpy", line 1962, in execute
+    frame at notify_appear:
+  File "game/screens.rpy", line 1962, in keywords
+    frame at notify_appear:
+  File "renpy.zip/renpy/python.py", line 1308, in py_eval
+  File "renpy.zip/renpy/python.py", line 1301, in py_eval_bytecode
+  File "game/screens.rpy", line 1962, in <module>
+    frame at notify_appear:
+             ^^^^^^^^^^^^^ 
+NameError: name 'notify_appear' is not defined
+
+While running game code:
+  File "game/00src/phone/phone/config.rpy", line 1, in script
+    init -100 python in phone.discussion:
+  File "game/00src/phone/phone/config.rpy", line 4, in <module>
+    config.exit_transition = easeoutbottom
+    ^^^^^^                                
+NameError: name 'config' is not defined
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "game/00src/phone/phone/config.rpy", line 1, in script
+    init -100 python in phone.discussion:
+  File "game/00src/phone/phone/config.rpy", line 1, in script
+    init -100 python in phone.discussion:
+  File "game/screens.rpy", line 1957, in execute
+    screen notify(message):
+  File "game/screens.rpy", line 1957, in execute
+    screen notify(message):
+  File "game/screens.rpy", line 1962, in execute
+    frame at notify_appear:
+  File "game/screens.rpy", line 1962, in keywords
+    frame at notify_appear:
+  File "game/screens.rpy", line 1962, in <module>
+    frame at notify_appear:
+             ^^^^^^^^^^^^^ 
+NameError: name 'notify_appear' is not defined
+Traceback (most recent call last):
+  File "app0:/renpy.zip/renpy/execution.py", line 677, in run
+    node.execute()
+  File "app0:/renpy.zip/renpy/ast.py", line 1193, in execute
+    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
+  File "app0:/renpy.zip/renpy/python.py", line 1276, in py_exec_bytecode
+    exec(bytecode, globals, locals)
+  File "game/00src/phone/phone/config.rpy", line 4, in <module>
+    config.exit_transition = easeoutbottom
+    ^^^^^^
+NameError: name 'config' is not defined
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "app0:/renpy.zip/renpy/bootstrap.py", line 401, in bootstrap
+    renpy.main.main()
+  File "app0:/renpy.zip/renpy/main.py", line 488, in main
+    node.execute_init()
+  File "app0:/renpy.zip/renpy/ast.py", line 1077, in execute_init
+    renpy.game.context().run(self.block[0])
+  File "app0:/renpy.zip/renpy/execution.py", line 696, in run
+    self.handle_exception()
+  File "app0:/renpy.zip/renpy/execution.py", line 546, in handle_exception
+    renpy.display.error.report_exception(te)
+  File "app0:/renpy.zip/renpy/display/error.py", line 135, in report_exception
+    renpy.game.invoke_in_new_context(
+  File "app0:/renpy.zip/renpy/game.py", line 278, in invoke_in_new_context
+    context = renpy.execution.Context(False, contexts[-1], clear=clear)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "app0:/renpy.zip/renpy/execution.py", line 350, in __init__
+    self.scene_lists.remove("screens", i, None)
+  File "app0:/renpy.zip/renpy/display/scenelists.py", line 590, in remove
+    self.hide_or_replace(layer, remove_index, prefix)
+  File "app0:/renpy.zip/renpy/display/scenelists.py", line 490, in hide_or_replace
+    if not oldsle.displayable._handles_event(prefix):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "app0:/renpy.zip/renpy/display/screen.py", line 553, in _handles_event
+    self.update()
+  File "app0:/renpy.zip/renpy/display/screen.py", line 715, in update
+    self.screen.function(**self.scope)
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 2703, in __call__
+    self.execute(context)
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 2639, in execute
+    SLBlock.execute(self.const_ast, context)  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 505, in execute
+    i.execute(context)
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 964, in execute
+    SLBlock.keywords(self, ctx)
+  File "app0:/renpy.zip/renpy/sl2/slast.py", line 519, in keywords
+    context.keywords.update(eval(keyword_exprs, context.globals, context.scope))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "app0:/renpy.zip/renpy/python.py", line 1308, in py_eval
+    return py_eval_bytecode(code, globals, locals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "app0:/renpy.zip/renpy/python.py", line 1301, in py_eval_bytecode
+    return eval(bytecode, globals, locals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "game/screens.rpy", line 1962, in <module>
+    frame at notify_appear:
+             ^^^^^^^^^^^^^
+NameError: name 'notify_appear' is not defined
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "app0:/renpy.zip/renpy/editor.py", line 103, in open
+    subprocess.call(["xdg-open", filename])
+  File "app0:/python312.zip/subprocess.py", line 392, in call
+    with Popen(*popenargs, **kwargs) as p:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "app0:/python312.zip/subprocess.py", line 821, in __init__
+    raise OSError(
+OSError: [Errno 134] linux does not support processes.

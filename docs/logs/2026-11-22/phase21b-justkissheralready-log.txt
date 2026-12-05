@@ -1,0 +1,418 @@
+[    0.033] RenPy-Vita 0.1.0 (RPVT00001) starting
+[    0.034] log file: ux0:data/RenPy-Vita/log.txt (previous run: ux0:data/RenPy-Vita/log-previous.txt)
+[    0.034] build: host | host
+[    0.035] app: RenPy-Vita 0.1.0 title=RPVT00001
+[    0.041] startup: S1 ctor101-reached
+[    0.041] startup: S2 ctor65535-reached
+[    0.042] S3 main-reached (constructors: first=ran last=ran)
+[    0.042] S0 imm_anchor=0x810DFA15 reloc_anchor=0x810DFA15 delta=0
+[    0.042] S0 image loaded at its link address (or no relocations exist)
+[    0.052] S5 init_array start=0x82400000 end=0x82400024 count=9
+[    0.063] S6 modid=0x40010001 name=RenPyVita
+[    0.078] S6 seg0 vaddr=0x81000000 memsz=0x0135292C
+[    0.141] S6 seg1 vaddr=0x82400000 memsz=0x0084BA6C
+[    0.147] S6 seg2 vaddr=0x00000000 memsz=0x00000000
+[    0.154] S7 firmware=3.73 code=0x03730000
+[    0.163] S8 memory available=1 size=16 ram_free=0x0A000000 cdram_free=0x07000000 phycont_free=0x01A00000
+[    0.173] heap: newlib heap 171 MiB (user RAM free before it: 331 MiB; SDK default 128 MiB) - D-042
+[    0.187] webp: libwebp (vdpm 1.6.0) lossy OK exact | alpha OK exact | lossless OK exact -> PASS
+[    0.202] webp: SDL_image IMG_Load_RW: lossy OK | alpha OK | lossless OK
+[    0.217] memory at launch: ram_free=167772160 cdram_free=117440512 phycont_free=27262976
+[    0.226] shader compiler: ur0:data/libshacccg.suprx
+[    1.563] renderer: pool probe: CDRAM pool wanted 96 MiB (+16 MiB sceGxm parameter buffer), granted 96 -> pool 96 MiB; RAM (uncached) wanted 72 MiB, largest granted 72 -> pool 68 MiB
+[    1.984] thread: created 'vitaGL Garbage Collector' prio 0x10000100 stack 64 KiB affinity 0x0 by 'RPVT00001' -> 0x4001012f
+[    3.528] thread: created 'vitaGL Splashscreen' prio 0x40 stack 64 KiB affinity 0x70000 by 'RPVT00001' -> 0x40010153
+[    3.546] renderer: vglInitWithCustomSizes returned 0 (0 = normal full-resolution init, 1 = resolution was clamped)
+[    3.557] renderer: VitaGL initialised, 960x544, legacy 1 MiB + ram 68 MiB + vram 96 MiB + phycont 2 MiB + cdlg 1 MiB pools, no MSAA (D-044)
+[    3.569] GL_VENDOR: Rinnegatamante
+[    3.584] GL_RENDERER: SGX543MP4+
+[    3.589] GL_VERSION: OpenGL ES 2.0 VitaGL
+[    3.595] GL_MAX_TEXTURE_SIZE: 4096
+[    3.602] GL_MAX_RENDERBUFFER_SIZE: 4096
+[    3.612] GL_MAX_VIEWPORT_DIMS: 4096 x 4096
+[    3.621] GL_EXTENSIONS: GL_AMD_compressed_ATC_texture GL_ARB_fragment_shader GL_ARB_framebuffer_object GL_ARB_get_program_binary GL_ARB_multitexture GL_ARB_sampler_objects GL_ARB_shading_language_100 GL_ARB_texture_compression GL_ARB_texture_compression_rgtc GL_ARB_vertex_buffer_object GL_EXT_abgr GL_EXT_bgra GL_EXT_color_buffer_half_float GL_EXT_debug_marker GL_EXT_direct_state_access GL_EXT_draw_instanced GL_EXT_framebuffer_object GL_EXT_map_buffer_range GL_EXT_packed_depth_stencil GL_EXT_packed_float GL_EXT_read_format_bgra GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_dxt3 GL_EXT_texture_compression_dxt5 GL_EXT_texture_compression_s3tc GL_EXT_texture_env_add GL_EXT_texture_env_combine GL_ARB_texture_env_dot3 GL_EXT_texture_format_BGRA8888 GL_EXT_Cg_shader GL_IMG_texture_compression_pvrtc GL_IMG_user_clip_plane GL_NVX_gpu_memory_info GL_NV_fbo_color_attachments GL_OES_compressed_ETC1_RGB8_textur...
+[    4.652] renderer: proof frame drawn (clear + swap)
+[    7.821] picker: [0] boot_game | title="boot_game" (folder) | playable | Ren'Py ? py0 | rpyc=1 rpy=1 rpa=0 img=0 audio=0 video=0 bytes=545407 | exe=no icon=no | played 83s | Ren'Py version unknown
+[    7.840] picker: [1] WaniGame-1.10.2-DEMO-steam | title="I Wani Hug That Gator DEMO" (config.name) | playable | Ren'Py 8.3.7.25031702 py3 | rpyc=248 rpy=248 rpa=0 img=627 audio=161 video=9 bytes=233848291 | exe=yes icon=yes | played 0s | has 9 movie files; movies do not play yet
+[    7.847] picker: [2] JustKissHerAlready-1.1-pc | title="JustKissHerAlready" (launcher) | playable | Ren'Py 8.2.3.24061702 py3 | rpyc=0 rpy=0 rpa=3 img=0 audio=0 video=0 bytes=93184730 | exe=yes icon=no | played 284s
+[    7.855] picker: [3] Methods-1.0-market | title="Methods" (launcher) | playable | Ren'Py 8.3.0.24082114 py3 | rpyc=33 rpy=0 rpa=1 img=2 audio=0 video=0 bytes=353055056 | exe=yes icon=no | played 7066s
+[    7.864] picker: [4] portraitofaghost-1.2-market | title="portraitofaghost" (launcher) | playable | Ren'Py 8.2.1.24030407 py3 | rpyc=0 rpy=0 rpa=1 img=0 audio=0 video=0 bytes=116442615 | exe=yes icon=no | played 420s
+[    7.876] picker: [5] video_game | title="video_game" (folder) | playable | Ren'Py ? py0 | rpyc=1 rpy=1 rpa=0 img=0 audio=0 video=6 bytes=10032766 | exe=no icon=no | played 180s | Ren'Py version unknown
+[    7.891] picker: [6] Echo-1.01-pc | title="Echo" (config.name) | unsupported | Ren'Py 7.2.2 py2 | rpyc=49 rpy=48 rpa=0 img=1045 audio=305 video=1 bytes=696597604 | exe=yes icon=yes | played 0s | made with Ren'Py 7.2.2 (Python 2); needs Ren'Py 8
+[    7.905] picker: [7] Twofold-1.0-pc | title="Twofold" (launcher) | unsupported | Ren'Py 7.5.3 py2 | rpyc=0 rpy=0 rpa=3 img=2 audio=0 video=0 bytes=384203134 | exe=yes icon=yes | played 0s | made with Ren'Py 7.5.3 (Python 2); needs Ren'Py 8
+[    7.919] picker: 8 entries (6 playable) in 2.18 s
+[    7.925] picker: ready (D-040); X play, Triangle options
+[    8.230] picker: slow frame 296 ms (buttons 0x000)
+[    8.319] picker: slow frame 77 ms (buttons 0x000)
+[    8.520] picker: slow frame 190 ms (buttons 0x000)
+[    8.682] picker: slow frame 149 ms (buttons 0x000)
+[   13.576] picker: slow frame 182 ms (buttons 0x002)
+[   14.006] picker: slow frame 161 ms (buttons 0x002)
+[   14.771] picker: slow frame 159 ms (buttons 0x002)
+[   14.781] picker: 345 frames in 10.1 s, mean 19.4 ms, max 296 ms
+[   17.508] picker: slow frame 159 ms (buttons 0x001)
+[   17.807] picker: slow frame 175 ms (buttons 0x001)
+[   19.509] picker: slow frame 159 ms (buttons 0x002)
+[   22.420] picker: chose [2] JustKissHerAlready-1.1-pc (ux0:data/RenPy-Vita/games/JustKissHerAlready-1.1-pc)
+[   22.607] picker: textures live=28 bytes=3480408 before release
+[   22.617] game: chosen JustKissHerAlready-1.1-pc | JustKissHerAlready | Ren'Py 8.2.3.24061702 | base ux0:data/RenPy-Vita/games/JustKissHerAlready-1.1-pc
+[   22.627] renderer: shutdown (textures still owned by caller must be destroyed first)
+[   22.687] game: clocks CPU 444 MHz, GPU 222 MHz (set returned 0x00000000)
+[   22.702] python: phase 9 start, user ram free=91226112
+[   22.708] python: [1/7] registered 60 upstream native modules (renpy.*, _renpy) and _renpyvita
+[   22.716] python: found stdlib app0:/python312.zip
+[   22.728] python: [2/7] config with 1 stdlib search path(s)
+[   22.739] python: found renpy package app0:/renpy.zip
+[   23.166] python: [3/7] initialised, Python 3.12.8 (main, Nov 22 2026, 19:28:50) [GCC 15.2.0] (0.41 s)
+[   23.342] python: env sys.path=['app0:/python312.zip', 'app0:/renpy.zip']
+[   23.350] python: env sys.flags.no_site=1
+[   23.356] python: env cwd='app0:'
+[   23.365] python: env stat app0:/python312.zip size=6907140
+[   23.374] python: env zipimporter app0:/python312.zip entries=1030
+[   23.386] python: env stat app0:/renpy.zip size=2613534
+[   23.400] python: env zipimporter app0:/renpy.zip entries=370
+[   23.410] python: [4/7] executed Python, text=renpy-vita-332833500
+[   24.953] python: [5/7] imported renpy.pydict in 1.54 s
+[   24.963] python: [5/7] renpy.__file__=app0:/renpy.zip/renpy/__init__.pyc
+[   24.975] python: [5/7] DictItems/find_changes check passed
+[   25.092] python: [6/7] PyMem_RawMalloc 8 MiB write-read-verified and freed
+[   25.107] python: [7/7] done, user ram 91226112 -> 91226112 bytes
+[   25.167] python: RESULT: PASS
+[   25.174] thread: created 'pthread' prio 0x9f stack 128 KiB affinity 0x0 by 'RPVT00001' -> 0x400c0299
+[   25.183] game: starting ux0:data/RenPy-Vita/games/JustKissHerAlready-1.1-pc
+[   25.192] thread: created 'renpyvita_hangwatch' prio 0x40 stack 64 KiB affinity 0x0 by 'RPVT00001' -> 0x400b02a1
+[   25.204] hangwatch: armed (timeout 45 s after the first heartbeat)
+[   26.172] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x401e02dd
+[   26.184] boot: entering upstream renpy.py main() (live line; the full report follows when it returns)
+[   26.204] io: thread RPVT00001: 3125 reads (4740 KiB), 274 seeks, 1744 ms reading, longest 22 ms
+[   29.216] io: thread RPVT00001: 98 reads (864 KiB), 112 seeks, 275 ms reading, longest 17 ms
+[   31.503] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x40180315
+[   32.232] io: thread RPVT00001: 102 reads (896 KiB), 116 seeks, 252 ms reading, longest 14 ms
+[   34.919] boot: restored for older games: renpy.loader.cleardirfiles
+[   34.928] boot: image cache default 80 MB (upstream 400); config.mipmap False (upstream True)
+[   37.472] io: SDL_RWFromFile serves read-only files from 4 cached 16 KiB blocks (D-053)
+[   37.526] renpy: 2026-11-22 19:47:59 UTC
+[   37.540] renpy: vita-3.73-armv7l-32bit
+[   37.552] renpy: Ren'Py 8.5.3.26051504+unofficial
+[   37.568] renpy: Just Kiss Her Already!
+[   37.574] renpy: 1.1
+[   37.583] renpy: Built at 2024-09-23 01:59:33 UTC
+[   37.594] renpy: Early init took 2582 ms
+[   39.183] renpy: Loading error handling took 1688 ms
+[   40.246] mem: heap in use 21.8 MiB (arena 22.9 of 171.0 MiB) | large blocks 0, 0.0 MiB (peak 8.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 84.0 MiB | VitaGL free: vram 81.0 MiB, ram 31.5 MiB | GIL switches -1/s
+[   40.274] io: thread RPVT00001: 69 reads (363 KiB), 83 seeks, 332 ms reading, longest 21 ms
+[   41.291] io: thread RPVT00001: 58 reads (325 KiB), 70 seeks, 259 ms reading, longest 16 ms
+[   42.300] io: thread RPVT00001: 66 reads (314 KiB), 81 seeks, 272 ms reading, longest 22 ms
+[   43.315] io: thread RPVT00001: 50 reads (313 KiB), 64 seeks, 252 ms reading, longest 23 ms
+[   45.662] renpy: Loading script took 6479 ms
+[   46.248] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x40110479
+[   46.485] renpy: Loading save slot metadata took 824 ms
+[   46.500] renpy: Loading persistent took 15 ms
+[   47.108] renpy: Failed to initialize steam: ModuleNotFoundError("No module named '_ctypes'")
+[   47.215] renpy: Set script version to: (8, 2, 3)
+[   47.899] renpy: Running init code took 1399 ms
+[   48.175] renpy: Loading analysis data took 276 ms
+[   48.373] renpy: Analyze and compile ATL took 198 ms
+[   48.447] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x40140411
+[   48.542] renpy: Reloading save slot metadata took 160 ms
+[   48.566] renpy: Dump and make backups took 28 ms
+[   48.585] renpy: Cleaning cache took 16 ms
+[   48.611] renpy: Making clean stores took 24 ms
+[   49.424] renpy: Initial gc took 818 ms
+[   49.442] renpy: DPI scale factor: 1.000000
+[   49.507] renpy: Creating interface object took 77 ms
+[   49.533] renpy: Init translation took 32 ms
+[   49.551] renpy: Cleaning stores took 2 ms
+[   49.581] renpy: Load screen analysis took 28 ms
+[   49.967] renpy: Analyze screens took 391 ms
+[   50.303] renpy: Save screen analysis took 331 ms
+[   50.437] renpy: Save pyanalysis took 135 ms
+[   50.460] renpy: Save bytecode took 22 ms
+[   50.495] renpy: Running _start took 40 ms
+[   53.572] thread: created 'SDLAudioP1' prio 0x0 stack 64 KiB affinity 0x0 by 'RPVT00001' -> 0x40140497
+[   53.583] audio: SDL_OpenAudio 48000 Hz, 2 channels, 2048-sample buffers (42 ms) -> 0
+[   53.600] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x40100457
+[   53.677] renpy: Interface start took 3180 ms
+[   53.710] renpy: Initializing gles2 renderer:
+[   53.738] renpy: primary display bounds: (0, 0, 960, 544)
+[   53.755] renpy: swap interval: 1 frames
+[   53.777] renpy: Windowed mode.
+[   53.792] glbridge: SDL_CreateWindow requested 786x442, created 960x544, flags=0x0000202a (OPENGL stripped, served by VitaGL) -> 0x8328f498
+[   53.852] glbridge: SDL_GL_CreateContext -> VitaGL context, drawable 960x544
+[   53.877] renpy: UGUU couldn't find b'glBeginTransformFeedback': b'VitaGL does not provide glBeginTransformFeedbackNV'
+[   53.900] renpy: UGUU couldn't find b'glBlendColor': b'VitaGL does not provide glBlendColorEXT'
+[   53.926] renpy: UGUU couldn't find b'glClearBufferfi': b'VitaGL does not provide glClearBufferfi'
+[   53.943] renpy: UGUU couldn't find b'glClearBufferfv': b'VitaGL does not provide glClearBufferfv'
+[   53.966] renpy: UGUU couldn't find b'glClearBufferiv': b'VitaGL does not provide glClearBufferiv'
+[   53.988] renpy: UGUU couldn't find b'glClearBufferuiv': b'VitaGL does not provide glClearBufferuiv'
+[   54.008] renpy: UGUU couldn't find b'glCompressedTexImage3D': b'VitaGL does not provide glCompressedTexImage3DARB'
+[   54.037] renpy: UGUU couldn't find b'glCompressedTexSubImage2D': b'VitaGL does not provide glCompressedTexSubImage2DARB'
+[   54.062] renpy: UGUU couldn't find b'glCompressedTexSubImage3D': b'VitaGL does not provide glCompressedTexSubImage3DARB'
+[   54.080] renpy: UGUU couldn't find b'glCopyTexSubImage3D': b'VitaGL does not provide glCopyTexSubImage3DEXT'
+[   54.109] renpy: UGUU couldn't find b'glDetachShader': b'VitaGL does not provide glDetachShader'
+[   54.123] renpy: UGUU couldn't find b'glDrawBuffers': b'VitaGL does not provide glDrawBuffersEXT'
+[   54.144] renpy: UGUU couldn't find b'glEndTransformFeedback': b'VitaGL does not provide glEndTransformFeedbackNV'
+[   54.218] renpy: UGUU couldn't find b'glFramebufferTextureLayer': b'VitaGL does not provide glFramebufferTextureLayerEXT'
+[   54.236] renpy: UGUU couldn't find b'glGetBufferPointerv': b'VitaGL does not provide glGetBufferPointervOES'
+[   54.258] renpy: UGUU couldn't find b'glGetFragDataLocation': b'VitaGL does not provide glGetFragDataLocationEXT'
+[   54.277] renpy: UGUU couldn't find b'glGetIntegeri_v': b'VitaGL does not provide glGetIntegerIndexedvEXT'
+[   54.294] renpy: UGUU couldn't find b'glGetQueryiv': b'VitaGL does not provide glGetQueryivARB'
+[   54.316] renpy: UGUU couldn't find b'glGetRenderbufferParameteriv': b'VitaGL does not provide glGetRenderbufferParameterivEXT'
+[   54.336] renpy: UGUU couldn't find b'glGetTexParameterfv': b'VitaGL does not provide glGetTexParameterfv'
+[   54.354] renpy: UGUU couldn't find b'glGetTexParameteriv': b'VitaGL does not provide glGetTexParameteriv'
+[   54.379] renpy: UGUU couldn't find b'glGetTransformFeedbackVarying': b'VitaGL does not provide glGetTransformFeedbackVaryingEXT'
+[   54.393] renpy: UGUU couldn't find b'glGetUniformfv': b'VitaGL does not provide glGetUniformfvARB'
+[   54.414] renpy: UGUU couldn't find b'glGetUniformiv': b'VitaGL does not provide glGetUniformivARB'
+[   54.436] renpy: UGUU couldn't find b'glGetUniformuiv': b'VitaGL does not provide glGetUniformuivEXT'
+[   54.452] renpy: UGUU couldn't find b'glGetVertexAttribIiv': b'VitaGL does not provide glGetVertexAttribIivEXT'
+[   54.475] renpy: UGUU couldn't find b'glGetVertexAttribIuiv': b'VitaGL does not provide glGetVertexAttribIuivEXT'
+[   54.550] renpy: UGUU couldn't find b'glIsBuffer': b'VitaGL does not provide glIsBufferARB'
+[   54.567] renpy: UGUU couldn't find b'glIsQuery': b'VitaGL does not provide glIsQueryARB'
+[   54.592] renpy: UGUU couldn't find b'glIsShader': b'VitaGL does not provide glIsShader'
+[   54.606] renpy: UGUU couldn't find b'glIsVertexArray': b'VitaGL does not provide glIsVertexArrayOES'
+[   54.627] renpy: UGUU couldn't find b'glRenderbufferStorageMultisample': b'VitaGL does not provide glRenderbufferStorageMultisampleNV'
+[   54.649] renpy: UGUU couldn't find b'glSampleCoverage': b'VitaGL does not provide glSampleCoverageARB'
+[   54.665] renpy: UGUU couldn't find b'glTexImage3D': b'VitaGL does not provide glTexImage3DEXT'
+[   54.688] renpy: UGUU couldn't find b'glTexParameterfv': b'VitaGL does not provide glTexParameterfv'
+[   54.706] renpy: UGUU couldn't find b'glTexSubImage3D': b'VitaGL does not provide glTexSubImage3DEXT'
+[   54.724] renpy: UGUU couldn't find b'glTransformFeedbackVaryings': b'VitaGL does not provide glTransformFeedbackVaryingsEXT'
+[   54.748] renpy: UGUU couldn't find b'glUniform1ui': b'VitaGL does not provide glUniform1uiEXT'
+[   54.763] renpy: UGUU couldn't find b'glUniform1uiv': b'VitaGL does not provide glUniform1uivEXT'
+[   54.783] renpy: UGUU couldn't find b'glUniform2ui': b'VitaGL does not provide glUniform2uiEXT'
+[   54.861] renpy: UGUU couldn't find b'glUniform2uiv': b'VitaGL does not provide glUniform2uivEXT'
+[   54.878] renpy: UGUU couldn't find b'glUniform3ui': b'VitaGL does not provide glUniform3uiEXT'
+[   54.902] renpy: UGUU couldn't find b'glUniform3uiv': b'VitaGL does not provide glUniform3uivEXT'
+[   54.918] renpy: UGUU couldn't find b'glUniform4ui': b'VitaGL does not provide glUniform4uiEXT'
+[   54.940] renpy: UGUU couldn't find b'glUniform4uiv': b'VitaGL does not provide glUniform4uivEXT'
+[   54.959] renpy: UGUU couldn't find b'glUniformMatrix2x3fv': b'VitaGL does not provide glUniformMatrix2x3fvNV'
+[   54.979] renpy: UGUU couldn't find b'glUniformMatrix2x4fv': b'VitaGL does not provide glUniformMatrix2x4fvNV'
+[   55.001] renpy: UGUU couldn't find b'glUniformMatrix3x2fv': b'VitaGL does not provide glUniformMatrix3x2fvNV'
+[   55.019] renpy: UGUU couldn't find b'glUniformMatrix3x4fv': b'VitaGL does not provide glUniformMatrix3x4fvNV'
+[   55.042] renpy: UGUU couldn't find b'glUniformMatrix4x2fv': b'VitaGL does not provide glUniformMatrix4x2fvNV'
+[   55.059] renpy: UGUU couldn't find b'glUniformMatrix4x3fv': b'VitaGL does not provide glUniformMatrix4x3fvNV'
+[   55.136] renpy: UGUU couldn't find b'glValidateProgram': b'VitaGL does not provide glValidateProgramARB'
+[   55.154] renpy: UGUU couldn't find b'glVertexAttribI4i': b'VitaGL does not provide glVertexAttribI4iEXT'
+[   55.179] renpy: UGUU couldn't find b'glVertexAttribI4iv': b'VitaGL does not provide glVertexAttribI4ivEXT'
+[   55.194] renpy: UGUU couldn't find b'glVertexAttribI4ui': b'VitaGL does not provide glVertexAttribI4uiEXT'
+[   55.219] renpy: UGUU couldn't find b'glVertexAttribI4uiv': b'VitaGL does not provide glVertexAttribI4uivEXT'
+[   55.239] renpy: UGUU couldn't find b'glVertexAttribIPointer': b'VitaGL does not provide glVertexAttribIPointerEXT'
+[   55.260] renpy: Vendor: 'Rinnegatamante'
+[   55.282] renpy: Renderer: 'SGX543MP4+'
+[   55.300] renpy: Version: 'OpenGL ES 2.0 VitaGL'
+[   55.325] renpy: Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (255, 65280, 16711680, 4278190080), 'shifts': (0, 8, 16, 24), 'losses': (0, 0, 0, 0), 'current_w': 960, 'current_h': 544, 'refresh_rate': 60, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+[   55.340] mem: heap in use 35.9 MiB (arena 36.3 of 171.0 MiB) | large blocks 0, 0.0 MiB (peak 8.1, 0 fell back to the heap; 0 MiB reusable upload buffers) | user RAM free 82.0 MiB | VitaGL free: vram 81.0 MiB, ram 31.5 MiB | GIL switches 27/s
+[   55.342] renpy: Screen sizes: virtual=(1920, 1080) physical=(960, 544) drawable=(960, 544)
+[   55.428] renpy: Maximum texture size: 2048x2048
+[   55.463] glbridge: colour renderbuffer 0x82a98308 2048x2048 (format 0x8058) served by texture 1
+[   55.477] glbridge: depth renderbuffer 2048x2048 (format 0x81a6) not allocated: Ren'Py's 2D drawing does not use depth (3D stage gl_depth unsupported, D-045)
+[   55.484] glbridge: colour renderbuffer 0x82a9830a 1x1 (format 0x8058) served by texture 2
+[   55.564] thread: created 'SDLTimer' prio 0x0 stack 64 KiB affinity 0x0 by 'RPVT00001' -> 0x404e029f
+[   55.652] renpy: controller: '000098d550535669746120436f6e7400' 'PSVita Controller' 1
+[   55.662] overlay: installed (Select opens the RenPy-Vita menu; keyboard for text inputs)
+[   56.355] io: thread RPVT00001: 86 reads (3662 KiB), 28 seeks, 594 ms reading, longest 36 ms
+[   56.984] overlay: warmed up in 1312 ms (fonts, glyphs, corner images)
+[   60.530] stall: vitagl: source/textures.c:464: _glTexParameteri set GL_INVALID_ENUM (pname: 0x813D) (x1) [thread RPVT00001]
+[   60.584] stall: vitagl: source/textures.c:464: _glTexParameteri set GL_INVALID_ENUM (pname: 0x813D) (x2) [thread RPVT00001]
+[   60.739] stall: vitagl: source/textures.c:464: _glTexParameteri set GL_INVALID_ENUM (pname: 0x813D) (x3) [thread RPVT00001]
+[   60.907] glbridge: pixel-unpack buffers emulated in RAM (VitaGL has none); first glTexImage2D 512x64
+[   60.918] glbridge: repacking glTexImage2D rows (row length 516 px, alignment 4) for VitaGL; first 512x64
+[   67.929] audio: opening audio/select.mp3
+[   67.938] audio: decoder threads run at priority 0xa1, below the main thread's 0xa0 (7bn): ok
+[   69.701] glbridge: 303 frames in 10.0 s (30.3 fps), longest frame 1321 ms, 57 texture uploads
+[   70.386] mem: heap in use 40.7 MiB (arena 41.8 of 171.0 MiB) | large blocks 1, 2.1 MiB (peak 31.8, 0 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 80.0 MiB | VitaGL free: vram 26.4 MiB, ram 31.5 MiB | GIL switches 57/s
+[   70.842] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x405403a1
+[   71.223] ime: keyboard failed to open (max 15 characters); see the error code
+[   71.232] ime: sceImeDialogInit returned 0x800204c4
+[   71.243] keyboard: failed
+[   73.395] input: mouse button 1 down at (373, 212) (from touch)
+[   73.516] input: mouse button 1 up at (368, 208) (from touch)
+[   74.290] input: mouse button 1 down at (329, 200) (from touch)
+[   74.410] input: mouse button 1 up at (327, 201) (from touch)
+[   74.740] input: mouse button 1 down at (289, 194) (from touch)
+[   74.859] input: mouse button 1 up at (288, 196) (from touch)
+[   76.636] ime: keyboard failed to open (max 15 characters); see the error code
+[   76.649] ime: sceImeDialogInit returned 0x800204c4
+[   76.665] keyboard: failed
+[   77.589] ime: keyboard failed to open (max 15 characters); see the error code
+[   77.600] ime: sceImeDialogInit returned 0x800204c4
+[   77.616] keyboard: failed
+[   77.919] ime: keyboard failed to open (max 15 characters); see the error code
+[   77.929] ime: sceImeDialogInit returned 0x800204c4
+[   77.948] keyboard: failed
+[   79.711] glbridge: 565 frames in 10.0 s (56.4 fps), longest frame 354 ms, 22 texture uploads
+[   80.253] ime: keyboard failed to open (max 15 characters); see the error code
+[   80.262] ime: sceImeDialogInit returned 0x800204c4
+[   80.273] keyboard: failed
+[   80.502] ime: keyboard failed to open (max 15 characters); see the error code
+[   80.510] ime: sceImeDialogInit returned 0x800204c4
+[   80.521] keyboard: failed
+[   80.720] ime: keyboard failed to open (max 15 characters); see the error code
+[   80.727] ime: sceImeDialogInit returned 0x800204c4
+[   80.738] keyboard: failed
+[   84.957] stall: sceIoPread(0x4047040b, 21848064 bytes at 45174779) took 1743 ms [thread RPVT00001]
+[   84.957] stall: sceIoGetstat(app0:/vita_launcher.py) took 1340 ms [thread pthread]
+[   85.417] mem: heap in use 41.9 MiB (arena 42.5 of 171.0 MiB) | large blocks 3, 43.8 MiB (peak 43.8, 0 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 17.0 MiB | VitaGL free: vram 24.5 MiB, ram 31.5 MiB | GIL switches 44/s
+[   85.426] io: thread RPVT00001: 4 reads (21368 KiB), 0 seeks, 1757 ms reading, longest 1743 ms
+[   85.438] freeze: no frame for 3.2 s; threads (status prio cpu/last wait-type/id, CPU ms in the last second | calls in the last second):
+[   85.455] freeze:   RPVT00001                    RUN     0x0a0 cpu 2/2 wait 0x0/0xffffffff  655 ms
+[   85.463] freeze:   vitaGL Garbage Collector     WAIT    0x0a0 cpu -1/1 wait 0x20/0x4001012b    0 ms
+[   85.474] freeze:   pthread                      WAIT    0x09f cpu -1/1 wait 0x20/0x40430445   40 ms
+[   87.225] stall: sceIoLseek32(0x406302ef, 2320407, 0) took 1750 ms [thread pthread]
+[   87.225] stall: sceIoPread(0x4047040b, 21835771 bytes at 45187072) took 1762 ms [thread RPVT00001]
+[   87.296] stall: sceIoWrite(0x4003003f, 103 bytes) took 1821 ms -> 103 [thread renpyvita_hangwatch]
+[   87.296] stall: sceIoDread(0x403e037d) took 1821 ms [thread pthread]
+[   87.330] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x1/0xffffffff   12 ms
+[   87.355] freeze:   renpyvita_hangwatch          RUN     0x040 cpu 0/0 wait 0x0/0xffffffff   15 ms
+[   87.372] freeze:   pthread                      WAIT    0x09f cpu -1/1 wait 0x20/0x4005010f   35 ms
+[   87.379] freeze:   SDLAudioP1                   WAIT    0x040 cpu -1/1 wait 0x10/0x6e33573   28 ms
+[   87.391] freeze:   pthread                      WAIT    0x09f cpu -1/0 wait 0x20/0x4005010f   52 ms
+[   87.407] freeze:   pthread                      WAIT    0x0a1 cpu -1/1 wait 0x20/0x4005010f  144 ms
+[   87.414] freeze:   SDLTimer                     WAIT    0x0a0 cpu -1/1 wait 0x20/0x40160413    2 ms
+[   87.426] freeze:   decode: audio/select.mp3     SUSPEND 0x09f cpu -1/1 wait 0x0/0xffffffff    0 ms
+[   88.441] io: thread RPVT00001: 207 reads (24619 KiB), 2 seeks, 2323 ms reading, longest 1762 ms
+[   89.654] ime: keyboard failed to open (max 15 characters); see the error code
+[   89.662] ime: sceImeDialogInit returned 0x800204c4
+[   89.677] keyboard: failed
+[   89.823] glbridge: 147 frames in 10.1 s (14.5 fps), longest frame 7204 ms, 47 texture uploads
+[   95.561] ime: keyboard failed to open (max 15 characters); see the error code
+[   95.577] ime: sceImeDialogInit returned 0x800204c4
+[   95.585] keyboard: failed
+[   99.831] glbridge: 357 frames in 10.0 s (35.7 fps), longest frame 546 ms, 8 texture uploads
+[  102.534] mem: heap in use 44.3 MiB (arena 44.8 of 171.0 MiB) | large blocks 3, 43.8 MiB (peak 64.7, 0 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 38.0 MiB | VitaGL free: vram 15.8 MiB, ram 31.5 MiB | GIL switches 55/s
+[  108.652] ime: keyboard failed to open (max 15 characters); see the error code
+[  108.662] ime: sceImeDialogInit returned 0x800204c4
+[  108.676] keyboard: failed
+[  109.793] input: mouse button 1 down at (330, 226) (from touch)
+[  109.833] glbridge: 593 frames in 10.0 s (59.3 fps), longest frame 127 ms, 21 texture uploads
+[  109.902] input: mouse button 1 up at (330, 223) (from touch)
+[  110.426] input: mouse button 1 down at (312, 191) (from touch)
+[  110.559] input: mouse button 1 up at (310, 191) (from touch)
+[  110.776] input: mouse button 1 down at (299, 206) (from touch)
+[  110.877] input: mouse button 1 up at (298, 206) (from touch)
+[  110.960] input: mouse button 1 down at (309, 227) (from touch)
+[  111.063] input: mouse button 1 up at (308, 225) (from touch)
+[  111.112] input: mouse button 1 down at (310, 207) (from touch)
+[  111.263] input: mouse button 1 up at (308, 207) (from touch)
+[  111.297] input: mouse button 1 down at (307, 200) (from touch)
+[  111.427] input: mouse button 1 up at (306, 200) (from touch)
+[  111.685] ime: keyboard failed to open (max 15 characters); see the error code
+[  111.692] ime: sceImeDialogInit returned 0x800204c4
+[  111.707] keyboard: failed
+[  112.728] input: mouse button 1 down at (285, 213) (from touch)
+[  112.882] input: mouse button 1 up at (284, 212) (from touch)
+[  113.195] input: mouse button 1 down at (271, 206) (from touch)
+[  113.349] input: mouse button 1 up at (264, 204) (from touch)
+[  113.480] input: mouse button 1 down at (269, 201) (from touch)
+[  113.646] input: mouse button 1 up at (272, 206) (from touch)
+[  117.562] mem: heap in use 43.5 MiB (arena 44.8 of 171.0 MiB) | large blocks 3, 43.8 MiB (peak 64.7, 0 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 38.0 MiB | VitaGL free: vram 16.6 MiB, ram 31.5 MiB | GIL switches 52/s
+[  120.603] glbridge: 588 frames in 10.8 s (54.6 fps), longest frame 852 ms, 43 texture uploads
+[  123.930] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x40a003eb
+[  128.740] audio: opening audio/hover_noise.mp3
+[  129.015] audio: opening audio/select.mp3
+[  130.611] glbridge: 401 frames in 10.0 s (40.1 fps), longest frame 295 ms, 22 texture uploads
+[  131.902] thread: created 'pthread' prio 0x9f stack 1024 KiB affinity 0x0 by 'RPVT00001' -> 0x409a0417
+[  132.024] ime: keyboard failed to open (max 15 characters); see the error code
+[  132.032] ime: sceImeDialogInit returned 0x800204c4
+[  132.043] keyboard: failed
+[  132.591] mem: heap in use 43.3 MiB (arena 44.7 of 171.0 MiB) | large blocks 3, 43.8 MiB (peak 64.7, 0 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 37.0 MiB | VitaGL free: vram 15.3 MiB, ram 31.5 MiB | GIL switches 52/s
+[  137.075] ime: keyboard failed to open (max 15 characters); see the error code
+[  137.093] ime: sceImeDialogInit returned 0x800204c4
+[  137.100] keyboard: failed
+[  138.879] ime: keyboard failed to open (max 15 characters); see the error code
+[  138.886] ime: sceImeDialogInit returned 0x800204c4
+[  138.897] keyboard: failed
+[  140.350] ime: keyboard failed to open (max 15 characters); see the error code
+[  140.360] ime: sceImeDialogInit returned 0x800204c4
+[  140.374] keyboard: failed
+[  140.621] glbridge: 583 frames in 10.0 s (58.2 fps), longest frame 126 ms, 9 texture uploads
+[  145.534] ime: keyboard failed to open (max 15 characters); see the error code
+[  145.543] ime: sceImeDialogInit returned 0x800204c4
+[  145.559] keyboard: failed
+[  147.507] ime: keyboard failed to open (max 15 characters); see the error code
+[  147.519] ime: sceImeDialogInit returned 0x800204c4
+[  147.532] keyboard: failed
+[  147.619] mem: heap in use 43.2 MiB (arena 44.7 of 171.0 MiB) | large blocks 3, 43.8 MiB (peak 64.7, 0 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 38.0 MiB | VitaGL free: vram 15.3 MiB, ram 31.5 MiB | GIL switches 47/s
+[  148.620] ime: keyboard failed to open (max 15 characters); see the error code
+[  148.628] ime: sceImeDialogInit returned 0x800204c4
+[  148.642] keyboard: failed
+[  150.631] glbridge: 596 frames in 10.0 s (59.5 fps), longest frame 66 ms, 12 texture uploads
+[  151.675] ime: keyboard failed to open (max 15 characters); see the error code
+[  151.683] ime: sceImeDialogInit returned 0x800204c4
+[  151.694] keyboard: failed
+[  151.941] ime: keyboard failed to open (max 15 characters); see the error code
+[  151.952] ime: sceImeDialogInit returned 0x800204c4
+[  151.968] keyboard: failed
+[  152.142] ime: keyboard failed to open (max 15 characters); see the error code
+[  152.156] ime: sceImeDialogInit returned 0x800204c4
+[  152.224] keyboard: failed
+[  152.361] ime: keyboard failed to open (max 15 characters); see the error code
+[  152.377] ime: sceImeDialogInit returned 0x800204c4
+[  152.385] keyboard: failed
+[  157.797] ime: keyboard failed to open (max 15 characters); see the error code
+[  157.810] ime: sceImeDialogInit returned 0x800204c4
+[  157.829] keyboard: failed
+[  158.213] ime: keyboard failed to open (max 15 characters); see the error code
+[  158.229] ime: sceImeDialogInit returned 0x800204c4
+[  158.239] keyboard: failed
+[  158.485] ime: keyboard failed to open (max 15 characters); see the error code
+[  158.555] ime: sceImeDialogInit returned 0x800204c4
+[  158.567] keyboard: failed
+[  158.731] ime: keyboard failed to open (max 15 characters); see the error code
+[  158.739] ime: sceImeDialogInit returned 0x800204c4
+[  158.754] keyboard: failed
+[  158.968] ime: keyboard failed to open (max 15 characters); see the error code
+[  158.980] ime: sceImeDialogInit returned 0x800204c4
+[  158.995] keyboard: failed
+[  159.198] ime: keyboard failed to open (max 15 characters); see the error code
+[  159.211] ime: sceImeDialogInit returned 0x800204c4
+[  159.222] keyboard: failed
+[  159.386] ime: keyboard failed to open (max 15 characters); see the error code
+[  159.394] ime: sceImeDialogInit returned 0x800204c4
+[  159.408] keyboard: failed
+[  159.615] ime: keyboard failed to open (max 15 characters); see the error code
+[  159.627] ime: sceImeDialogInit returned 0x800204c4
+[  159.645] keyboard: failed
+[  159.820] ime: keyboard failed to open (max 15 characters); see the error code
+[  159.837] ime: sceImeDialogInit returned 0x800204c4
+[  159.848] keyboard: failed
+[  160.067] ime: keyboard failed to open (max 15 characters); see the error code
+[  160.081] ime: sceImeDialogInit returned 0x800204c4
+[  160.095] keyboard: failed
+[  160.236] ime: keyboard failed to open (max 15 characters); see the error code
+[  160.243] ime: sceImeDialogInit returned 0x800204c4
+[  160.257] keyboard: failed
+[  160.436] ime: keyboard failed to open (max 15 characters); see the error code
+[  160.447] ime: sceImeDialogInit returned 0x800204c4
+[  160.463] keyboard: failed
+[  160.641] glbridge: 561 frames in 10.0 s (56.0 fps), longest frame 137 ms, 0 texture uploads
+[  162.707] mem: heap in use 43.2 MiB (arena 44.7 of 171.0 MiB) | large blocks 3, 43.8 MiB (peak 64.7, 0 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 38.0 MiB | VitaGL free: vram 15.3 MiB, ram 31.5 MiB | GIL switches 49/s
+[  170.651] glbridge: 600 frames in 10.0 s (59.9 fps), longest frame 26 ms, 0 texture uploads
+[  177.732] mem: heap in use 43.3 MiB (arena 44.7 of 171.0 MiB) | large blocks 3, 43.8 MiB (peak 64.7, 0 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 38.0 MiB | VitaGL free: vram 15.3 MiB, ram 31.5 MiB | GIL switches 47/s
+[  180.661] glbridge: 600 frames in 10.0 s (59.9 fps), longest frame 21 ms, 0 texture uploads
+[  190.671] glbridge: 600 frames in 10.0 s (59.9 fps), longest frame 21 ms, 0 texture uploads
+[  192.749] mem: heap in use 43.3 MiB (arena 44.7 of 171.0 MiB) | large blocks 3, 43.8 MiB (peak 64.7, 0 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 38.0 MiB | VitaGL free: vram 15.3 MiB, ram 31.5 MiB | GIL switches 48/s
+[  200.681] glbridge: 600 frames in 10.0 s (59.9 fps), longest frame 28 ms, 0 texture uploads
+[  207.776] mem: heap in use 43.3 MiB (arena 44.7 of 171.0 MiB) | large blocks 3, 43.8 MiB (peak 64.7, 0 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 38.0 MiB | VitaGL free: vram 15.3 MiB, ram 31.5 MiB | GIL switches 46/s
+[  210.692] glbridge: 600 frames in 10.0 s (59.9 fps), longest frame 29 ms, 0 texture uploads
+[  220.701] glbridge: 600 frames in 10.0 s (59.9 fps), longest frame 31 ms, 0 texture uploads
+[  222.801] mem: heap in use 43.3 MiB (arena 44.7 of 171.0 MiB) | large blocks 3, 43.8 MiB (peak 64.7, 0 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 38.0 MiB | VitaGL free: vram 15.3 MiB, ram 31.5 MiB | GIL switches 49/s
+[  230.711] glbridge: 600 frames in 10.0 s (59.9 fps), longest frame 32 ms, 4 texture uploads
+[  231.854] ime: keyboard failed to open (max 15 characters); see the error code
+[  231.866] ime: sceImeDialogInit returned 0x800204c4
+[  231.877] keyboard: failed
+[  232.571] ime: keyboard failed to open (max 15 characters); see the error code
+[  232.640] ime: sceImeDialogInit returned 0x800204c4
+[  232.649] keyboard: failed
+[  237.832] mem: heap in use 43.2 MiB (arena 44.7 of 171.0 MiB) | large blocks 3, 43.8 MiB (peak 64.7, 0 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 38.0 MiB | VitaGL free: vram 15.4 MiB, ram 31.5 MiB | GIL switches 48/s
+[  238.054] ime: keyboard failed to open (max 15 characters); see the error code
+[  238.065] ime: sceImeDialogInit returned 0x800204c4
+[  238.077] keyboard: failed
+[  240.721] glbridge: 565 frames in 10.0 s (56.4 fps), longest frame 182 ms, 26 texture uploads
+[  250.731] glbridge: 593 frames in 10.0 s (59.2 fps), longest frame 142 ms, 9 texture uploads
+[  252.860] mem: heap in use 43.3 MiB (arena 44.8 of 171.0 MiB) | large blocks 3, 43.8 MiB (peak 64.7, 0 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 38.0 MiB | VitaGL free: vram 15.4 MiB, ram 31.5 MiB | GIL switches 47/s
+[  260.741] glbridge: 600 frames in 10.0 s (59.9 fps), longest frame 26 ms, 0 texture uploads
+[  267.884] mem: heap in use 43.3 MiB (arena 44.7 of 171.0 MiB) | large blocks 3, 43.8 MiB (peak 64.7, 0 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 38.0 MiB | VitaGL free: vram 15.4 MiB, ram 31.5 MiB | GIL switches 46/s
+[  270.751] glbridge: 600 frames in 10.0 s (59.9 fps), longest frame 22 ms, 0 texture uploads
+[  280.761] glbridge: 600 frames in 10.0 s (59.9 fps), longest frame 21 ms, 0 texture uploads
+[  282.914] mem: heap in use 43.3 MiB (arena 44.7 of 171.0 MiB) | large blocks 3, 43.8 MiB (peak 64.7, 0 fell back to the heap; 2 MiB reusable upload buffers) | user RAM free 38.0 MiB | VitaGL free: vram 15.4 MiB, ram 31.5 MiB | GIL switches 48/s
+[  290.771] glbridge: 600 frames in 10.0 s (59.9 fps), longest frame 20 ms, 0 texture uploads

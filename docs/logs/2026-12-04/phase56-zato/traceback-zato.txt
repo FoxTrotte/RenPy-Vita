@@ -1,0 +1,19 @@
+﻿I'm sorry, but an uncaught exception occurred.
+
+Before loading the script.
+ValueError: unsupported pickle protocol: 5
+
+-- Full Traceback ------------------------------------------------------------
+
+Full traceback:
+  File "app0:/renpy7.zip/renpy/bootstrap.py", line 359, in bootstrap
+  File "app0:/renpy7.zip/renpy/main.py", line 403, in main
+  File "app0:/renpy7.zip/renpy/loader.py", line 265, in index_archives
+  File "app0:/renpy7.zip/renpy/loader.py", line 137, in read_index
+  File "app0:/renpy7.zip/renpy/compat/pickle.py", line 45, in loads
+ValueError: unsupported pickle protocol: 5
+
+vita-3.73-armv7l-32bit armv7l
+Ren'Py 7.8.7.25031702+unofficial
+ 
+Fri Dec  4 02:17:24 2026

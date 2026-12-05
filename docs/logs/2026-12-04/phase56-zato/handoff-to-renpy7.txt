@@ -1,0 +1,2 @@
+game ux0:data/RenPy-Vita/games/ZATO
+folder ZATO
