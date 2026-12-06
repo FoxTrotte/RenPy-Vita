@@ -1,7 +1,8 @@
 # Releasing RenPy-Vita
 
 A release is a tag on the `public` branch, and a GitHub release with three
-files: `RenPyVita.vpk`, `RenPy-Vita-<version>-prepare-games.zip` (game
+files: `RenPyVita-<version>.vpk` (the build's `RenPyVita.vpk`, renamed),
+`RenPy-Vita-<version>-prepare-games.zip` (game
 preparation on a PC without the whole repository, D-076) and
 `RenPy-Vita-<version>-source.tar`, the complete source the GPL requires
 (D-075).

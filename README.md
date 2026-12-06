@@ -106,7 +106,7 @@ Tried a game? Reports are welcome, working or not (see
 
 ## Installation
 
-1. Download `RenPyVita.vpk` from the
+1. Download `RenPyVita-<version>.vpk` from the
    [latest release](https://github.com/FoxTrotte/RenPy-Vita/releases/latest)
    and install it with [VitaShell](https://github.com/TheOfficialFloW/VitaShell).
 2. Install `libshacccg.suprx` if you have not already (see
