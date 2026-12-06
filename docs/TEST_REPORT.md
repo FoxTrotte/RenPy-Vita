@@ -5715,7 +5715,7 @@ Expected on the device:
 `ca4faffed79a3444d103b7ae0a0d82f3bfe53ecf94dae5ca4027d530283c4777`): phase65
 plus this menu change.
 
-### 7dy. Licence texts in the VPK (D-075; host)
+### 7dy. Licence texts in the VPK (D-075; host, device)
 
 - Vita build: no warnings. The VPK has 821 files (779 before): 42 new under
   `licenses/` (39 upstream texts, `README.txt`, `LICENSE.txt`,
@@ -5723,8 +5723,9 @@ plus this menu change.
 - Compared file by file with `RenPyVita-phase66-options.vpk` (§7dx, device
   PASS): nothing removed, nothing changed (`eboot.bin`, `renpy7.bin` and
   every engine file byte-identical); only the `licenses/` files are new.
-- Device: not run. Expected: installs as phase66 did; the app behaves
-  exactly as phase66; `ux0:app/RPVT00001/licenses/` holds the texts.
+- **Device (2026-12-06): PASS.** The owner installed this VPK: the app works,
+  and the licence texts are present in the app's `licenses/` folder.
+  No logs were returned.
 
 `RenPyVita-phase67-licences.vpk` (43,017,587 bytes, sha256
 `4e9aa8e8f1ff13041b185552746f90b3377df1c21d33a10356cb925c07130934`).

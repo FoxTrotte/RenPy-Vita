@@ -18,6 +18,12 @@ RenPy-Vita is a homebrew app for the PlayStation Vita that plays visual
 novels made with [Ren'Py](https://www.renpy.org/). Copy the PC version of a
 game to your memory card, pick it from the list and play.
 
+<p align="center">
+  <img src="docs/images/game-library.png" alt="The RenPy-Vita game library on a PS Vita: a list of games, with the selected game's icon, size, playtime, Ren'Py version and status on the right" width="720">
+  <br>
+  <sub>The game library, on a PS Vita.</sub>
+</p>
+
 This project was meant to be a small project to test out vibecoding for the
 Vita with Claude, and it turned out to be a much bigger task than
 anticipated!

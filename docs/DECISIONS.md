@@ -1887,8 +1887,8 @@ start (out of memory, launcher fonts missing).
 
 ## D-075 — Licence texts ship in the VPK (2026-12-06)
 
-**Status:** Implemented (Vita build; VPK contents checked on the host; not
-yet installed on the device).
+**Status:** Implemented; VPK contents checked on the host, and the owner's
+device install of `RenPyVita-phase67-licences.vpk` (TEST_REPORT 7dy).
 
 Before a first public release, the VPK carried only the Montserrat and
 `_theme_awt` OFL texts. Ren'Py (MIT-style), CPython (PSF), SDL, the BSD/zlib
