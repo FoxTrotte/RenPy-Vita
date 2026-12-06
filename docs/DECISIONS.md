@@ -1863,3 +1863,52 @@ Vita is short, downloading what is missing.
   Python runs with `-O`, as Ren'Py runs it on a PC. Python blocks compiled on
   the PC therefore have no `assert` statements, as on a PC, while the Vita's
   own compiles keep them.
+
+## D-074 — The Options menu loses "Test the Ren'Py 7 engine" and "Run diagnostics" (2026-12-06)
+
+**Status:** Implemented; host picker tests, and the owner's device run of
+`RenPyVita-phase66-options.vpk` (TEST_REPORT 7dx).
+
+Both were development tools, and the owner asked to remove them from the
+Options menu before a release:
+
+- **Run diagnostics** started the old renderer benchmark (about 22 s of test
+  sprites), then the early Python and engine phases with nothing on screen,
+  then closed the app; its results were only in `log.txt`. It had not been
+  run since the game list became the start screen (Milestone 18).
+- **Test the Ren'Py 7 engine** ran `renpy7.bin`'s Python 2 self-test and the
+  bundled Ren'Py 7 test game (D-068, R7-1), then showed a dialog.
+
+The menu is now Rescan games, Convert movies, Images, Close. The code behind
+them stays: `PICKER_ACTION_RENPY7_TEST` is still reached by the unattended
+`autostart.txt` = `renpy7-selftest` (Vita3K, D-068), and
+`PICKER_ACTION_DIAGNOSTICS` is still the fallback when the game list cannot
+start (out of memory, launcher fonts missing).
+
+## D-075 — Licence texts ship in the VPK (2026-12-06)
+
+**Status:** Implemented (Vita build; VPK contents checked on the host; not
+yet installed on the device).
+
+Before a first public release, the VPK carried only the Montserrat and
+`_theme_awt` OFL texts. Ren'Py (MIT-style), CPython (PSF), SDL, the BSD/zlib
+libraries and the GPL/LGPL components all require their notice or licence
+to go with every binary copy.
+
+- `third_party/licenses/` holds 39 upstream licence texts plus `README.txt`,
+  an index from component to file. Each text comes from the exact source we
+  build (`build-cpython/`), from the VitaSDK install where vdpm provides one
+  (SDL2, SDL2_image, libjpeg-turbo, zlib, xz), or, for vdpm packages that
+  install none, from the upstream repository at the installed version's tag
+  (FreeType 2.14.3, libpng 1.6.58, libogg 1.3.6, libvorbis 1.3.7, Opus
+  1.6.1, FLAC 1.3.4, libzip 1.11.4, bzip2 1.0.8). libmathneon's MIT text is
+  its installed header's. vitaShaRK's licence is the LGPL-3.0 text.
+- `CMakeLists.txt` packs every `third_party/licenses/*.txt` into `licenses/`
+  in the VPK, with `LICENSE` (as `licenses/LICENSE.txt`) and
+  `THIRD_PARTY_NOTICES.md`.
+- Since the app is GPL-3.0-or-later, the old "LGPL relinking" note is
+  replaced by the GPL's Corresponding Source requirement for each binary
+  release. **Open (owner):** how the source is offered with a release
+  (source archive attached to the release, or this repository plus the
+  pinned upstream links).
+

@@ -425,9 +425,9 @@ class TestPicker(unittest.TestCase):
         out = self.run_driver("picker", lib, FONTS, "tddx")
         self.assertIn("action 7 sel 0 alpha", out)  # Options > Images (D-064), for the selected game
         out = self.run_driver("picker", lib, FONTS, "tdddx")
-        self.assertIn("action 8", out)  # Options > Test the Ren'Py 7 engine (D-068)
-        out = self.run_driver("picker", lib, FONTS, "tddddx")
-        self.assertIn("action 3", out)  # Options > Run diagnostics
+        self.assertNotIn("action ", out)  # the 4th item is Close: no engine test, no diagnostics (D-074)
+        out = self.run_driver("picker", lib, FONTS, "tddddddx")
+        self.assertNotIn("action ", out)  # the list stops at Close
         out = self.run_driver("picker", lib, FONTS, "rrrrl")
         self.assertIn("sel 3 count 9", out)  # page down to the end (8), page up 5
         out = self.run_driver("picker", lib, FONTS, "dddS")

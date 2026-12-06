@@ -64,12 +64,14 @@
 enum { MODE_LIST, MODE_OPTIONS, MODE_MESSAGE, MODE_DIALOG, MODE_PROGRESS };
 #define DIALOG_OPTIONS_MAX 4
 #define DIALOG_LINES_MAX 9
-enum { OPT_RESCAN, OPT_CONVERT_MOVIES, OPT_IMAGE_SIZE, OPT_RENPY7_TEST, OPT_DIAGNOSTICS, OPT_CLOSE, OPT_COUNT };
+/* "Test the Ren'Py 7 engine" and "Run diagnostics" were taken out of the
+ * menu for players (D-074); PICKER_ACTION_RENPY7_TEST and
+ * PICKER_ACTION_DIAGNOSTICS stay for unattended runs and start-up failures. */
+enum { OPT_RESCAN, OPT_CONVERT_MOVIES, OPT_IMAGE_SIZE, OPT_CLOSE, OPT_COUNT };
 /* OPT_IMAGE_SIZE's label shows the selected game's choice (option_label);
  * half size is the recommended one (owner, 2026-11-27). */
 static const char *const k_option_labels[OPT_COUNT] = {"Rescan games", "Convert movies",
-                                                       "Images: half size (Recommended)",
-                                                       "Test the Ren'Py 7 engine", "Run diagnostics", "Close"};
+                                                       "Images: half size (Recommended)", "Close"};
 
 typedef struct {
     void *tex;
@@ -782,12 +784,6 @@ PickerAction picker_view_input(PickerView *v, uint32_t pressed, uint32_t held, d
             }
             if (v->opt_sel == OPT_IMAGE_SIZE && v->count > 0) {
                 return PICKER_ACTION_IMAGE_SIZE;
-            }
-            if (v->opt_sel == OPT_RENPY7_TEST) {
-                return PICKER_ACTION_RENPY7_TEST;
-            }
-            if (v->opt_sel == OPT_DIAGNOSTICS) {
-                return PICKER_ACTION_DIAGNOSTICS;
             }
         }
         return PICKER_ACTION_NONE;

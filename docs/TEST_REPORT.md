@@ -5700,6 +5700,35 @@ Expected on the device:
 `RenPyVita-phase65-prepare-games.vpk` (42,854,231 bytes, sha256
 `58c4586c71bb667c4d11f832299cf1c031fb7ac0a0afb37b963d79b2ea7f3fd1`).
 
+### 7dx. Options menu without the engine test and diagnostics (D-074; host, device)
+
+- Host: `test_picker` (9 tests OK). Options > the 4th item is now Close and
+  returns no action; moving further down stops at Close. The rendered
+  options panel shows the four items (Rescan games, Convert movies, Images,
+  Close) inside the panel.
+- Vita build: no warnings.
+- **Device (2026-12-06): PASS.** The owner installed this VPK and reported
+  that it works on the Vita. No logs were returned; the menu change is
+  checked by the owner's report only.
+
+`RenPyVita-phase66-options.vpk` (42,854,323 bytes, sha256
+`ca4faffed79a3444d103b7ae0a0d82f3bfe53ecf94dae5ca4027d530283c4777`): phase65
+plus this menu change.
+
+### 7dy. Licence texts in the VPK (D-075; host)
+
+- Vita build: no warnings. The VPK has 821 files (779 before): 42 new under
+  `licenses/` (39 upstream texts, `README.txt`, `LICENSE.txt`,
+  `THIRD_PARTY_NOTICES.md`).
+- Compared file by file with `RenPyVita-phase66-options.vpk` (§7dx, device
+  PASS): nothing removed, nothing changed (`eboot.bin`, `renpy7.bin` and
+  every engine file byte-identical); only the `licenses/` files are new.
+- Device: not run. Expected: installs as phase66 did; the app behaves
+  exactly as phase66; `ux0:app/RPVT00001/licenses/` holds the texts.
+
+`RenPyVita-phase67-licences.vpk` (43,017,587 bytes, sha256
+`4e9aa8e8f1ff13041b185552746f90b3377df1c21d33a10356cb925c07130934`).
+
 ## 8. Unverified / blocked items
 
 | Item | Status |

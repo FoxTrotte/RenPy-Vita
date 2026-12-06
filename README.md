@@ -185,7 +185,7 @@ Ren'Py 8 games only need their movies prepared.
 | D-pad / left stick | Move |
 | L / R | Previous / next page |
 | ✕ | Play (or explain why a game cannot run) |
-| △ | Options: images at half or full size, movie conversion, rescan, diagnostics |
+| △ | Options: rescan games, convert movies, images at half or full size |
 | ○ | Back |
 
 **In a game** (Ren'Py's own controller bindings, plus a few for the Vita)
@@ -214,7 +214,7 @@ Ren'Py 8 games only need their movies prepared.
   work in seconds.
 - **Installing the VPK takes a while.** The app carries two complete engines,
   one for Ren'Py 8 games and one for Ren'Py 7 games, each with its own copy
-  of Ren'Py and Python: 779 files, about 50 MB once unpacked. VitaShell
+  of Ren'Py and Python: 821 files, about 50 MB once unpacked. VitaShell
   unpacks and writes every one of them to the memory card, and the Vita
   writes many small files slowly.
 - **Ren'Py 6** games and older are not supported yet.
@@ -302,6 +302,8 @@ together require the GPL, version 3.
 
 Third-party components keep their own licences; see
 [third_party/THIRD_PARTY_NOTICES.md](third_party/THIRD_PARTY_NOTICES.md).
+Their licence texts are in [third_party/licenses/](third_party/licenses/)
+and in the app, under `licenses/`.
 `libshacccg.suprx` is not part of this project and is never distributed.
 
 RenPy-Vita is not affiliated with or endorsed by the Ren'Py project or Sony

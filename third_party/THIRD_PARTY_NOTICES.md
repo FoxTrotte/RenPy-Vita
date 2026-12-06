@@ -125,11 +125,14 @@ before release). The pure-Python package ships in `renpy.zip`.
 | renpy-build `runtime/site2.py` (tag `renpy-8.3.7.25031702`) | adapted as `runtime/python2/site.py`, shipped as `site.pyc` in `python27.zip` | MIT-style (notice kept in the file) | |
 | Cython 0.29.32 | build tool only (generated C is linked) | Apache-2.0 | Cython's generated code carries no licence restriction |
 
-**Owner decision needed before any public release:** several statically
-linked libraries are LGPL. Static linking is allowed, but distributing the
-VPK then requires offering the object files (or equivalent) so users can
-relink against modified versions of those libraries. Not a blocker for
-development builds.
+**Licences in the VPK (D-075):** the licence text of every component above
+is in `third_party/licenses/` (index: `README.txt`) and ships in the VPK
+under `licenses/`, with the app's `LICENSE` and this file. Because the whole
+app is GPL-3.0-or-later, the LGPL libraries' relinking requirement is met by
+the GPL's own requirement: each binary release must come with the
+Corresponding Source (this repository, the upstream sources at the pinned
+versions above, and `third_party/patches/`). How that source is offered for
+a release is recorded in D-075.
 
 **Owner decision (2026-11-22, D-057):** the app may be distributed under the
 GPL ("an open source standard"). This allows GPL components such as x264

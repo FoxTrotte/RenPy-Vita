@@ -410,6 +410,18 @@ vita_create_self(renpy7.self RenPyVita7)
 # Extended memory budget for the app (D-042): ATTRIBUTE2=12 in param.sfo.
 set(VITA_MKSFOEX_FLAGS "${VITA_MKSFOEX_FLAGS} -d ATTRIBUTE2=12")
 
+# Licence texts of everything the VPK contains or links (third_party/
+# licenses/README.txt is the index), with the app's own GPL and the notices.
+file(GLOB _renpyvita_licence_texts CONFIGURE_DEPENDS
+  "${CMAKE_CURRENT_SOURCE_DIR}/third_party/licenses/*.txt")
+set(RENPYVITA_LICENCE_VPK_FILES
+  FILE ${CMAKE_CURRENT_SOURCE_DIR}/LICENSE licenses/LICENSE.txt
+  FILE ${CMAKE_CURRENT_SOURCE_DIR}/third_party/THIRD_PARTY_NOTICES.md licenses/THIRD_PARTY_NOTICES.md)
+foreach(_lic ${_renpyvita_licence_texts})
+  get_filename_component(_lic_name "${_lic}" NAME)
+  list(APPEND RENPYVITA_LICENCE_VPK_FILES FILE "${_lic}" "licenses/${_lic_name}")
+endforeach()
+
 vita_create_vpk(RenPyVita.vpk ${RENPYVITA_TITLEID} RenPyVita.self
   VERSION 00.01
   NAME "${RENPYVITA_APP_NAME}"
@@ -435,6 +447,7 @@ vita_create_vpk(RenPyVita.vpk ${RENPYVITA_TITLEID} RenPyVita.self
   # renpy.py, renpy/common (with compiled scripts) and the boot fixture,
   # staged by tools/stage_engine_data.py.
   ${RENPYVITA_ENGINE_VPK_FILES}
+  ${RENPYVITA_LICENCE_VPK_FILES}
   FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/generated/fixture_script.rpyc assets/fixture_script.rpyc
   FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/generated/fixture_script_corrupt.rpyc assets/fixture_script_corrupt.rpyc
   FILE ${CMAKE_CURRENT_SOURCE_DIR}/assets/generated/fixture_script_ast.rpyc assets/fixture_script_ast.rpyc
