@@ -5749,6 +5749,26 @@ plus this menu change.
   and math-neon were exported from git at the recipe's tag/commit.
 - Host: `test_source_bundle` (3 tests OK).
 
+### 7ea. Game preparation kit (D-076; host, Windows `cmd.exe`)
+
+- `RenPy-Vita-0.1.0-prepare-games.zip` built from tag `v0.1.0` (111,581
+  bytes, 10 files), extracted to an empty folder outside the repository.
+- Linux, from the kit: `./prepare-games.sh --yes --no-pause` on Echo
+  (Ren'Py 7.2.2) and the `PrepFixture` game, downloads reused
+  (`RENPY_VITA_TOOLS_DIR`): Echo's WebM splash converted (vp9 1920x1080 to
+  H.264 960x540), 39 scripts compiled again, 44 files (7.7 MB) to copy;
+  the fixture 4 files; whole run 14.5 s, exit 0. Output in the kit's own
+  `RenPy-Vita-cache/`.
+- Windows, from the kit copied to the Windows disk: `cmd.exe /c
+  "prepare-games.bat --help"` found Python and ran the kit's
+  `tools/prepare_games.py` (default output: the kit's `RenPy-Vita-cache`),
+  exit 0. Not run on a game on Windows from the kit.
+- Python's `zipfile` does not restore file modes on extraction; the zip
+  records 0755 for `prepare-games.sh`. The kit's README gives
+  `sh prepare-games.sh` for unzip tools that drop it.
+- Host: `test_prepare_kit` (4 tests OK); all host tests 494, OK (12
+  skipped).
+
 ## 8. Unverified / blocked items
 
 | Item | Status |

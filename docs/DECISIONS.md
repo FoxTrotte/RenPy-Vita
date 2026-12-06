@@ -1921,3 +1921,29 @@ to go with every binary copy.
   its v1.0.1 tag) was linked but missing, and is now listed. The `*_stub`
   libraries are import tables and carry no third-party code.
 
+## D-076 — Game preparation kit as a release download (2026-12-06)
+
+**Status:** Implemented (host tests; the kit run on Linux and its `.bat`
+started through Windows `cmd.exe`; TEST_REPORT 7ea).
+
+The owner asked for the PC preparation scripts to be downloadable without
+the whole repository. `prepare-games.bat`/`.sh` cannot be single files: they
+run `tools/prepare_games.py`, which imports `tools/convert_movies.py`,
+patches its Ren'Py 7.8.7 copy with `runtime/renpy/python_patches_7`, and
+runs `tools/renpy7_prepare.py` with `runtime/python/vita_launcher.py`.
+
+- `tools/make_prepare_kit.py --tag vX.Y.Z --out DIR` writes
+  `RenPy-Vita-<version>-prepare-games.zip` (about 110 KB): those files in
+  the repository's layout, so the relative paths stay as they are and no
+  code changes; plus `README.txt` (CRLF, for Notepad) and `LICENSE.txt`.
+  Files come from git at the tag with checkout line endings
+  (`git cat-file --filters`: the `.bat` keeps CRLF, which `cmd.exe` needs
+  for `call :label`) and the executable bit of `prepare-games.sh` and
+  `prepare_games.py` recorded in the zip.
+- The kit is attached to each release next to the VPK; README's install
+  and preparation steps link to the latest release. Its source is the kit
+  itself (Python and scripts), and it is also in the source archive.
+- `test_prepare_kit` (4 tests) checks the contents, line ends, modes, that
+  every repository path the tools name resolves inside the kit, and that
+  the tool runs from an extracted kit.
+

@@ -106,7 +106,9 @@ Tried a game? Reports are welcome, working or not (see
 
 ## Installation
 
-1. Install `RenPyVita.vpk` with [VitaShell](https://github.com/TheOfficialFloW/VitaShell).
+1. Download `RenPyVita.vpk` from the
+   [latest release](https://github.com/FoxTrotte/RenPy-Vita/releases/latest)
+   and install it with [VitaShell](https://github.com/TheOfficialFloW/VitaShell).
 2. Install `libshacccg.suprx` if you have not already (see
    [Requirements](#requirements)).
 3. Download the **PC** version of a Ren'Py game (the Windows, Linux or
@@ -153,7 +155,10 @@ Two things are much faster on a PC than on the Vita:
 
 To prepare games on a PC:
 
-1. Download this repository (on GitHub: **Code > Download ZIP**) and unzip it.
+1. Download `RenPy-Vita-<version>-prepare-games.zip` from the
+   [latest release](https://github.com/FoxTrotte/RenPy-Vita/releases/latest)
+   and unzip it anywhere. It holds only the two scripts and the files they
+   run (a copy of the whole repository works too).
 2. Start the script for your system:
    - **Windows:** drag your game folders onto `prepare-games.bat`, or
      double-click it and drag them into its window.
@@ -163,7 +168,7 @@ To prepare games on a PC:
    In the window, press Enter after each folder you drop; press Enter once
    more, on an empty line, to start. You can also drop the folder that holds
    all your games.
-3. Copy what the script puts in `RenPy-Vita-cache/` into
+3. Copy what the script puts in `RenPy-Vita-cache/` (next to the scripts) into
    `ux0:data/RenPy-Vita/cache/` on the Vita. Each game gets a folder named
    after the game's folder, for example
    `ux0:data/RenPy-Vita/cache/MyGame-1.0-pc/`.
