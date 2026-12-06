@@ -73,8 +73,11 @@ characters Montserrat lacks.
   `sdk-snapshot-20260825.611.1`, packages
   `packages-2026.08-snapshot-20261024.61.1`.
 - Used as a build toolchain; not vendored.
-- Packages used: `vita/vitaShaRK`, `vita/libmathneon`, `vita/libzip`,
-  `vita/zlib` (plus toolchain stubs).
+- Packages used: `vita/vitaShaRK` (LGPL-3.0), `vita/SceShaccCgExt` 1.0.1
+  (GPL-3.0 at that tag), `vita/libmathneon`, `vita/libzip`, `vita/zlib`
+  (plus toolchain stubs). Each release's source archive
+  (`tools/make_source_bundle.py`, D-075) records every linked vdpm
+  package's version, recipe commit and sources.
 
 ### Ren'Py
 

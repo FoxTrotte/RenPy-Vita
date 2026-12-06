@@ -1908,7 +1908,16 @@ to go with every binary copy.
   `THIRD_PARTY_NOTICES.md`.
 - Since the app is GPL-3.0-or-later, the old "LGPL relinking" note is
   replaced by the GPL's Corresponding Source requirement for each binary
-  release. **Open (owner):** how the source is offered with a release
-  (source archive attached to the release, or this repository plus the
-  pinned upstream links).
+  release.
+- **Owner decision (2026-12-06):** each release carries a source archive,
+  attached next to the VPK, rather than relying on upstream download links
+  staying online. `tools/make_source_bundle.py --tag vX.Y.Z --out DIR`
+  makes it: this repository at the tag; the exact upstream tarballs and
+  git trees (at their pinned commits) from `build-cpython/`; and for every
+  linked vdpm package, the vitasdk/packages recipe at the commit matching
+  the installed version and release, with the sources it names, checked
+  against the recipe's sha256sums. Procedure: `docs/RELEASING.md`.
+- The link list was checked against the index: `SceShaccCgExt` (GPL-3.0 at
+  its v1.0.1 tag) was linked but missing, and is now listed. The `*_stub`
+  libraries are import tables and carry no third-party code.
 

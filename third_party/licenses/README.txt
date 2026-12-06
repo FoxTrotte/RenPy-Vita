@@ -28,6 +28,7 @@ Python
 Graphics, video and sound
   VitaGL (Rinnegatamante)                  VitaGL-COPYING.LESSER.txt, LGPL-3.0.txt
   vitaShaRK (Rinnegatamante)               LGPL-3.0.txt
+  SceShaccCgExt 1.0.1 (bythos14)           LICENSE.txt (GPL-3.0)
   libmathneon                              libmathneon-LICENSE.txt
   SDL2, SDL2_image                         SDL2-LICENSE.txt, SDL2_image-LICENSE.txt
   FFmpeg 9.0.2 (built with --enable-gpl)   FFmpeg-LICENSE.txt, GPL-2.0.txt, LGPL-2.1.txt

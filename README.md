@@ -85,7 +85,7 @@ guarantee for the whole game.
 | Butterfly Soup | 7.3.5 | Plays; saves load; first start takes a few minutes |
 | Summertime Saga 0.20.16 | 7.3.5 | Plays; slow start |
 | Lake of Voices | 7.0.0 | Runs, but slowly with freezes |
-| ZATO | 8.0.3 | Not tried on the Vita yet |
+| ZATO | 8.0.3 | Plays smoothly |
 | Twofold | 8.0.3 | Plays, its 3D camera scenes included; still a bit slow (very large images) |
 | South Scrimshaw | 7.6.0 | Plays okay, can be slow to load scenes |
 

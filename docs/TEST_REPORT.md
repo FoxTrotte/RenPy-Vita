@@ -5730,6 +5730,25 @@ plus this menu change.
 `RenPyVita-phase67-licences.vpk` (43,017,587 bytes, sha256
 `4e9aa8e8f1ff13041b185552746f90b3377df1c21d33a10356cb925c07130934`).
 
+### 7dz. Release 0.1.0: VPK and source archive (D-075; host)
+
+- ZATO (Ren'Py 8.0.3): the owner played it on the Vita and reports that it
+  plays smoothly (no logs returned). README's tested-games row updated.
+- Release VPK: rebuilt from this tree. Compared file by file with
+  `RenPyVita-phase67-licences.vpk` (§7dy, device PASS): only
+  `licenses/README.txt` (SceShaccCgExt added) and
+  `licenses/THIRD_PARTY_NOTICES.md` differ; `eboot.bin`, `renpy7.bin` and
+  every engine file are byte-identical. Not installed on the device
+  (documentation-only difference, `docs/RELEASING.md` step 3).
+  43,017,790 bytes, sha256
+  `28350f7d4d3b8c86cb479a66d9a2c66cfad367f8d2804980c221d758f4111672`.
+- Source archive: `tools/make_source_bundle.py` test run on the
+  pre-release tree, 276,172,800 bytes: the repository, 20 upstream
+  archives from `build-cpython/`, 16 vdpm packages' recipes and sources.
+  All 14 downloaded vdpm sources matched their recipes' sha256sums; libpng
+  and math-neon were exported from git at the recipe's tag/commit.
+- Host: `test_source_bundle` (3 tests OK).
+
 ## 8. Unverified / blocked items
 
 | Item | Status |
