@@ -143,8 +143,7 @@ Two things are much faster on a PC than on the Vita:
 - **The first start of Ren'Py 7 games.** The scripts are compiled for Ren'Py
   7.8.7 and the start-up caches are written. Summertime Saga 0.20 takes about
   20 seconds on a PC, where its first start on the Vita spent about 5 minutes
-  on this. This part is new: it has been checked with a PC copy of the engine,
-  not yet on a Vita.
+  on this.
 
 To prepare games on a PC:
 

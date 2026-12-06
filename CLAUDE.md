@@ -1,12 +1,11 @@
 # CLAUDE.md — VitaRen'Py (working title)
 
-> This is the Claude Code copy of `AGENTS.md`; the two are kept identical apart
-> from wording. It records the standing rules for the project.
+> This file records the standing rules for the project.
 >
-> **Read `HANDOFF.md` first.** It carries the session history: what is proven
-> on hardware, where the build artefacts live, the traps that have already
-> cost days, and the next milestones. This file alone will not tell you where
-> the project currently stands.
+> Where the project currently stands is in `git log`, `docs/DECISIONS.md`
+> (the D-NNN decisions), `docs/TEST_REPORT.md` (every host, twin, Vita3K and
+> device result) and `docs/feature_matrix.md`. This file alone will not tell
+> you that.
 
 ## Mission
 
@@ -48,7 +47,7 @@ Unless the owner changes these decisions, use these defaults:
 
 ## Required first action in every session
 
-1. Read this `AGENTS.md`, `README.md` if present, and all relevant files under `docs/`.
+1. Read this `CLAUDE.md`, `README.md` if present, and all relevant files under `docs/`.
 2. Run `git status --short --branch` and inspect the existing tree before editing. Never overwrite existing user work.
 3. Check the actual environment (`uname -a`, `cmake --version`, `git --version`, `echo "$VITASDK"`, `command -v arm-vita-eabi-gcc`, `vdpm status` when available). Do not reinstall a working SDK.
 4. Check the pinned source versions and update `docs/UPSTREAM_BASELINE.md` with exact tags/commits and dates.
