@@ -2943,8 +2943,8 @@ overlay warm-up well under a second and no `io:` reading bursts at start-up.
 
 Device result (2026-11-22, physical Vita, commit `f7de4d0`; logs
 `docs/logs/2026-11-22/phase19c-*`): `overlay: warmed up in 1281-1304 ms`
-(was 7621). portraitofaghost-1.2-market (Ren'Py 8.2.1): "worked absolutely
-flawlessly". JustKissHerAlready-1.1-pc (8.2.3): stuck at the player-name
+(was 7621). portraitofaghost-1.2-market (Ren'Py 8.2.1): worked
+without any problem. JustKissHerAlready-1.1-pc (8.2.3): stuck at the player-name
 input - no way to type, and no button submitting the pre-filled name.
 WaniGame-1.10.2-DEMO-steam (8.3.7) not started: it uses 9 WebM VP9 videos
 (mostly 1920x1080, some mask movies), and the SDK's FFmpeg has no VP8/VP9,
@@ -4416,8 +4416,7 @@ on the Vita.
 
 ### 7cx. Device run G (phase42): Butterfly Soup plays on the Vita; slow start; Summertime Saga's memory (D-068)
 
-**Run G**: Butterfly Soup (paging on, English) "ran really great, barely any
-difference with a lighter game" (owner). The start is slow: `Loading script
+**Run G**: Butterfly Soup (paging on, English) ran very well, hardly different from a lighter game (owner). The start is slow: `Loading script
 took 110.17 s` of 157 s to the first frame. Stack snapshots during it: about
 a third in unpickling (`pickle.loads` -> `ast.__new__`), the rest in
 `finish_load` (namemap checks through the pager's `__contains__`, the
@@ -5318,6 +5317,388 @@ Not run on the Vita or Vita3K. `RenPyVita-phase59-version-detection.vpk`
 (42,741,562 bytes, sha256
 `29991c1816ede3a6a2b2309b1c8ca4919a91b0cb3dcf083388e0b6537223f062`;
 replaces phase58).
+
+### 7dq. Device: South Scrimshaw (Ren'Py 7.6.0) plays on renpy7.bin
+
+Owner's report (2026-12-06, a 7dp build, no logs sent): South Scrimshaw,
+listed as Ren'Py 7.6.0 since 7do/7dp, starts on renpy7.bin and plays
+acceptably; some scene changes are slow to load. First device evidence of a
+7.6 game on Ren'Py 7.8.7. Not measured: load times, memory, which scenes.
+
+### 7dr. Converted movies on Ren'Py 7 (host only)
+
+Ren'Py 7 games now get the movie handling of Ren'Py 8 games (D-069):
+
+- `picker.c` `start_renpy7` asks the movie question (`movies_before_play`,
+  D-059) before handing over; `renpy7_main.c` sets `RENPY_VITA_MOVIE_CACHE`
+  to the game's cache folder before Python starts.
+- `vita_launcher.py`: the movie cache helpers run under Python 2 (io.open,
+  IOError, float division, byte iteration, `open()` where 7.8.7's loader has
+  no `open_file`). `overlay_install` already ran on both engines, so the
+  file callback that swaps in the converted copy is installed there too.
+- Ren'Py 7.8.7 has no `find_oversampled`: `MOVIE_SCALE_7` wraps
+  `Movie.render` and enlarges the frame of a converted copy by
+  original/converted width (forward/reverse matrices, as upstream's
+  `resize_movie`). Movies with `size=` and start/fallback images are left
+  alone. Frame counts (`MOVIE_STATS`) are installed on Ren'Py 7 too.
+- Hardware H.264: `renpy7.bin` has had the `avcodec_open2` wrap since D-068
+  (`__wrap_avcodec_open2`, `video_hw_open2`, `ff_h264_vita_decoder` are in
+  its ELF; 7.8.7's ffmedia opens codecs with `avcodec_open2`). No change.
+
+Results:
+
+- Host, Python 3: `TestMovieScale7` (fake 7.8.7 Movie) pass; full suite 488
+  tests OK (1 skipped).
+- Host, Python 2.7.18: `test_vita_launcher_py2` 11 tests OK, including the
+  same cache file name as Python 3 for a non-ASCII path, the callback with
+  a byte-string name and no `renpy.loader.open_file`, and pickling of the
+  wrapper by reference.
+- Host twin (real Ren'Py 7.8.7, 1280x720 game, a 640x360 VP9 movie with a
+  320x180 H.264 copy in the cache): the copy played ("playing the converted
+  copy of intro.webm") and the movie rendered at 640x360. Control, the same
+  copy listed as not smaller: 320x180.
+- Vita cross-build and VPK: built, no warnings.
+- Vita3K, device: not run.
+
+### 7ds. MPEG-1/2 movies (.mpg): decoders added to the Vita's FFmpeg (host only)
+
+South Scrimshaw (Ren'Py 7.6.0) ships three loose movies in `game/video/`
+(`eelScan.mpg`, `eggBreak.mpg`, `motherScan.mpg`): MPEG program streams with
+MPEG-2 video at 1920x1080 and MPEG audio. Our FFmpeg allow-list
+(`build_ffmpeg.sh`) had no `mpegps` demuxer, no `mpeg2video` decoder and no
+`mp2` decoder (checked with `nm` on both executables), so these could neither
+play nor be converted on the Vita. Upstream renpy-build (`tasks/ffmpeg.py`)
+enables all three.
+
+D-070 adds the demuxers `mpegps`, `mpegts`, `mpegvideo`, the decoders
+`mpeg1video`, `mpeg2video`, `mp2` and the `mpegvideo` parser.
+
+Results:
+
+- Vita FFmpeg rebuilt (same 9.0.2 tarball and patch); the new decoders and
+  demuxers are in `libavcodec.a`/`libavformat.a` and in both linked
+  executables (`RenPyVita`, `RenPyVita7`). libavcodec.a +46 KB (the MPEG
+  video code is mostly shared with the MPEG-4 decoder already present); VPK
+  +100 KB. App and VPK build with no warnings.
+- Host check with the Vita's exact codec lists: FFmpeg 9.0.2 and x264
+  b35605ac built for x86-64 with `build_ffmpeg.sh`'s decoder, demuxer and
+  parser lists (no `h264_vita`, no x86 assembly), `assets/movie_convert.c`
+  linked against it. `eelScan.mpg`: probed as mpeg2video 1920x1080, 11.6 s,
+  one audio stream, not hardware-playable; converted to H.264 960x540, 276
+  frames, flagged hardware-playable; the copy decodes completely with these
+  decoders (h264 video, the copied MP2 audio). The copy's container duration
+  is 11.95 s against 11.57 s (the audio stream runs longer than the video).
+- Vita3K, device: not run. Not measured: software playback speed of 1080p
+  MPEG-2 on the Vita, conversion time on the Vita.
+
+### 7dt. Twofold: black behind the text on the Vita; Echo's converted intro (device)
+
+Logs: `docs/logs/2026-12-06/phase61-echo-twofold/` (`log.txt`, the app log of
+an Echo session then a Twofold session; `Twofold-log.txt`, Ren'Py's log).
+
+**Echo (Ren'Py 7.2.2, renpy7.bin), first device run of 7dr.** The picker
+asked about the VP9 1920x1080 intro; converted on the Vita in 108 s (301
+frames, 2.8 fps). In the game: "playing the converted copy of
+images/EP_EchoSplash.webm"; the YUV self-test passed; "H.264 960x540 on the
+hardware decoder", 2.0 ms per hardware call, 8.4 ms copy out. But Ren'Py
+took only 89 of the 299 frames decoded in 10 s ("210 dropped unseen"): each
+frame it took cost 34.1 ms of premultiply and 15.4 ms of upload on the main
+thread, so the intro showed at about 9 frames a second. Not addressed here.
+
+**Twofold (Ren'Py 8.0.3 game, eboot.bin).** Owner: on the Vita, Twofold
+shows black behind its text wherever text appears; on a PC the text is shown
+over an animated scene. Ren'Py's log has no error.
+
+Cause: the scenes use Ren'Py's 3D stage camera (`camera master:
+perspective True`, `zpos`, images with `zpos -200 zzoom True`, a `blend
+"multiply"` texture), not `gl_depth`. The 7dh screen clip sets Ren'Py's
+own clipping (`xclipping`/`yclipping`) on the screen render while the
+screen has bars, and that clipping crops a layer drawn through a
+perspective projection away entirely. On the Vita a 16:9 game has 2-pixel
+bars (physical box 0,2,960,540 of 960x544), so the clip was on in every
+Twofold scene and the whole master layer was dropped: only the screens
+layer (the text) was drawn.
+
+Found on the Ren'Py 8 twin (`games-r8/twofold`, the game's archives linked
+read only, a probe copied into the twin copy only): master layer contents
+dumped during the intro (black, intro_foreground_anim, intro_olive, texture,
+eye_overlay, shadow, all present); hiding them one by one changed nothing;
+replacing the camera with a plain `Transform(perspective=True)` still blank,
+no camera: drawn. A minimal game (Solid background, a box, `camera:
+perspective True`) is drawn at 960x540 and blank at 2377x1337 (a 1-pixel
+bar from rounding) and drawn there with `RENPY_VITA_SCREEN_CLIP=0`. With the
+7dh launcher at the Vita's geometry (`renpy.set_physical_size((960, 544))`):
+Twofold's intro blank; with the fix: the intro and its animation.
+
+Fix (`screen_clip_render_screen`, both engines): while there are bars, the
+screen render is wrapped in a new render with four black solids over
+everything outside the game's screen (one screen size deep), and that render
+becomes `renpy.display.render.screen_render` (mark_sweep keeps what it
+reaches). Nothing is cropped any more; what is drawn past the edges is
+covered instead.
+
+Results:
+
+- Twin, Ren'Py 8 and 7: `tests/device/renpy_native/perspective_check` (new;
+  1280x720, window 960x544 with bars, `camera: perspective True`, a box at
+  `zpos -200`): box and background drawn, as with the clip off; with the 7dh
+  launcher, grey instead of both. `screen_clip_check` (7dh, 4:3 at 960x544):
+  inside unchanged, past both edges black (was transparent with the 7dh
+  clip, red/blue with none).
+- Twin, Twofold at 960x544 with bars: the intro drawn (text over the scene).
+- Host: `test_game_engine_compat` rewritten for the painted bars (12 tests);
+  full suite 490 tests OK (1 skipped).
+- Vita build and VPK: no warnings. Vita3K, device: not run.
+
+### 7du. Twofold's first-run setup menu with touch and d-pad (twins)
+
+Owner, on the phase62 build: Twofold plays well, but its first-run setup
+(font, text colour, volume) cannot be answered. With the d-pad only the top
+option (up) or the bottom one (down) can be highlighted, never one between;
+a tap on any option highlights it and the highlight goes away at once.
+
+Cause (the game's choice screen, Ren'Py's focus code; nothing of ours):
+each button has `hovered [..., With(Dissolve(.15)), SetScreenVariable(
+"current_hover", t)]`, `unhovered [..., With(Dissolve(.2)), ...]` and
+`SensitiveIf(current_hover == t or current_hover == -1)`.
+
+- D-pad: once a button is hovered the others are insensitive, and
+  `focus_nearest` only sees sensitive buttons: nothing below or above.
+  On a PC, a mouse leaving the button unhovers it first.
+- Touch: SDL turns a touch into a mouse move then a press. The move hovers
+  the button and starts its 0.15 s dissolve; a transition passes no events
+  on until it has run (`Dissolve.events`), so the release of a tap is
+  dropped; the touch release then unfocuses (Ren'Py 8, core.py), so the
+  highlight goes away. On a PC the pointer hovers long before the click.
+
+Fix (D-071, `install_focus_fixes`, both engines, `RENPY_VITA_FOCUS_FIX`):
+hover and unhover actions run for a touch event start no transition; a d-pad
+move that finds nothing from a button with an `unhovered` action unfocuses
+it and is tried again on the next layout.
+
+Results:
+
+- Twin, Twofold (8.0.3 on 8.5.3; persistent data removed so the setup
+  runs; a probe in the twin copy only posts touch-flagged mouse events or
+  `focus_*`/`button_select` events): a 0.1 s tap on the third font sets
+  `persistent.accessibility_textfont` to Atkinson Hyperlegible and the menu
+  moves on; without the fix, nothing is chosen. D-pad down, down, down, up,
+  A: top, middle, bottom, middle, Nunito chosen; without the fix, focus
+  stays on the top option.
+- Twin, `tests/device/renpy_native/focus_check` (new; the same button
+  pattern, a tap on the third button, then d-pad down x3, up, A):
+  Ren'Py 8 and 7 with the fix: both ok. Without: Ren'Py 8 both fail;
+  Ren'Py 7 the tap fails, the d-pad passes anyway (7.8.7 moved off the
+  first button here; not investigated). On the Ren'Py 7 twin the check also
+  moves SDL's pointer: 7.8.7 refocuses at the real pointer after a restart,
+  which on the Vita follows the finger.
+- Host: `test_game_engine_compat` 20 tests (8 new); full suite 498 OK
+  (1 skipped).
+- Vita build and VPK: no warnings. Vita3K, device: not run.
+
+### 7dv. Twofold slowdowns: images never predicted in animated scenes (device log, twin)
+
+Logs: `docs/logs/2026-12-06/phase62-twofold-slowdowns/` (`log.txt`, the app
+log; `Twofold-log.txt`, Ren'Py's log). Build: phase62 (before 7du). Owner:
+many slowdowns during play.
+
+Device log, 10 minutes of Twofold:
+
+- 415 `freeze:` lines; freezes of 2-17 s (no frame), nearly all with the main
+  thread in `pgrender.load_image` under `Cache.get` from `predict_one`
+  (images loaded synchronously because they were needed now).
+- `images:` lines: 5-10 images loaded per 10 s through play, 450-1125 ms each
+  on average (max 2.4 s); textures halved (D-063), so decode is the cost.
+- Frame rate from 60 fps (static scenes) down to 23-39 fps, and from 515 s to
+  613 s 0.7-10 fps: decoding took most of each 10 s on the main thread.
+- No crash; VitaGL free VRAM 4-21 MiB, image cache 64 MB.
+
+Twofold's images: sprites drawn as stacks of full-canvas 1600x3300 WebP
+layers (body, outlines, eyes, eyebrows, mouth, glasses, overlay), pictures of
+2560x1440 and 3840x2160, all WebP.
+
+Twin (Ren'Py 8, the game's archives linked read only, persistent data
+removed; a probe in the twin copy logs every image load with its thread:
+960x544 window as on the Vita, 64 MB cache, a line a second from
+`olive_A1S1`):
+
+- 252 of 263 loads on the main thread, 11 on Ren'Py's preload thread; 93
+  reloads. With a 400 MB cache: still 41 of 51 first loads in play on the
+  main thread, so the cache size is not the cause.
+- Statement prediction (`Context.predict`) ran four times in ~50 s of play;
+  each interaction's prediction coroutine stayed at its first step.
+  `idle_frame` ran ~200 times a second, never "expensive", and broke off at
+  once each time: an event was waiting, a REDRAW in 630-830 of ~1000 calls.
+  In an animated scene the next frame's REDRAW is queued before the idle
+  step runs, so upstream's look-ahead never runs (`config.debug_prediction`:
+  no exceptions).
+
+Fix (D-072, `install_predict_slice`, both engines): after upstream's
+`idle_frame`, the statement look-ahead gets 4 ms (at least one step) even
+with an event waiting; screen prediction still waits for an idle frame.
+
+Results:
+
+- Twin, Twofold, same run, 64 MB: gameplay loads on the main thread 35 -> 14
+  of 45-47 (preload thread 10 -> 33). Every phone-call picture (3840x2160)
+  and every sprite layer but one is now loaded by the preload thread before
+  it is shown; left on the main thread: small interface images from screens
+  (textbox pieces, buttons) and one outline layer.
+- Twin, `focus_check` on Ren'Py 7 and 8 with the slice: both checks ok
+  (the Ren'Py 7 `idle_frame(can_block, expensive)` signature).
+- Host: `test_game_engine_compat` 27 tests (7 new); full suite 505 OK
+  (1 skipped).
+- Vita build and VPK: no warnings. Vita3K, device: not run.
+
+Expected on the device, to be checked: big images are decoded on the preload
+thread while the player reads, so they no longer stop the frames; when lines
+are clicked through faster than about one big image a second, the image is
+still decoded on the main thread when shown. Decoding cost itself (full-size
+WebP decode, then halved) is unchanged: shrinking images ahead of time
+(D-063's open question) would cut it to about a quarter.
+
+### 7dw. Game preparation on a PC: movies and Ren'Py 7 first starts (D-073; host, twin)
+
+The owner asked for one plug-and-play script, at the top of the repository,
+that converts movies and prepares big games such as Summertime Saga so that
+their first start on the Vita is short, downloading Python and FFmpeg when
+they are missing. What was built:
+
+- `prepare-games.bat` / `prepare-games.sh`, which run
+  `tools/prepare_games.py`.
+- `tools/renpy7_prepare.py`, which runs under Ren'Py 7.8.7's Python 2.7.
+- On the Vita, `install_prepared_files` (both engines' launcher).
+- The starting note, which says when a game was prepared on a PC.
+
+What the first start of a Ren'Py 7 game costs on the Vita, from earlier
+device runs:
+
+- Echo: about 5 minutes recompiling 39 out-of-date `.rpyc` (§7cq).
+- Summertime Saga 0.20: script loading 184 s plus the first screen pass 117 s
+  (§7dd, §7de).
+
+Checks, with the Ren'Py 7 PC twin (our 7.8.7 build on 64-bit Linux CPython
+2.7.18) standing in for renpy.org's SDK:
+
+- **SDK sources against ours:**
+  - `diff -r` of renpy.org's `renpy-7.8.7-sdk.tar.bz2` (SHA-1 `0615dc0a...`,
+    as in renpy.org's signed `checksums.txt`) against our pinned tree differs
+    only in `vc_version.py` and `angle/`.
+  - The SDK's standard library is `.pyo` only, so its Python runs with `-O`.
+- **Read-only games:** copies of Echo 1.01 and Summertime Saga 0.20.16 with
+  every file and folder made read-only (`chmod -R a-w`).
+  - The first try failed because the scratch copies kept the read-only flag.
+    The fix copies contents and times only.
+  - Ren'Py's `compile` command recompiled every script, and 7.8.7's parser
+    rejected Echo's `extras.rpy` ("the yalign keyword argument was not given
+    a value"). The Vita keeps that file's `.rpyc`, because its digest
+    matches. The fix uses `quit`, which recompiles only what doesn't match.
+- **Echo:**
+  - 10 s on the PC.
+  - 39 `.rpyc` recompiled, the same 39 as on the Vita.
+  - 5 cache files; init cache: 11 files.
+  - 3,486 screen expressions.
+  - 44 files to copy (7.8 MB).
+- **Summertime Saga 0.20:**
+  - 22 s on the PC, peak RSS 729 MB.
+  - Init cache: 1,191 files; 91 files can be skipped.
+  - 13,139 screen parses.
+  - Every count matches the Vita's own first start (§7dd, §7de).
+  - The start index has the same 1,282 entries as the one the twin wrote
+    while playing. 69 init-cache entries hold different bytes, and each
+    matches its own md5, which is what the reader checks.
+- **Started from the prepared files**, on the twin, as the Vita would start
+  them: a hard-linked copy of each game, `RENPY_VITA_MOVIE_CACHE` set to the
+  output, and the script-size limit of a 170 MiB heap.
+  - Summertime Saga: "5 cache files ... copied into the game", "1625 script
+    files, 91 not read this start, 1191 from the init cache", "Loading script
+    took 0.91s", "13139 parses from the cache, 0 parsed", autoplay to the main
+    menu: PASS.
+  - Echo: 39 compiled scripts copied in, "Loading script took 1.54s" (8.1 s
+    when it compiles), PASS.
+  - The read-only originals are unchanged.
+- **Windows (`prepare-games.bat`)**, from a folder named with spaces and
+  parentheses, with movies and scripts off:
+  - It found the PC's Python 3.13 through `py -3`.
+  - The three dropped folders arrived as arguments.
+  - Echo was read as Ren'Py 7 (7.2.2), Summertime Saga 21.0 as Ren'Py 8
+    (8.5.3.26051504), and South Scrimshaw as Ren'Py 7 (7.6.0).
+- **Interactive mode** (Linux, pseudo-terminal): a quoted dropped path was
+  accepted, a missing one was refused with a message, and an empty line
+  started the run.
+- **Host:** `tests/host/test_prepare_games.py`, 27 tests:
+  - The installer's rules, under Python 3 and the host's CPython 2.7.
+  - The headers.
+  - A model of CPython 2.7's string, int and tuple hashes, checked against
+    the host's real 64-bit `hash` for 205 screen-cache keys. The launcher's
+    digest there equals the model's 32-bit value.
+  - Detection, downloads refused on a wrong SHA-256, archive members kept
+    inside, and movies reused.
+  - The scratch copy.
+  - Full suite: 532 OK (1 skipped).
+- **Vita3K:** not usable. With the prepared Ren'Py 7 boot fixture
+  (autostart `renpy7-request:` plus a new `folder` line), the emulator closed
+  twice while `renpy7.bin` started, before Ren'Py ran. This is the
+  emulator-only crash of §7co and §7cp.
+- **Downloads:** pinned, and their SHA-256 recorded from downloads made here:
+  - Python 3.12.10 embeddable (Windows).
+  - python-build-standalone 3.12.16 (Linux, macOS; one of the four
+    downloaded here and checked against GitHub's digest).
+  - FFmpeg 7.1.1 essentials (Windows) and 6.0.1 static (Linux x86_64 and
+    arm64; both readme files list libx264).
+  - The Ren'Py 7.8.7 SDK.
+
+**End to end with the real downloads** (Linux, owner's go-ahead to run
+renpy.org's Python; empty tools folder, no system FFmpeg, both read-only
+games):
+
+- FFmpeg 6.0.1 (39.3 MB) and Ren'Py 7.8.7 (148.3 MB) downloaded and checked.
+  One movie per game converted with that FFmpeg (Echo's VP9 1920x1080 splash
+  to H.264 960x540, Summertime Saga's 512x336 menu movie).
+- Echo: prepared in 11 s, the same counts as with the twin.
+- Summertime Saga, first try: **failed** in its init code,
+  `scripts/defines/common.rpy` line 1, `IndexError` in `im.Composite`.
+  The game defines an empty `im.Composite((0, 0))`, which renpy.org's 7.8.7
+  rejects and our `renpy7.zip` accepts through engine patch 0001 (§7cq). The
+  earlier "same sources" check compared renpy.org's tree with the pinned one,
+  not with the patched copy the Vita runs.
+- Fix: the tool applies `runtime/renpy/python_patches_7` to its copy of
+  Ren'Py (`apply_engine_patches`, in Python because Windows has no `patch`),
+  from the shipped file each time. Tests: 5 new (applied once, `.pyo`
+  removed, CRLF files, a removed patch restores the file, a file that does
+  not fit is refused, and the result equals `renpy7-stage`'s file byte for
+  byte).
+- Second run, downloads reused: Echo 10 s; Summertime Saga 22 s, 1,625
+  scripts, 1,191 init-cache files, 13,139 screen expressions, 5 files
+  (18.4 MB). Whole run 34 s.
+- **Started from that output on the twin** (fresh hard-linked copies):
+  - Echo: "5 cache files and 39 compiled scripts ... copied", script 2.26 s,
+    3,482 screen parses from the cache and 4 parsed (the same as with the
+    twin's own output), PASS.
+  - Summertime Saga: "5 cache files and 0 compiled scripts ... copied",
+    "91 not read this start, 1191 from the init cache", script 1.69 s,
+    "13139 parses from the cache, 0 parsed", init code 4.08 s (as with the
+    twin's own output, so the `-O` bytecode cache is used), PASS.
+  - The read-only originals are unchanged.
+
+Not run:
+
+- `prepare-games.bat` with downloads (Windows had Python; no Ren'Py 7 or
+  FFmpeg download there).
+- `prepare-games.sh` on macOS.
+- Any device run.
+
+Expected on the device:
+
+- The starting note says the game was prepared on a PC.
+- `log.txt` has "prepared: N cache files and M compiled scripts from the PC
+  copied into the game (D-073)".
+- Echo's first start is as quick as its later ones.
+- Summertime Saga 0.20's first start takes about as long as its cached
+  starts (§7de: about 3.5 minutes, mostly init code, which stays on the Vita).
+
+`RenPyVita-phase65-prepare-games.vpk` (42,854,231 bytes, sha256
+`58c4586c71bb667c4d11f832299cf1c031fb7ac0a0afb37b963d79b2ea7f3fd1`).
 
 ## 8. Unverified / blocked items
 

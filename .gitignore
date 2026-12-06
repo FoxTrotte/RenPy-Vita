@@ -24,3 +24,7 @@ __pycache__/
 *~
 *:Zone.Identifier
 .ruff_cache/
+
+# Game preparation on a PC (prepare-games.bat / .sh)
+/RenPy-Vita-cache/
+/.renpy-vita-tools/

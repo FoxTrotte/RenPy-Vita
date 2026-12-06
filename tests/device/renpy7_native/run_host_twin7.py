@@ -810,6 +810,18 @@ elif func in ("run_boot_fixture", "run_game"):
         shutil.copytree(os.path.join(REPO, "tests", "fixtures", "boot_game7"), user_game.encode("utf-8"))
         result = ns["run_game"](user_game)
         result["lines"].append("game folder after the run: %s" % sorted(os.listdir(user_game.encode("utf-8"))))
+elif func == "prepare":
+    # The PC preparation (tools/renpy7_prepare.py, D-073) on the twin's
+    # engine instead of renpy.org's SDK: TWIN_GAME, TWIN_PREPARE_OUT,
+    # TWIN_PREPARE_WORK.
+    twin = os.path.join(r7, "host-twin")
+    base = os.path.join(twin, "base")
+    ensure_base(base)
+    pns = {"__name__": "renpy7_prepare", "__file__": os.path.join(REPO, "tools", "renpy7_prepare.py")}
+    exec(compile(open(pns["__file__"], "rb").read(), pns["__file__"], "exec"), pns)
+    code = pns["main"](["--renpy", base, "--game", os.environ["TWIN_GAME"], "--out", os.environ["TWIN_PREPARE_OUT"],
+                        "--work", os.environ["TWIN_PREPARE_WORK"]])
+    result = {"ok": code == 0, "lines": ["prepare: exit code %d" % code]}
 elif func == "run_python":
     # A host test's script (TWIN_PYTHON), after the engine is imported as on
     # the device; it leaves its outcome in `result`, as run_host_twin.py's

@@ -174,6 +174,73 @@ def row(path, size, mtime, fp, verdict, info, out, origin):
                       SETTINGS_ID if verdict == "conv" else "-", "%dx%d" % out, origin if verdict == "conv" else "-"])
 
 
+def earlier_rows(out_dir):
+    """movies.txt of an earlier run: {path: its columns}."""
+    rows = {}
+    try:
+        with open(os.path.join(out_dir, "movies.txt"), encoding="utf-8") as f:
+            lines = f.read().splitlines()
+    except OSError:
+        return rows
+    if not lines or lines[0] != HEADER:
+        return rows
+    for line in lines[1:]:
+        cols = line.split("\t")
+        if not line.startswith("#") and len(cols) == 11:
+            rows[cols[0]] = cols
+    return rows
+
+
+def convert_game(game_dir, out_dir, ffmpeg, ffprobe, report):
+    """Converts the movies under game_dir into out_dir (movies.txt, movies/);
+    report(line) is told about each one. Returns the counts by verdict."""
+
+    rows, counts = [], {"hw": 0, "conv": 0, "fail": 0, "reused": 0}
+    movies = walk(game_dir)
+    earlier = earlier_rows(out_dir)
+    for i, rel in enumerate(movies, 1):
+        src = os.path.join(game_dir, *rel.split("/"))
+        st = os.stat(src)
+        old = earlier.get(rel)
+        made = os.path.join(out_dir, "movies", cache_name(rel))
+        if (old is not None and old[1] == str(st.st_size) and old[2] == str(int(st.st_mtime)) and old[4] == "conv"
+                and old[8] == SETTINGS_ID and os.path.isfile(made) and os.path.getsize(made) > 0):
+            # Converted by an earlier run, from the same file, the same way.
+            report("  [%d/%d] %s: converted earlier" % (i, len(movies), rel))
+            counts["conv"] += 1
+            counts["reused"] += 1
+            rows.append("\t".join(old))
+            continue
+        try:
+            info, has_video = probe(ffprobe, src)
+        except (subprocess.CalledProcessError, ValueError) as exc:
+            info, has_video = {"codec": "?", "duration": 0.0}, False
+            report("  [%d/%d] %s: cannot read it (%s)" % (i, len(movies), rel, exc))
+        if has_video and plays_in_hardware(info):
+            verdict, out = "hw", (0, 0)
+            report("  [%d/%d] %s: %s %dx%d plays in hardware as it is" % (i, len(movies), rel, info["codec"],
+                                                                        info["width"], info["height"]))
+        elif not has_video:
+            verdict, out = "fail", (0, 0)
+        else:
+            out = fit(info["width"], info["height"])
+            dst = os.path.join(out_dir, "movies", cache_name(rel))
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            report("  [%d/%d] %s: %s %dx%d -> H.264 %dx%d ..." % (i, len(movies), rel, info["codec"], info["width"],
+                                                                  info["height"], out[0], out[1]))
+            error = convert(ffmpeg, src, dst, out[0], out[1])
+            verdict = "fail" if error else "conv"
+            if error:
+                report("      failed: %s" % error)
+        counts[verdict] += 1
+        fp = fingerprint(src, st.st_size) if verdict == "conv" else 0
+        rows.append(row(rel, st.st_size, int(st.st_mtime), fp, verdict, info, out, "pc"))
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "movies.txt"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(HEADER + "\n" + COLUMNS + "\n" + "".join(r + "\n" for r in rows))
+    return counts
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("game", nargs="?", help="the game's folder (the one copied to ux0:data/RenPy-Vita/games)")
@@ -197,39 +264,8 @@ def main(argv=None):
     name = args.name or os.path.basename(folder.rstrip("/\\"))
     game_dir = os.path.join(find_base(folder), "game")
     out_dir = os.path.join(args.out, name)
-    rows, counts = [], {"hw": 0, "conv": 0, "fail": 0}
-    movies = walk(game_dir)
-    print("%s: %d movie files" % (name, len(movies)))
-    for i, rel in enumerate(movies, 1):
-        src = os.path.join(game_dir, *rel.split("/"))
-        st = os.stat(src)
-        try:
-            info, has_video = probe(args.ffprobe, src)
-        except (subprocess.CalledProcessError, ValueError) as exc:
-            info, has_video = {"codec": "?", "duration": 0.0}, False
-            print("  [%d/%d] %s: cannot read it (%s)" % (i, len(movies), rel, exc))
-        if has_video and plays_in_hardware(info):
-            verdict, out = "hw", (0, 0)
-            print("  [%d/%d] %s: %s %dx%d plays in hardware as it is" % (i, len(movies), rel, info["codec"],
-                                                                       info["width"], info["height"]))
-        elif not has_video:
-            verdict, out = "fail", (0, 0)
-        else:
-            out = fit(info["width"], info["height"])
-            dst = os.path.join(out_dir, "movies", cache_name(rel))
-            os.makedirs(os.path.dirname(dst), exist_ok=True)
-            print("  [%d/%d] %s: %s %dx%d -> H.264 %dx%d ..." % (i, len(movies), rel, info["codec"], info["width"],
-                                                                 info["height"], out[0], out[1]), flush=True)
-            error = convert(args.ffmpeg, src, dst, out[0], out[1])
-            verdict = "fail" if error else "conv"
-            if error:
-                print("      failed: %s" % error)
-        counts[verdict] += 1
-        fp = fingerprint(src, st.st_size) if verdict == "conv" else 0
-        rows.append(row(rel, st.st_size, int(st.st_mtime), fp, verdict, info, out, "pc"))
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "movies.txt"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(HEADER + "\n" + COLUMNS + "\n" + "".join(r + "\n" for r in rows))
+    print("%s: %d movie files" % (name, len(walk(game_dir))))
+    counts = convert_game(game_dir, out_dir, args.ffmpeg, args.ffprobe, print)
     print()
     print("Done: %d converted, %d play on the Vita as they are, %d failed." % (counts["conv"], counts["hw"],
                                                                          counts["fail"]))

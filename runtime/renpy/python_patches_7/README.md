@@ -2,7 +2,10 @@
 
 Applied by `tests/device/renpy7_native/pack_renpy7_zip.sh` to the staged copy
 that becomes `renpy7.zip` (`patch -p1 -d <stage>`, name order; paths start
-with `renpy/`). The pinned tree `r7/renpy-src` is never modified. Each patch
+with `renpy/`). The pinned tree `r7/renpy-src` is never modified.
+`tools/prepare_games.py` (`apply_engine_patches`, D-073) applies the same
+patches, in Python, to its copy of renpy.org's Ren'Py 7.8.7, so a game loads
+on the PC as on the Vita; keep them plain `diff -u` (exact context). Each patch
 is a `diff -u` against the pinned file and says why it exists; preference
 goes to upstream's own later fix, as here.
 

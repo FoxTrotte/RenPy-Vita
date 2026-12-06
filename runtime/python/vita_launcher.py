@@ -881,7 +881,7 @@ def movie_cache_name(game_path):
     game/ (UTF-8), 16 hex digits + ".mkv" (flat cache, TEST_REPORT 7cb)."""
 
     h = 14695981039346656037
-    for b in game_path.encode("utf-8"):
+    for b in bytearray(_to_text(game_path).encode("utf-8")):  # ints on Python 2 too
         h = ((h ^ b) * 1099511628211) & 0xFFFFFFFFFFFFFFFF
     return "%016x.mkv" % h
 
@@ -895,7 +895,7 @@ def movie_cache_load(cache_dir):
 
     mapping = {}
     try:
-        with open(cache_dir + "/movies.txt", "r", encoding="utf-8") as f:
+        with _open_text(cache_dir + "/movies.txt") as f:
             for line in f:
                 if line.startswith("#"):
                     continue
@@ -905,7 +905,7 @@ def movie_cache_load(cache_dir):
                 path = cache_dir + "/movies/" + movie_cache_name(parts[0])
                 if os.path.exists(path):
                     mapping[unicodedata.normalize("NFC", parts[0].lower())] = path
-    except OSError:
+    except (IOError, OSError):  # Python 2's IOError is not an OSError
         pass
     return mapping
 
@@ -918,12 +918,14 @@ def movie_file_open(name):
 
     import renpy
 
-    path = _movie_state["map"].get(unicodedata.normalize("NFC", name.lower()))
+    path = _movie_state["map"].get(unicodedata.normalize("NFC", _to_text(name).lower()))
     if path is not None:
         if _movie_state["logged"] < 12:
             _movie_state["logged"] += 1
-            live("movies: playing the converted copy of %s" % name)
-        return renpy.loader.open_file(path, "rb")
+            live("movies: playing the converted copy of %s" % (_to_text(name),))
+        # Ren'Py 7.8.7's loader has no open_file: its callbacks return a file.
+        open_file = getattr(renpy.loader, "open_file", None)
+        return open_file(path, "rb") if open_file is not None else open(path, "rb")
     previous = _movie_state["previous"]
     return previous(name) if previous is not None else None
 
@@ -1933,6 +1935,7 @@ _renpyvita_upstream_find_oversampled = find_oversampled
 # renpy.backup pickles module globals, functions by reference (module +
 # qualified name): the upstream function is now found under this name.
 _renpyvita_upstream_find_oversampled.__qualname__ = "_renpyvita_upstream_find_oversampled"
+_renpyvita_upstream_find_oversampled.__name__ = "_renpyvita_upstream_find_oversampled"
 _renpyvita_movie_scale = {}
 
 
@@ -1951,6 +1954,51 @@ def find_oversampled(new, filename):
 '''
 
 
+# Ren'Py 7.8.7 has neither find_oversampled nor playing_oversample: a Movie
+# without size= is laid out at its texture's size (Movie.render). This wraps
+# Movie.render: when the texture shown is a converted copy (the channel plays
+# a name movies.txt lists), the Render is enlarged by original/converted
+# width, as resize_movie() would scale it. Full-screen movies and movies with
+# size= are already fitted to a box and are left alone. The upstream method
+# is the wrapper's default argument, not a module global: renpy.Backup
+# pickles module globals, and Python 2 pickles a function by __name__.
+MOVIE_SCALE_7 = '''import unicodedata as _renpyvita_unicodedata
+
+_renpyvita_movie_scale = {}
+
+
+def _renpyvita_movie_render(self, width, height, st, at, _upstream=Movie.__dict__["render"]):
+    """RenPy-Vita: a converted movie is drawn at its original's size (Ren'Py 7)."""
+
+    rv = _upstream(self, width, height, st, at)
+
+    if not _renpyvita_movie_scale or self.size is not None:
+        return rv
+    tex = texture.get(self.channel, None)
+    if tex is None or tuple(rv.get_size()) != tuple(tex.get_size()):
+        return rv  # not the movie's frame (start image, fallback image, nothing yet)
+    name = renpy.audio.music.get_playing(self.channel)
+    if not isinstance(name, (type(u""), type(""))):
+        return rv
+    if isinstance(name, bytes):
+        name = name.decode("utf-8", "replace")
+    if name.startswith("<"):
+        name = name.partition(">")[2]
+    scale = _renpyvita_movie_scale.get(_renpyvita_unicodedata.normalize("NFC", name.lstrip("/").lower()))
+    if not scale:
+        return rv
+    w, h = rv.get_size()
+    big = renpy.display.render.Render(w / scale, h / scale)
+    big.forward = renpy.display.matrix.Matrix2D(scale, 0.0, 0.0, scale)
+    big.reverse = renpy.display.matrix.Matrix2D(1.0 / scale, 0.0, 0.0, 1.0 / scale)
+    big.blit(rv, (0, 0))
+    return big
+
+
+Movie.render = _renpyvita_movie_render
+'''
+
+
 def movie_scales_load(cache_dir):
     """{normalised path under game/: converted width / original width} for
     the converted movies in movies.txt that are smaller than their original."""
@@ -1959,7 +2007,7 @@ def movie_scales_load(cache_dir):
 
     scales = {}
     try:
-        with open(cache_dir + "/movies.txt", "r", encoding="utf-8") as f:
+        with _open_text(cache_dir + "/movies.txt") as f:
             for line in f:
                 parts = line.rstrip("\r\n").split("\t")
                 if line.startswith("#") or len(parts) != 11 or parts[4] != "conv":
@@ -1970,8 +2018,8 @@ def movie_scales_load(cache_dir):
                 except ValueError:
                     continue
                 if 0 < out_w < orig_w:
-                    scales[unicodedata.normalize("NFC", parts[0].lower())] = out_w / orig_w
-    except OSError:
+                    scales[unicodedata.normalize("NFC", parts[0].lower())] = float(out_w) / orig_w
+    except (IOError, OSError):
         pass
     return scales
 
@@ -1981,9 +2029,13 @@ def install_movie_scale(renpy_pkg, cache_dir):
     of this game's converted movies; returns how many."""
 
     video = renpy_pkg.display.video
-    if not hasattr(video, "_renpyvita_upstream_find_oversampled"):
-        exec(compile(MOVIE_SCALE, "<RenPy-Vita renpy.display.video converted movie size>", "exec"),  # noqa: S102
-             video.__dict__)
+    if hasattr(video, "find_oversampled"):  # Ren'Py 8
+        if not hasattr(video, "_renpyvita_upstream_find_oversampled"):
+            exec(compile(MOVIE_SCALE, "<RenPy-Vita renpy.display.video converted movie size>", "exec"),  # noqa: S102
+                 video.__dict__)
+    elif not hasattr(video, "_renpyvita_movie_render"):  # Ren'Py 7
+        exec(compile(MOVIE_SCALE_7, "<RenPy-Vita renpy.display.video converted movie size, Ren'Py 7>",  # noqa: S102
+                     "exec"), video.__dict__)
     video._renpyvita_movie_scale.clear()
     video._renpyvita_movie_scale.update(movie_scales_load(cache_dir) if cache_dir else {})
     return len(video._renpyvita_movie_scale)
@@ -2002,6 +2054,8 @@ MOVIE_STATS = '''import time as _renpyvita_time
 _renpyvita_upstream_get_movie_texture = get_movie_texture
 # Found by renpy.backup's pickling under this name (see MOVIE_SCALE).
 _renpyvita_upstream_get_movie_texture.__qualname__ = "_renpyvita_upstream_get_movie_texture"
+# Python 2 (Ren'Py 7) pickles a function by __name__, not __qualname__.
+_renpyvita_upstream_get_movie_texture.__name__ = "_renpyvita_upstream_get_movie_texture"
 _renpyvita_movie_window = {"since": 0.0, "read": 0, "last": 0.0, "gap": 0.0, "video": None, "upload": None}
 
 
@@ -2491,6 +2545,22 @@ def _paging_index_header(renpy_pkg):
     return {"format": PAGING_INDEX_FORMAT, "renpy": getattr(renpy_pkg, "version_only", "")}
 
 
+def engine_release(version):
+    """The Ren'Py release a version string names, without the build tag:
+    the Vita's engine says "7.8.7.25031702+unofficial" (packed from the
+    pinned tree), the same release from renpy.org says "7.8.7.25031702".
+    Caches written by either are the same (PREPARED FILES)."""
+    return (version or "").split("+", 1)[0]
+
+
+def _paging_index_matches(header, renpy_pkg):
+    """An index written by this engine release in this format, on the Vita
+    or by the PC preparation (PREPARED FILES)."""
+    mine = _paging_index_header(renpy_pkg)
+    return (isinstance(header, dict) and header.get("format") == mine["format"] and
+            engine_release(header.get("renpy")) == engine_release(mine["renpy"]))
+
+
 def load_paging_index(renpy_pkg):
     import io
     import json
@@ -2499,7 +2569,7 @@ def load_paging_index(renpy_pkg):
             data = json.load(f)
     except Exception:  # noqa: BLE001 - no index yet: every file is read
         return {}
-    if data.get("header") != _paging_index_header(renpy_pkg):
+    if not _paging_index_matches(data.get("header"), renpy_pkg):
         live("paging: start index from another engine or format; every file is read this start")
         return {}
     return data.get("files", {})
@@ -3792,7 +3862,9 @@ def fast_layers_register_module():
         mod.fast_layers_start = fast_layers_start
         sys.modules[name] = mod
     for f in (deferred_prepare_screens, deferred_style_rebuild, vita_free_memory, fast_round, loose_transfn,
-              deferred_change_language, screen_clip_render_screen):
+              deferred_change_language, screen_clip_render_screen, focus_touch_hover, focus_touch_unhover,
+              focus_pad_nearest, focus_pad_before_interact, focus_pad_take_focuses, predict_slice_idle_frame,
+              prepare_post_init):
         if not hasattr(mod, f.__name__):
             f.__module__ = name
             setattr(mod, f.__name__, f)
@@ -3835,6 +3907,17 @@ SCREEN_CACHE_RECENT = 32
 
 
 def _screen_cache_header():
+    """Format 4: the same on every build of Python 2.7 and of this Ren'Py
+    release, so a file the PC preparation writes is read on the Vita
+    (PREPARED FILES). Format 3 named the interpreter's full sys.version
+    (build date and compiler); _screen_cache_old_header() still reads those."""
+    import sys
+    import renpy
+    return repr(("renpyvita-screens", 4, "%d.%d.%d" % tuple(sys.version_info[:3]),
+                 engine_release(getattr(renpy, "version_only", "")), getattr(renpy.script, "MAGIC", b"")))
+
+
+def _screen_cache_old_header():
     import sys
     import renpy
     return repr(("renpyvita-screens", 3, sys.version, getattr(renpy, "version_only", ""),
@@ -3842,10 +3925,17 @@ def _screen_cache_header():
 
 
 def _screen_cache_digest(key):
-    # Python's own hash of the key tuple (no randomisation in Python 2): the
-    # file is written and read by the same interpreter; two keys with the
-    # same hash only make one of them a miss (records keep their full key).
-    return hash(key)
+    # Python's own hash of the key tuple (no randomisation in Python 2), as
+    # the Vita's 32-bit interpreter computes it: Python 2's string, int and
+    # tuple hashes wrap in a C long, and the low 32 bits of a 64-bit build's
+    # value are the 32-bit build's, so a 64-bit PC's hash is cut to them
+    # (signed, and -1 stands for -2 as in CPython). The same on the Vita.
+    # Two keys with the same digest only make one of them a miss (records
+    # keep their full key).
+    h = hash(key) & 0xFFFFFFFF
+    if h >= 0x80000000:
+        h -= 0x100000000
+    return -2 if h == -1 else h
 
 
 class _ScreenCacheFile(object):
@@ -3853,7 +3943,7 @@ class _ScreenCacheFile(object):
     payload)), index (marshal of {digest: (offset, length)}), 8-byte index
     offset."""
 
-    def __init__(self, path, header):
+    def __init__(self, path, header, old_headers=()):
         import marshal
         import struct
         self.path = path
@@ -3863,7 +3953,9 @@ class _ScreenCacheFile(object):
         try:
             with open(path, "rb") as f:
                 data = f.read()
-            if data.startswith(self.header) and len(data) >= len(self.header) + 8:
+            heads = [self.header] + [h.encode("utf-8") + b"\n" for h in old_headers]
+            first = data[:data.find(b"\n") + 1] if b"\n" in data else b""
+            if first in heads and len(data) >= len(first) + 8:
                 at = struct.unpack("<q", data[-8:])[0]
                 index = marshal.loads(data[at:-8])
                 if isinstance(index, dict):
@@ -3944,7 +4036,7 @@ def _screen_cache_run(prepare):
     pickle = renpy.compat.pickle
     path = os.path.join(renpy.config.gamedir, "cache", SCREEN_CACHE_FILE)
     try:
-        cache = _ScreenCacheFile(path, _screen_cache_header())
+        cache = _ScreenCacheFile(path, _screen_cache_header(), (_screen_cache_old_header(),))
     except Exception as exc:  # noqa: BLE001 - upstream's pass then
         live("screens: expression cache not used: %r" % (exc,))
         return prepare()
@@ -4655,15 +4747,18 @@ def _screen_is_boxed(renpy_pkg):
 
 
 def install_screen_clip(renpy_pkg):
-    """Clips what a frame draws to the game's screen (TEST_REPORT 7dh).
+    """Keeps what a frame draws off the bars around the game's screen
+    (TEST_REPORT 7dh, 7dt).
 
     Upstream draws a 4:3 (or any non-960x544) game into a glViewport of its
     own size and relies on OpenGL clipping everything outside it. VitaGL's
     glViewport only sets the transform (sceGxmSetViewport; SceGxm clips to
     the render target, not the viewport), so sprites and pans past the edge
-    were drawn over the black bars. The screen render gets Ren'Py's own
-    clipping (the one viewports use), only while there are bars. Returns
-    True when installed."""
+    were drawn over the black bars. While there are bars, the bars are
+    painted black over the frame. (7dh used Ren'Py's own clipping on the
+    screen render instead; with a 3D-stage camera, `perspective`, it cropped
+    the whole layer away: Twofold, TEST_REPORT 7dt.) Returns True when
+    installed."""
     render_mod = renpy_pkg.display.render
     orig = render_mod.render_screen
     if getattr(orig, "_renpyvita_clip", False):
@@ -4680,14 +4775,244 @@ _SCREEN_CLIP = {}
 
 
 def screen_clip_render_screen(root, width, height):
-    """renpy.display.render.render_screen with the screen render clipped
-    while the screen has bars (install_screen_clip)."""
+    """renpy.display.render.render_screen with the bars painted black over
+    the frame while the screen has bars (install_screen_clip)."""
     renpy_pkg = _SCREEN_CLIP["renpy"]
     rv = _SCREEN_CLIP["orig"](root, width, height)
     if rv.width == width and rv.height == height and _screen_is_boxed(renpy_pkg):
-        rv.xclipping = True
-        rv.yclipping = True
+        rv = screen_clip_paint_bars(renpy_pkg, rv, width, height)
     return rv
+
+
+def screen_clip_paint_bars(renpy_pkg, rv, width, height):
+    """A new screen render: `rv`, then black over everything outside the
+    game's width x height. A bar reaches one screen size past each edge,
+    more than any bar of a game on 960x544. `rv` itself is left as it is
+    (render() may return a cached render)."""
+    render_mod = renpy_pkg.display.render
+    solid = _SCREEN_CLIP.get("solid")
+    if solid is None:
+        solid = _SCREEN_CLIP["solid"] = renpy_pkg.display.imagelike.Solid("#000")
+    e = max(width, height)
+    framed = render_mod.Render(width, height)
+    framed.blit(rv, (0, 0))
+    for x, y, w, h in ((-e, -e, e, height + 2 * e), (width, -e, e, height + 2 * e),
+                       (0, -e, width, e), (0, height, width, e)):
+        framed.blit(solid.render(w, h, 0, 0), (x, y), focus=False, main=False)
+    # mark_sweep keeps the renders reachable from screen_render alive.
+    render_mod.screen_render = framed
+    return framed
+
+
+# TOUCH AND D-PAD FOCUS (TEST_REPORT 7du). Two upstream behaviours that only
+# hurt without a mouse, both met in Twofold's choice menu, whose buttons
+# dissolve on hover (hovered/unhovered With(Dissolve(.15))) and are
+# insensitive while another one is hovered (SensitiveIf(current_hover == t
+# or current_hover == -1)):
+# - Touch: a finger down is a mouse move then a press, so the button is
+#   hovered and its dissolve starts; a transition passes no events on until
+#   it has run (transition.py, Dissolve.events), so a tap's release is
+#   dropped, and the touch release then unfocuses (core.py). Every tap
+#   un-highlighted the option. Hover and unhover actions run for a touch do
+#   not start a transition (the rest of them runs).
+# - D-pad: focus_nearest only knows the sensitive buttons; there were none
+#   below or above the hovered one. When it finds nothing and the focused
+#   button has an unhovered action, the button is unfocused (its unhovered
+#   runs) and the move is tried again, from the same place, once the next
+#   interaction has laid the screen out; with still nothing that way, the
+#   button nearest the old one is focused again.
+_FOCUS_FIX = {}
+
+
+def install_focus_fixes(renpy_pkg):
+    """Installs the touch and d-pad focus fixes above. Returns True when
+    installed."""
+    focus_mod = renpy_pkg.display.focus
+    button = renpy_pkg.display.behavior.Button
+    if getattr(focus_mod.focus_nearest, "_renpyvita_focus", False):
+        return False
+    mod = fast_layers_register_module()
+    state = mod.focus_pad_nearest.__globals__["_FOCUS_FIX"]
+    state.update(renpy=renpy_pkg, focus=button.__dict__["focus"], unfocus=button.__dict__["unfocus"],
+                 nearest=focus_mod.focus_nearest, take=focus_mod.take_focuses,
+                 before=focus_mod.before_interact, pending=None)
+    button.focus = mod.focus_touch_hover
+    button.unfocus = mod.focus_touch_unhover
+    focus_mod.focus_nearest = mod.focus_pad_nearest
+    focus_mod.take_focuses = mod.focus_pad_take_focuses
+    focus_mod.before_interact = mod.focus_pad_before_interact
+    return True
+
+
+def _focus_by_touch(renpy_pkg):
+    ev = getattr(renpy_pkg.game.interface, "last_event", None)
+    return bool(getattr(ev, "touch", False))
+
+
+def _focus_without_transition(renpy_pkg, fn, args):
+    """fn(*args), dropping any transition it asks for."""
+    transitions = renpy_pkg.game.interface.transition
+    before = dict(transitions)
+    try:
+        return fn(*args)
+    finally:
+        for layer in list(transitions):
+            if layer not in before:
+                del transitions[layer]
+            elif transitions[layer] is not before[layer]:
+                transitions[layer] = before[layer]
+
+
+def focus_touch_hover(self, default=False):
+    """Button.focus: no transition from the hovered action of a touch."""
+    st = _FOCUS_FIX
+    if default or not _focus_by_touch(st["renpy"]):
+        return st["focus"](self, default)
+    return _focus_without_transition(st["renpy"], st["focus"], (self, default))
+
+
+def focus_touch_unhover(self, default=False):
+    """Button.unfocus: no transition from the unhovered action of a touch."""
+    st = _FOCUS_FIX
+    if default or not _focus_by_touch(st["renpy"]):
+        return st["unfocus"](self, default)
+    return _focus_without_transition(st["renpy"], st["unfocus"], (self, default))
+
+
+def _focus_rect_of(focus_mod, widget):
+    for f in focus_mod.focus_list:
+        if f.widget is widget and f.arg == focus_mod.argument and f.x is not None and f.x is not False:
+            return tuple(f.inset_rect())
+    return None
+
+
+def focus_pad_nearest(*args):
+    """renpy.display.focus.focus_nearest, tried again after unfocusing when
+    it finds nothing and the focused button has an unhovered action."""
+    st = _FOCUS_FIX
+    focus_mod = st["renpy"].display.focus
+    current = focus_mod.get_focused()
+    rect = None
+    if current is not None and getattr(current, "unhovered", None) is not None and not focus_mod.grab:
+        rect = _focus_rect_of(focus_mod, current)
+    rv = st["nearest"](*args)
+    if rect is not None and focus_mod.get_focused() is current and rv is None:
+        st["pending"] = {"args": args, "rect": rect, "armed": False}
+        focus_mod.change_focus(None)
+        st["renpy"].exports.restart_interaction()
+    return rv
+
+
+def focus_pad_before_interact(roots):
+    st = _FOCUS_FIX
+    if st.get("pending") is not None:
+        st["pending"]["armed"] = True
+    return st["before"](roots)
+
+
+def focus_pad_take_focuses():
+    st = _FOCUS_FIX
+    rv = st["take"]()
+    pending = st.get("pending")
+    if pending is not None and pending["armed"]:
+        st["pending"] = None
+        focus_pad_resume(st["renpy"], pending)
+    return rv
+
+
+def focus_pad_resume(renpy_pkg, pending):
+    """The move focus_pad_nearest put off, on the new layout."""
+    focus_mod = renpy_pkg.display.focus
+    if focus_mod.get_focused() is not None or focus_mod.grab:
+        return  # something else took the focus meanwhile
+    from_x0, from_y0, from_x1, from_y1, to_x0, to_y0, to_x1, to_y1, line_dist, condition = pending["args"][:10]
+    x, y, w, h = from_rect = pending["rect"]
+    fx0, fy0, fx1, fy1 = x + w * from_x0, y + h * from_y0, x + w * from_x1, y + h * from_y1
+    best = None
+    best_dist = (65536.0 * renpy_pkg.config.focus_crossrange_penalty) ** 2
+    back = None
+    back_dist = None
+    for f in focus_mod.focus_list:
+        if f.x is None or f.x is False or not f.widget.style.keyboard_focus:
+            continue
+        to_rect = tuple(f.inset_rect())
+        tx, ty, tw, th = to_rect
+        d = (tx + tw / 2.0 - x - w / 2.0) ** 2 + (ty + th / 2.0 - y - h / 2.0) ** 2
+        if back is None or d < back_dist:
+            back, back_dist = f, d
+        if not condition(from_rect, to_rect):
+            continue
+        dist = line_dist(fx0, fy0, fx1, fy1, tx + tw * to_x0, ty + th * to_y0, tx + tw * to_x1, ty + th * to_y1)
+        if dist < best_dist:
+            best, best_dist = f, dist
+    target = best or back
+    if target is not None:
+        focus_mod.pending_focus_type = "keyboard"
+        focus_mod.change_focus(target)
+
+
+focus_pad_nearest._renpyvita_focus = True
+
+
+# PREDICTION WHILE FRAMES ARE LATE (TEST_REPORT 7dv). Ren'Py looks ahead for
+# the images of the next statements (predict.prediction_coroutine) only in
+# Interface.idle_frame, and stops as soon as an event is waiting. In a scene
+# that animates, a REDRAW is posted for the next frame; on the Vita a frame
+# takes longer than that interval, so the REDRAW is always waiting and the
+# look-ahead never ran (Twofold: one statement-prediction pass in ~50 s of
+# animated scenes). Nothing was preloaded, and every new image was decoded
+# on the main thread when shown (about 1 s per 2560x1440 WebP layer). After
+# upstream's idle_frame, the inexpensive part of the look-ahead (statements:
+# it only queues images for the preload thread) gets a short slice, at least
+# one step, even with an event waiting. The expensive part (screens) still
+# waits for an idle frame, as upstream.
+_PREDICT_SLICE = {}
+
+
+def install_predict_slice(renpy_pkg, budget_s):
+    """Wraps Interface.idle_frame (both engines). Returns True when
+    installed."""
+    interface_cls = renpy_pkg.display.core.Interface
+    if getattr(interface_cls.__dict__.get("idle_frame"), "_renpyvita_slice", False):
+        return False
+    mod = fast_layers_register_module()
+    state = mod.predict_slice_idle_frame.__globals__["_PREDICT_SLICE"]
+    state.update(orig=interface_cls.__dict__["idle_frame"], budget=budget_s, steps=0, frames=0)
+    interface_cls.idle_frame = mod.predict_slice_idle_frame
+    return True
+
+
+def predict_slice_idle_frame(self, *args, **kwargs):
+    """Interface.idle_frame(expensive) (Ren'Py 8) or (can_block, expensive)
+    (Ren'Py 7), then a slice of the inexpensive look-ahead."""
+    st = _PREDICT_SLICE
+    rv = st["orig"](self, *args, **kwargs)
+    expensive = kwargs["expensive"] if "expensive" in kwargs else (args[-1] if args else False)
+    if expensive or getattr(self, "prediction_coroutine", None) is None:
+        return rv
+    import time
+    end = time.time() + st["budget"]
+    steps = 0
+    while True:
+        coroutine = self.prediction_coroutine
+        if coroutine is None:
+            break
+        try:
+            result = coroutine.send(False)
+        except (ValueError, StopIteration):
+            result = None
+        steps += 1
+        if result is None:
+            self.prediction_coroutine = None
+            break
+        if result is False or time.time() >= end:
+            break  # False: only the expensive part is left
+    st["steps"] += steps
+    st["frames"] += 1
+    return rv
+
+
+predict_slice_idle_frame._renpyvita_slice = True
 
 
 screen_clip_render_screen._renpyvita_clip = True
@@ -5104,7 +5429,216 @@ def install_socket_fallbacks():
     socket.gethostbyname = gethostbyname
 
 
-def boot_game(renpy_base, game_base, data_dir, renderer="gles2", fixture=False):
+# ---- PREPARED FILES (D-073, TEST_REPORT 7dw) -----------------------------
+# A big Ren'Py 7 game's first start on the Vita writes files a PC can write
+# in a fraction of the time with the same engine release (renpy.org's Ren'Py
+# 7.8.7 SDK, with our python_patches_7 applied by the PC tool, has the same
+# Python sources as renpy7.zip): the .rpyc of scripts
+# whose .rpyc is out of date (Echo: about 5 minutes), Ren'Py's own caches
+# (bytecode-27.rpyb, pyanalysis.rpyb, screens.rpyb) and ours (SCRIPT PAGING's
+# start index and init cache, the screen expression cache). The PC tool
+# (prepare-games.bat / .sh, tools/renpy7_prepare.py) writes them, with a
+# manifest, to RenPy-Vita-cache/<game folder>/prepared/ (files/<sha256>,
+# flat), next to the converted movies; the owner copies that folder to
+# ux0:data/RenPy-Vita/cache/. At the game's start they are copied into the
+# game's folder, where the engine would have written them itself, and
+# nowhere else:
+# - a cache file only under game/cache/ and only one of PREPARED_CACHE_FILES;
+# - a script's .rpyc only when its source (.rpy, .rpym, _ren.py) is there,
+#   and only over the .rpyc the PC started from (its size and sha256 in the
+#   manifest) or where there was none: a game updated since, or one the Vita
+#   already compiled itself, keeps its own;
+# - every file is checked against the manifest's size and sha256 first (a
+#   copy cut short is skipped), and paths are plain relative names.
+# Each manifest is installed once (its sha256 in game/cache/
+# renpyvita-prepared.txt). Every cache checks its own entries as when the
+# Vita writes it, so a prepared file that does not match is ignored, not
+# used.
+PREPARED_DIR = "prepared"
+PREPARED_FORMAT = 1
+PREPARED_MARKER = "renpyvita-prepared.txt"
+PREPARED_CACHE_FILES = ("renpyvita-paging.json", "renpyvita-init.bin", "renpyvita-screens.bin",
+                        "bytecode-27.rpyb", "pyanalysis.rpyb", "screens.rpyb")
+PREPARED_SCRIPT_SOURCES = {".rpyc": (".rpy", "_ren.py"), ".rpymc": (".rpym",)}
+
+
+def prepared_rel_ok(rel):
+    """A manifest path: relative, '/'-separated, no '.', '..' or empty
+    parts, no drive or device names, no backslashes."""
+    try:
+        text = (str, unicode)  # noqa: F821 - Python 2
+    except NameError:
+        text = (str,)
+    if not isinstance(rel, text) or not rel or len(rel) > 240:
+        return False
+    if rel.startswith("/") or "\\" in rel or ":" in rel or "\0" in rel:
+        return False
+    return all(part not in ("", ".", "..") for part in rel.split("/"))
+
+
+def prepared_kind(rel):
+    """'cache', 'script' or None (refused)."""
+    if not prepared_rel_ok(rel):
+        return None
+    parts = rel.split("/")
+    if len(parts) == 2 and parts[0] == "cache" and parts[1] in PREPARED_CACHE_FILES:
+        return "cache"
+    if parts[0] in ("cache", "saves"):
+        return None
+    for ext in PREPARED_SCRIPT_SOURCES:
+        if rel.endswith(ext) and len(parts[-1]) > len(ext):
+            return "script"
+    return None
+
+
+def _sha256_file(path):
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while True:
+            block = f.read(1 << 20)
+            if not block:
+                break
+            h.update(block)
+    return h.hexdigest()
+
+
+def install_prepared_files(game_base, cache_dir, engine_version, python_major):
+    """Copies the PC's prepared files (PREPARED FILES) from
+    <cache_dir>/prepared/ into the game's folder. Returns log lines."""
+    import hashlib
+    import json
+    import os
+    import shutil
+
+    src_dir = os.path.join(cache_dir, PREPARED_DIR)
+    manifest_path = os.path.join(src_dir, "manifest.json")
+    if not os.path.isfile(manifest_path):
+        return []
+    with open(manifest_path, "rb") as f:
+        raw = f.read()
+    manifest_id = hashlib.sha256(raw).hexdigest()
+    try:
+        manifest = json.loads(raw.decode("utf-8"))
+    except ValueError:
+        return ["prepared: %s is not readable; not used" % manifest_path]
+    if not isinstance(manifest, dict) or manifest.get("format") != PREPARED_FORMAT:
+        return ["prepared: files from another version of the PC tool; not used (prepare the game again)"]
+    if (manifest.get("python") != python_major or
+            engine_release(manifest.get("engine")) != engine_release(engine_version)):
+        return ["prepared: made for Ren'Py %s (Python %s), this engine is %s; not used"
+                % (manifest.get("engine"), manifest.get("python"), engine_version)]
+    gamedir_name = manifest.get("gamedir", "game")
+    if not prepared_rel_ok(gamedir_name) or "/" in gamedir_name:
+        return ["prepared: bad game folder name in the manifest; not used"]
+    gamedir = os.path.join(game_base, gamedir_name)
+    if not os.path.isdir(gamedir):
+        return ["prepared: %s has no %s folder; not used" % (game_base, gamedir_name)]
+    marker = os.path.join(gamedir, "cache", PREPARED_MARKER)
+    try:
+        with open(marker, "r") as f:
+            if f.read().strip() == manifest_id:
+                return []
+    except (IOError, OSError):
+        pass
+
+    done = {"cache": 0, "script": 0}
+    skipped = []
+    for entry in manifest.get("files", []):
+        rel = entry.get("path") if isinstance(entry, dict) else None
+        kind = prepared_kind(rel)
+        if kind is None:
+            skipped.append("%r: not a file the PC tool prepares" % (rel,))
+            continue
+        digest = entry.get("sha256")
+        if not isinstance(digest, (type(u""), str)) or len(digest) != 64 or digest.strip("0123456789abcdef"):
+            skipped.append("%s: no sha256 in the manifest" % rel)
+            continue
+        # Flat, by content: the Vita opens nothing more than 10 folders
+        # below ux0: (D-060), and a game's own folders would add to it.
+        src = os.path.join(src_dir, "files", digest)
+        dst = os.path.join(gamedir, *rel.split("/"))
+        try:
+            if os.path.getsize(src) != entry.get("size") or _sha256_file(src) != digest:
+                skipped.append("%s: the copy on the memory card is not the PC's (copy it again)" % rel)
+                continue
+            if kind == "script":
+                ext = ".rpymc" if rel.endswith(".rpymc") else ".rpyc"
+                stem = dst[:-len(ext)]
+                if not any(os.path.isfile(stem + s) for s in PREPARED_SCRIPT_SOURCES[ext]):
+                    skipped.append("%s: no source script next to it" % rel)
+                    continue
+                if os.path.isfile(dst):
+                    have = _sha256_file(dst)
+                    if have == digest:
+                        continue
+                    old = entry.get("replaces") or {}
+                    if have != old.get("sha256"):
+                        skipped.append("%s: the game's own .rpyc is not the one the PC started from; kept" % rel)
+                        continue
+                elif entry.get("replaces"):
+                    skipped.append("%s: the game has no .rpyc where the PC had one; not added" % rel)
+                    continue
+            parent = os.path.dirname(dst)
+            if not os.path.isdir(parent):
+                os.makedirs(parent)
+            tmp = dst + ".renpyvita-new"
+            shutil.copyfile(src, tmp)
+            if os.path.exists(dst):
+                os.remove(dst)
+            os.rename(tmp, dst)
+            done[kind] += 1
+        except (IOError, OSError) as exc:
+            skipped.append("%s: %s" % (rel, exc))
+    lines = ["prepared: %d cache files and %d compiled scripts from the PC copied into the game (D-073)"
+             % (done["cache"], done["script"])]
+    lines.extend("prepared: skipped " + s for s in skipped[:20])
+    if len(skipped) > 20:
+        lines.append("prepared: ... %d more skipped" % (len(skipped) - 20))
+    try:
+        if not os.path.isdir(os.path.dirname(marker)):
+            os.makedirs(os.path.dirname(marker))
+        with open(marker, "w") as f:
+            f.write(manifest_id + "\n")
+    except (IOError, OSError) as exc:
+        lines.append("prepared: could not record the install (%s); it is checked again next start" % exc)
+    return lines
+
+
+def install_prepare_pass(renpy_pkg):
+    """RENPY_VITA_PREPARE=1, the PC tool only (tools/renpy7_prepare.py, run
+    with Ren'Py's `quit` command): before the command ends the game,
+    prepare the screens once (with the screen expression cache: they are
+    deferred to the first interaction on the Vita, which `quit` never
+    reaches) and save Ren'Py's analysis and bytecode caches again with what
+    that pass compiled."""
+    args = renpy_pkg.arguments
+    mod = fast_layers_register_module()
+    if getattr(args.post_init, "__module__", None) == mod.__name__:
+        return False
+    mod.prepare_pass = {"post_init": args.post_init}
+    args.post_init = mod.prepare_post_init
+    return True
+
+
+def prepare_post_init():
+    """renpy.arguments.post_init under RENPY_VITA_PREPARE (see
+    install_prepare_pass)."""
+    import time
+    import renpy
+
+    state = fast_layers_register_module().prepare_pass
+    t0 = time.time()
+    renpy.display.screen.prepare_screens()
+    t1 = time.time()
+    renpy.pyanalysis.save_cache()
+    renpy.game.script.save_bytecode()
+    live("prepare: screens prepared in %.1f s, analysis and bytecode saved in %.1f s"
+         % (t1 - t0, time.time() - t1))
+    return state["post_init"]()
+
+
+def boot_game(renpy_base, game_base, data_dir, renderer="gles2", fixture=False, command=None):
     """Run the game in ``game_base`` with the engine whose ``renpy/common``
     lives under ``renpy_base``. Returns when the game quits.
 
@@ -5182,8 +5716,9 @@ def boot_game(renpy_base, game_base, data_dir, renderer="gles2", fixture=False):
     # Python 2 embedded has no sys.argv unless the host sets one (pyhost2.c
     # does since TEST_REPORT 7cp).
     saved_argv = getattr(sys, "argv", None)
-    sys.argv = [launcher_path, game_base]
-    lines.append("boot: renpy.py main() for %s (renderer %s)" % (game_base, renderer))
+    sys.argv = [launcher_path, game_base] + ([command] if command else [])
+    lines.append("boot: renpy.py main() for %s (renderer %s%s)" % (game_base, renderer,
+                                                                    ", command " + command if command else ""))
 
     # Hang diagnostics (TEST_REPORT 7ai: a black screen with no crash).
     # Ren'Py opens its log.txt unflushed; make every line reach the card so
@@ -5256,10 +5791,25 @@ def boot_game(renpy_base, game_base, data_dir, renderer="gles2", fixture=False):
                 if os.environ.get("RENPY_VITA_SCREEN_CLIP", "1") == "1":
                     try:
                         if install_screen_clip(renpy):
-                            live("boot: frames are clipped to the game's screen when it has bars around it, "
-                                 "as OpenGL's viewport does on a PC (TEST_REPORT 7dh)")
+                            live("boot: what a frame draws past the game's screen is kept off the bars around "
+                                 "it, as OpenGL's viewport does on a PC (TEST_REPORT 7dh, 7dt)")
                     except Exception as exc:  # noqa: BLE001 - unclipped then
                         live("boot: screen clip not installed: %r" % (exc,))
+                if os.environ.get("RENPY_VITA_FOCUS_FIX", "1") == "1":
+                    try:
+                        if install_focus_fixes(renpy):
+                            live("boot: hover transitions do not swallow taps, and the d-pad reaches buttons "
+                                 "a hovered one disables (TEST_REPORT 7du)")
+                    except Exception as exc:  # noqa: BLE001 - upstream's focus then
+                        live("boot: focus fixes not installed: %r" % (exc,))
+                if os.environ.get("RENPY_VITA_PREDICT_SLICE", "1") == "1":
+                    try:
+                        ms = float(os.environ.get("RENPY_VITA_PREDICT_SLICE_MS", "4"))
+                        if install_predict_slice(renpy, ms / 1000.0):
+                            live("boot: image prediction gets %.0f ms a frame while frames are late (TEST_REPORT "
+                                 "7dv)" % ms)
+                    except Exception as exc:  # noqa: BLE001 - upstream's prediction then
+                        live("boot: prediction slice not installed: %r" % (exc,))
                 # Both engines (TEST_REPORT 7dj): Summertime Saga 21.0 (Ren'Py
                 # 8.5.3) asks for 512 MB; 8.5.3's Cache.init is 7.8.7's.
                 if os.environ.get("RENPY_VITA_IMAGE_CACHE_CAP", "1") == "1":
@@ -5365,9 +5915,23 @@ def boot_game(renpy_base, game_base, data_dir, renderer="gles2", fixture=False):
                                 live("boot: screens are prepared once, at the first interaction (TEST_REPORT 7db)")
                         except Exception as exc:  # noqa: BLE001 - upstream's passes then
                             live("boot: deferred screen preparation not installed: %r" % (exc,))
-                    live("boot: Ren'Py %s: RenPy-Vita's other engine hooks (converted movies, "
-                         "deep files, FontGroup ranges, presplash throttle, tolerant file walk) are not ported to "
-                         "Ren'Py 7 yet (R7-4); upstream behaviour" % renpy.version_only)
+                    if os.environ.get("RENPY_VITA_PREPARE") == "1" and install_prepare_pass(renpy):
+                        live("boot: PC preparation: the screens are prepared before the command ends (D-073)")
+                    # Converted movies (D-059): the launcher's movie cache is
+                    # used by both engines (overlay_install maps the files);
+                    # here their size, and the frame counts (TEST_REPORT 7dr).
+                    try:
+                        scaled = install_movie_scale(renpy, os.environ.get("RENPY_VITA_MOVIE_CACHE"))
+                        live("boot: Ren'Py 7: %d converted movies drawn at their original size" % scaled)
+                    except Exception as exc:  # noqa: BLE001 - converted movies then look small
+                        live("boot: converted movie size not installed: %r" % (exc,))
+                    try:
+                        install_movie_stats(renpy)
+                    except Exception as exc:  # noqa: BLE001 - no movie frame counts then
+                        live("boot: movie frame counts not installed: %r" % (exc,))
+                    live("boot: Ren'Py %s: RenPy-Vita's other engine hooks (deep files, FontGroup ranges, "
+                         "presplash throttle, tolerant file walk) are not ported to Ren'Py 7 yet (R7-4); upstream "
+                         "behaviour" % renpy.version_only)
                 if hooks:
                     try:
                         if os.environ.get("RENPY_VITA_PYC_IMPORTS", "1") == "1" and install_pyc_imports(renpy):
@@ -5458,6 +6022,18 @@ def boot_game(renpy_base, game_base, data_dir, renderer="gles2", fixture=False):
                 renpy.Backup._vita_defaults = True
     except Exception as exc:  # noqa: BLE001 - reported, not fatal
         lines.append("boot: image cache default not set: %r" % (exc,))
+    # Files a PC prepared for this game (PREPARED FILES), before the engine
+    # looks for them.
+    prepared_cache = os.environ.get("RENPY_VITA_MOVIE_CACHE")
+    if prepared_cache and os.environ.get("RENPY_VITA_PREPARED", "1") == "1":
+        try:
+            import renpy
+            for line in install_prepared_files(game_base, prepared_cache, getattr(renpy, "version_only", ""),
+                                               sys.version_info[0]):
+                live(line)
+                lines.append(line)
+        except Exception as exc:  # noqa: BLE001 - the Vita writes them itself then
+            live("prepared: not installed: %r" % (exc,))
     try:
         stop_watchdog = start_stack_watchdog(data_dir + "/boot_stacks.txt", 5.0,
                                              "while %s runs" % game_base)

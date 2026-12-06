@@ -1063,6 +1063,78 @@ class TestMovieScale(unittest.TestCase):
             shutil.rmtree(tmp, ignore_errors=True)
 
 
+class TestMovieScale7(unittest.TestCase):
+    """Ren'Py 7.8.7 has no find_oversampled: Movie.render is wrapped so a
+    converted movie without size= is drawn at its original's size
+    (TEST_REPORT 7dr)."""
+
+    SOURCE = (
+        "class Render(object):\n"
+        "    def __init__(self, w, h):\n"
+        "        self.size = (w, h); self.forward = self.reverse = None; self.children = []\n"
+        "    def get_size(self):\n"
+        "        return self.size\n"
+        "    def blit(self, r, pos):\n"
+        "        self.children.append((r, pos))\n"
+        "class Tex(object):\n"
+        "    def __init__(self, w, h):\n"
+        "        self.size = (w, h)\n"
+        "    def get_size(self):\n"
+        "        return self.size\n"
+        "texture = {}\n"
+        "class Movie(object):\n"
+        "    def __init__(self, channel, size=None, start=False):\n"
+        "        self.channel, self.size, self.start = channel, size, start\n"
+        "    def render(self, width, height, st, at):\n"
+        "        if self.start:\n"
+        "            return Render(300, 200)  # the start image\n"
+        "        return Render(*texture[self.channel].get_size()) if self.size is None else Render(*self.size)\n")
+
+    def test_converted_movies_drawn_at_their_original_size(self):
+        import shutil
+        import tempfile
+        import types
+
+        tmp = tempfile.mkdtemp()
+        try:
+            cols = ["sz", "mt", "0" * 16]
+            with open(os.path.join(tmp, "movies.txt"), "w", encoding="utf-8") as f:
+                f.write("# RenPy-Vita movie cache 1\n# path...\n")
+                for path, size, out in (("videos/Intro.webm", "1920x1080", "960x540"),
+                                        ("videos/small.webm", "640x360", "640x360")):
+                    f.write("\t".join([path] + cols + ["conv", "vp9", size, "3.0", "s", out, "vita"]) + "\n")
+            video = fake_renpy_module("renpy.display.video", self.SOURCE)
+            playing = {}
+            matrix = types.SimpleNamespace(Matrix2D=lambda *m: m)
+            video.renpy = types.SimpleNamespace(
+                audio=types.SimpleNamespace(music=types.SimpleNamespace(get_playing=playing.get)),
+                display=types.SimpleNamespace(render=types.SimpleNamespace(Render=video.Render), matrix=matrix))
+            upstream = video.Movie.__dict__["render"]
+            renpy = types.SimpleNamespace(display=types.SimpleNamespace(video=video))
+            launcher = load_launcher()
+            self.assertEqual(launcher["install_movie_scale"](renpy, tmp), 1)
+            self.assertEqual(launcher["install_movie_scale"](renpy, tmp), 1)  # again: wrapped once
+            self.assertIs(video.Movie.render.__defaults__[0], upstream)
+
+            video.texture["m"] = video.Tex(960, 540)
+            playing["m"] = "<loop 0.0>/videos/intro.webm"
+            rv = video.Movie("m").render(1920, 1080, 0, 0)
+            self.assertEqual(rv.get_size(), (1920.0, 1080.0))
+            self.assertEqual((rv.forward, rv.reverse), ((0.5, 0.0, 0.0, 0.5), (2.0, 0.0, 0.0, 2.0)))
+            self.assertEqual(rv.children[0][0].get_size(), (960, 540))
+
+            # Left alone: size= (already fitted), the start image, a movie
+            # that is not converted or not smaller, nothing playing.
+            self.assertEqual(video.Movie("m", size=(800, 450)).render(1920, 1080, 0, 0).get_size(), (800, 450))
+            self.assertEqual(video.Movie("m", start=True).render(1920, 1080, 0, 0).get_size(), (300, 200))
+            for name in ("videos/small.webm", "videos/other.webm", None, ["videos/intro.webm"]):
+                playing["m"] = name
+                self.assertEqual(video.Movie("m").render(1920, 1080, 0, 0).get_size(), (960, 540), name)
+            assert_backup_pickles(self, video)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
 class TestMovieStats(unittest.TestCase):
     """Counts of the movie frames Ren'Py takes, with the decoder's and the
     uploads' numbers, every 10 s of movie (D-065, TEST_REPORT 7cg)."""

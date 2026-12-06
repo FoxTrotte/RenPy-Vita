@@ -1,243 +1,327 @@
-# RenPy-Vita
+<p align="center">
+  <img src="assets/vita/artwork/pic0.png" alt="RenPy-Vita" width="480">
+</p>
 
-A PlayStation Vita homebrew runtime intended to run **user-supplied Ren'Py
-visual novels**, using VitaGL as the first graphics backend.
+<h1 align="center">RenPy-Vita</h1>
 
-**Current milestone: Phase 2/4 fusion gate CLEARED on hardware (2026-11-18).**
-One application — startup diagnostics, the 8-phase renderer benchmark
-(~60 FPS through 100 layers), CPython 3.12.8 init (0.69 s), Python
-execution, the pinned-Ren'Py `renpy.pydict` Cython module check and an
-8 MiB allocator verification — all in a single process on a physical Vita
-(TEST_REPORT §7t). Memory split verified: 93 MiB user RAM retained for the
-app (D-027), zero benchmark cost. **This is still not a Ren'Py port**: no
-`.rpyc`/`.rpa` is read on the device and no engine code beyond `renpy.pydict`
-runs. Next milestone: loading real compiled scripts on device.
+<p align="center"><b>Run Ren'Py 8 and 7 games on your PS Vita.</b></p>
 
-On hardware (physical Vita, owner-run, log-verified):
-- **Renderer self-test: all 8 phases complete, exits by itself** (`docs/TEST_REPORT.md` §7p). Every scene up to 100 animated layers is vsync-limited at ~60 FPS; 100 layers of a 512x512 texture is the first real cost (2 vsync frames, ~27 FPS).
-- **Phase 4 probes PASS** (`docs/TEST_REPORT.md` §7l): CPython initialises, executes Python, imports `zlib`/`_struct`, and `renpy.pydict` imports and computes a store delta.
-- Startup path, loader relocations, firmware 3.73 and `libshacccg.suprx` all verified.
-- Memory warning recorded: default `vglInit` consumes nearly all free user RAM for its pool (15 MiB left); must be re-tuned before Python shares it.
+<p align="center">
+  <a href="LICENSE"><img alt="Licence: GPL-3.0-or-later" src="https://img.shields.io/badge/licence-GPL--3.0--or--later-blue"></a>
+  <img alt="Platform: PS Vita homebrew" src="https://img.shields.io/badge/platform-PS%20Vita%20homebrew-lightgrey">
+  <img alt="Status: work in progress" src="https://img.shields.io/badge/status-work%20in%20progress-orange">
+</p>
 
-The renderer is now packaged as a **self-test app**: one install, one launch and
-one log (`RenPyVita-diagnostics.vpk`, title id `RPVT00001`). It reports startup
-evidence, the loader's rebase decision, module segments, firmware and memory
-pools, then runs a 1/10/30/60/100-layer VitaGL benchmark and exits by itself.
-See `docs/TEST_REPORT.md` §7h.
+---
 
-## What works today
+RenPy-Vita is a homebrew app for the PlayStation Vita that plays visual
+novels made with [Ren'Py](https://www.renpy.org/). Copy the PC version of a
+game to your memory card, pick it from the list and play.
 
-- A minimal VitaSDK application that starts, logs to
-  `ux0:data/RenPy-Vita/log.txt`, reads controller input and shuts down.
-- A VitaGL fixed-function 2D renderer: background and animated sprite,
-  **verified on a physical Vita (2026-11-18, §7p)** — full 8-phase self-test:
-  background, RGBA sprites, 1–100 ordered layers, animation, overlay text,
-  clean shutdown.
-  - full-screen background and textured quads;
-  - PNG/JPEG decode through vendored `stb_image`;
-  - straight-alpha blending, rotation, scale, anchor, opacity and UV crop;
-  - CPU-side quad batching;
-  - frame timing and resource counters.
-- A shader-compiler diagnostic: if `libshacccg.suprx` is missing, the app
-  shows a help screen instead of crashing. The file is **not** bundled.
-- Benchmark scenes with 1/10/30/60/100 layers.
-- A host-only Python asset inventory tool that reports image metadata and
-  writes a deterministic manifest outside the game folder. It does **not**
-  convert or modify assets. It also detects the canonical Windows Ren'Py build
-  layout (`game/`, `renpy/`, `lib/`, launcher `.exe`).
-- A host-only, read-only **RPYC2 reader** (`tools/rpyc`) that validates the
-  `.rpyc` container, decompresses slots with size limits, verifies the source
-  digest, and extracts `version`/`key` **without unpickling or executing game
-  code**. It parsed all 585 `.rpyc` files in the official Ren'Py 8.5.3 SDK.
-- A host-only, read-only **`.rpa` archive reader** (`tools/rpa`) for RPA-1,
-  RPA-2 and RPA-3, including the zlib+pickle index, XOR obfuscation, prefixes
-  and multi-segment entries. The index is parsed without unpickling. Only
-  synthetic fixtures have been tested; see `docs/RPA_FORMAT.md`.
-- A host-only, read-only **virtual game filesystem** (`tools/vfs`) that merges
-  loose files and `.rpa` members using Ren'Py's lookup order, NFC case folding
-  and `cache/`/`saves/` exclusion. See `docs/VFS.md`.
-- 173 host unit tests.
-- A **CPython 3.12.8 cross-build** for the VitaSDK toolchain. It links
-  statically (6.5 MiB text+data+bss) and an embedding probe packages to a
-  bootable `.self` (2.9 MiB compressed). **Vita3K 0.2.1 PASS** (2026-11-09):
-  init from bundled stdlib, execute Python, import `zlib`/`_struct`,
-  alloc/free. Physical hardware not run. See `docs/CPYTHON_VITA_PROBE.md` and
-  `tests/device/cpython_probe/`.
-- A **Ren'Py Cython module probe**: `renpy/pydict.pyx` is generated by Cython,
-  cross-compiled warning-free and linked into a Vita `.self`. **Vita3K 0.2.1
-  PASS** (2026-11-15): inittab registration, import and the expected
-  `DictItems`/`find_changes` store delta. 1 of 52 engine `.pyx` modules. See
-  `tests/device/cython_probe/` and `docs/TEST_REPORT.md` §6.
-- A **LiveArea icon converter** (`tools/vita_icon.py`) that produces the
-  8-bit indexed, non-interlaced PNG the Vita installer requires; a truecolour
-  icon causes install error 0x8010113D on hardware even though emulators
-  accept it.
+This project was meant to be a small project to test out vibecoding for the
+Vita with Claude, and it turned out to be a much bigger task than
+anticipated!
 
-Primary game input: **extracted Windows Ren'Py builds**. Android APK support is
-deferred; see `docs/DECISIONS.md` D-015.
+It is not a remake of Ren'Py. It runs **the real Ren'Py engine**, ported to
+the Vita, so games behave the way their authors wrote them:
 
-## What does not work yet
+- **Ren'Py 8** games run on Ren'Py 8.5.3, with Python 3.12.
+- **Ren'Py 7** games run on Ren'Py 7.8.7, with Python 2.7.
 
-- Ren'Py runtime, Cython and native engine modules. CPython 3.12 is the
-  primary path: it cross-builds and links, and both probes pass on Vita3K.
-  Hardware execution is still unverified. See `docs/EXECUTION_STRATEGY.md`
-  for the ordered fallback plan.
-- `.rpyc` execution on the Vita and on-device archive access. Host readers
-  validate the `.rpyc` container and `.rpa` indexes, but no Vita-side loader or
-  merged virtual filesystem exists yet.
-- Audio, save/load, rollback, screens, transitions, ATL and virtual filesystem.
-- Premultiplied alpha, FBOs, shaders, clipping and mipmaps.
-- Any physical-device validation.
+The app recognises which engine each game needs on its own. A game's copy on
+the Vita changes only the way Ren'Py changes a game it runs on a PC: Ren'Py
+writes its caches into the game's `game/cache/` folder, and Ren'Py 7 compiles
+scripts again when their `.rpyc` is out of date. Anything else the app
+prepares for the Vita (converted movies, for example) is stored separately and
+can be deleted at any time.
 
-See `docs/feature_matrix.md` for the exact status of each feature,
-`docs/RPYC_VALIDATION.md` for the compiled-script evidence,
-`docs/RPA_FORMAT.md` for archive support,
-`docs/VFS.md` for file resolution, and
-`docs/UPSTREAM_AUDIT.md` for the feasibility gate before engine integration.
+> [!NOTE]
+> RenPy-Vita is a work in progress. Many games play well, but the Vita has far
+> less memory and processing power than a PC, and large or effect-heavy games
+> can be slow, freeze, or run out of memory. See
+> [Tested games](#tested-games) and [Limitations](#limitations).
 
-## What happens to the Windows binaries?
+## Features
 
-Published Windows builds contain `renpy.exe`, DLLs and `.pyd` modules built for
-x86/x64 Windows. The Vita is ARM and cannot load or execute them. This project
-does **not** rewrite or emulate those PE binaries. Instead, the Vita app
-provides its own runtime and reads the portable game payload:
+- **Game library**: lists every game on the memory card with its title,
+  icon, Ren'Py version and playtime, and explains why a game cannot run when
+  it cannot.
+- **Ren'Py 8 and Ren'Py 7**, detected automatically from the game's files
+  ([how](docs/VERSION_DETECTION.md)).
+- **Compiled scripts and archives**: `.rpyc`, `.rpy` and `.rpa` files are read
+  as they are; no unpacking needed.
+- **Music, sound and voice** through Ren'Py's own audio mixer.
+- **Movies**: H.264 up to 720p plays on the Vita's hardware decoder. Other
+  movies are converted once, on the Vita or much faster
+  [on a PC](#movies).
+- **Controls**: buttons, touchscreen (tap to click, drag and drop) and the
+  Vita's system keyboard for name inputs.
+- **In-game menu** on the Select button: continue, restart the game, or go
+  back to the library.
+- **Big games**: options to load images at half size, a larger memory mode,
+  and on-demand script loading for Ren'Py 7 games that would not fit
+  otherwise.
 
-- `game/**.rpyc` — Ren'Py compiled scripts. This is not a Windows executable;
-  it is the platform-independent RPYC2 zlib+pickle format.
-- `game/**.rpa` — Ren'Py archives.
-- images, audio, fonts and other game assets.
+## Tested games
 
-The Windows `.exe`/DLLs are treated as layout markers and ignored. A
-game-specific native extension (a custom `.pyd`/`.so`) cannot run on Vita; it
-must be rebuilt from source, otherwise the affected feature is reported as
-unsupported. The host inventory tool reads PE/ELF headers only to classify
-binaries and flag this case.
+Results on a physical PS Vita (firmware 3.73, stock clocks). "Plays" means a
+real play session went through without a blocking problem; it is not a
+guarantee for the whole game.
 
-See `docs/DECISIONS.md` D-016 and `docs/EXECUTION_STRATEGY.md` for the full
-binary/data boundary.
+| Game | Ren'Py | Result |
+|---|---|---|
+| Methods | 8.3.0 | Plays smoothly |
+| Just Kiss Her Already | 8.2.3 | Played to the end |
+| Portrait of a Ghost | 8.2.1 | Plays without problems |
+| WaniGame (demo) | 8.3.7 | Plays, movies included; its drawing minigame is slow |
+| Summertime Saga 21.0 (preview) | 8.5.3 | Plays; long loading times |
+| Echo | 7.2.2 | Plays smoothly; save and load work |
+| Butterfly Soup | 7.3.5 | Plays; saves load; first start takes a few minutes |
+| Summertime Saga 0.20.16 | 7.3.5 | Plays; slow start |
+| Lake of Voices | 7.0.0 | Runs, but slowly with freezes |
+| ZATO | 8.0.3 | Not tried on the Vita yet |
+| Twofold | 8.0.3 | Plays, its 3D camera scenes included; still a bit slow (very large images) |
+| South Scrimshaw | 7.6.0 | Plays okay, can be slow to load scenes |
+
+Tried a game? Reports are welcome, working or not (see
+[Reporting a problem](#reporting-a-problem)).
 
 ## Requirements
 
-- Linux/WSL2 with VitaSDK 2026.08.1-1 or the pinned equivalent.
-- VitaGL built and installed for the VitaSDK toolchain (pinned commit
-  `e119b3ec158067725659a25b650ebb8f537d1e8f`, built with
-  `LOG_ERRORS=1 HAVE_PROFILING=1`).
-- Host Python 3.11+ for the asset tool and tests.
-- CMake 3.16+.
+- A PS Vita with homebrew enabled (HENkaku / Ensō). Developed and tested on
+  firmware 3.73; the PS TV has not been tried.
+- **`libshacccg.suprx`**, the Vita's shader compiler, extracted and decrypted
+  on your own console (for example with
+  [ShaRKF00D](https://github.com/Rinnegatamante/ShaRKF00D)). RenPy-Vita cannot
+  include it: it is part of Sony's firmware. Without it, the app shows a help
+  screen instead of starting.
+- Free space on the memory card for the app (a 43 MB download) and your
+  games.
 
-The Vita build needs VitaGL headers/libraries visible to the toolchain. The
-project does not vendor VitaGL or `libshacccg.suprx`.
+## Installation
 
-## Build
+1. Install `RenPyVita.vpk` with [VitaShell](https://github.com/TheOfficialFloW/VitaShell).
+2. Install `libshacccg.suprx` if you have not already (see
+   [Requirements](#requirements)).
+3. Download the **PC** version of a Ren'Py game (the Windows, Linux or
+   "PC/Mac" zip, not the Android one) and unzip it.
+4. Copy the whole game folder, the one containing `game/` (and usually
+   `renpy/` and `lib/`), into **`ux0:data/RenPy-Vita/games/`**. One folder per
+   game:
 
-Host tests and tools (no VitaSDK required):
+   ```text
+   ux0:data/RenPy-Vita/games/
+   ├── MyGame-1.0-pc/
+   │   ├── game/
+   │   ├── lib/
+   │   ├── renpy/
+   │   └── MyGame.exe
+   └── AnotherGame-2.1-pc/
+       └── ...
+   ```
 
-```bash
-cmake -S . -B build-host -DCMAKE_BUILD_TYPE=Release
-cmake --build build-host --target host_tests
-```
+   A zip that unpacks into one extra folder level is fine too.
+5. Start RenPy-Vita and pick a game.
 
-Or run the tests directly:
+The first start of a **Ren'Py 7** game compiles its scripts for the Vita and
+can take several minutes; later starts are much faster. A PC can do that
+first-start work in seconds (see below).
 
-```bash
-PYTHONPATH=. python3 -m unittest discover -s tests/host -p 'test_*.py' -v
-```
+### Preparing games on a PC
 
-Vita cross-build (pass the toolchain explicitly):
+This step is optional: RenPy-Vita does all of it on the Vita by itself. For
+games over about 700 MB, and especially Ren'Py 7 games, preparing them on a
+PC is recommended, because it is much faster.
 
-```bash
-cmake -S . -B build-vita \
-  -DCMAKE_TOOLCHAIN_FILE="$VITASDK/share/vita.toolchain.cmake" \
-  -DCMAKE_BUILD_TYPE=RelWithDebInfo
-cmake --build build-vita --parallel
-```
+Two things are much faster on a PC than on the Vita:
 
-Artifacts: `build-vita/RenPyVita.self` and `build-vita/RenPyVita.vpk`.
-Title ID `RPVT00001`, version `0.1.0`.
+- **Movies.** The Vita's hardware plays H.264 movies up to 1280x720, and those
+  play as they are. Every other movie (WebM, Ogg, MPEG `.mpg`, or H.264 that is
+  bigger, such as 1080p, or 10-bit) is converted once to H.264 at up to
+  960x544, keeping the frame rate and the audio. RenPy-Vita can do this on the
+  Vita, but that is slow for games with many movies.
+- **The first start of Ren'Py 7 games.** The scripts are compiled for Ren'Py
+  7.8.7 and the start-up caches are written. Summertime Saga 0.20 takes about
+  20 seconds on a PC, where its first start on the Vita spent about 5 minutes
+  on this. This part is new: it has been checked with a PC copy of the engine,
+  not yet on a Vita.
 
-## Running on a Vita
+To prepare games on a PC:
 
-1. Ensure `libshacccg.suprx` is present in `ur0:data/` or `ux0:data/` on the
-   console. Extract it yourself; do not redistribute it.
-2. Install `RenPyVita.vpk` with VitaShell or another VPK installer.
-3. Launch RenPy-Vita.
+1. Download this repository (on GitHub: **Code > Download ZIP**) and unzip it.
+2. Start the script for your system:
+   - **Windows:** drag your game folders onto `prepare-games.bat`, or
+     double-click it and drag them into its window.
+   - **Linux and macOS:** run `./prepare-games.sh "path/to/MyGame-1.0-pc"`, or
+     run it with no arguments and drag the folders into the terminal.
 
-Spike controls:
+   In the window, press Enter after each folder you drop; press Enter once
+   more, on an empty line, to start. You can also drop the folder that holds
+   all your games.
+3. Copy what the script puts in `RenPy-Vita-cache/` into
+   `ux0:data/RenPy-Vita/cache/` on the Vita. Each game gets a folder named
+   after the game's folder, for example
+   `ux0:data/RenPy-Vita/cache/MyGame-1.0-pc/`.
+4. Start the game from RenPy-Vita. It finds the prepared files by itself.
 
-| Input | Action |
+The first run downloads what it needs into `.renpy-vita-tools/`, once:
+
+| Download | Size | Needed for |
+|---|---|---|
+| Python 3.12 | 11 MB (Windows), 25-70 MB (Linux, macOS) | everything, if the computer has no Python 3.8+ |
+| FFmpeg | 20-90 MB | movies, if the computer has no FFmpeg 5.1+ with libx264 (on macOS it is installed with Homebrew) |
+| Ren'Py 7.8.7 SDK, from renpy.org | 155 MB | Ren'Py 7 games |
+
+Every download is checked against a fixed SHA-256 before it is used. The
+games' own files are only read. To undo, delete a game's folder in the cache.
+Ren'Py 8 games only need their movies prepared.
+`tools/convert_movies.py` still converts a single game's movies on its own.
+
+## Controls
+
+**Game library**
+
+| Button | Action |
 |---|---|
-| Left stick / D-pad | Move sprite |
-| L / R | Scale |
-| Square / Circle | Opacity |
-| Select / L3 | Cycle 1/10/30/60/100 layers |
-| R3 | Animate all layers |
-| R1 | Toggle RGBA/opaque sprite |
-| L1 | Toggle 512x512 large texture |
-| Cross | Reset transform |
-| Triangle | Toggle debug overlay |
-| Start | Exit |
+| D-pad / left stick | Move |
+| L / R | Previous / next page |
+| ✕ | Play (or explain why a game cannot run) |
+| △ | Options: images at half or full size, movie conversion, rescan, diagnostics |
+| ○ | Back |
 
-## Host asset inventory
+**In a game** (Ren'Py's own controller bindings, plus a few for the Vita)
+
+| Button | Action |
+|---|---|
+| D-pad / left stick | Move between choices and buttons |
+| ✕ | Select / advance the dialogue |
+| ○ / Start | Game menu (save, load, preferences) |
+| L | Roll back |
+| Select | RenPy-Vita menu: continue, restart, back to the library |
+| △ | Open the keyboard when the game asks for text |
+| Touchscreen | Tap to click, hold and drag to drag |
+
+## Limitations
+
+- **Ren'Py 8 games run better than Ren'Py 7 games.** So far, Ren'Py 8 games
+  have been noticeably smoother and more stable. The Ren'Py 7 engine was
+  added later and does not have every optimisation yet.
+- **Ren'Py 7 games are slow to load.** The first start of a Ren'Py 7 game
+  compiles its scripts for the Vita's engine and writes start-up caches,
+  which adds several minutes for a big game (about 5 minutes for Summertime
+  Saga 0.20). Later starts skip this, but a big game still takes a few
+  minutes to start (Summertime Saga 0.20: about 3.5).
+  [Preparing the game on a PC](#preparing-games-on-a-pc) does the first-start
+  work in seconds.
+- **Installing the VPK takes a while.** The app carries two complete engines,
+  one for Ren'Py 8 games and one for Ren'Py 7 games, each with its own copy
+  of Ren'Py and Python: 779 files, about 50 MB once unpacked. VitaShell
+  unpacks and writes every one of them to the memory card, and the Vita
+  writes many small files slowly.
+- **Ren'Py 6** games and older are not supported yet.
+- **Memory**: the Vita has 512 MB of RAM, shared with its system, for the
+  engine, the game and its images. Big games can be slow or run out of
+  memory; the half-size image option (which is the default) helps.
+- **Very large images** (2560x1440 and up, or sprites drawn as stacks of
+  full-size layers) take about a second each to decode on the Vita. The app
+  loads upcoming images in the background while you read, but clicking
+  through quickly can still bring short pauses.
+- **Ren'Py's 3D stage**: the camera, perspective and depth placement
+  (`zpos`) work; depth testing between images (`gl_depth`) does not.
+- **Not supported**: Live2D, games that ship their own compiled Python
+  modules (`.pyd`/`.so`), Steam features and achievements, anything that
+  needs the internet.
+- **Movies inside `.rpa` archives** are not converted yet, on the Vita or on
+  a PC. If the hardware cannot play them, they are decoded in software and
+  usually stutter.
+- **Game preparation on macOS** (`prepare-games.sh`) has never been tested,
+  so it is not known whether it works there. It has been run on Windows and
+  Linux.
+- **Android builds** (APK) are not supported; use the PC version of a game.
+- Performance varies a lot between games, and many custom effects and shaders
+  have not been tested yet.
+
+## Reporting a problem
+
+The app writes a log to `ux0:data/RenPy-Vita/log.txt`; Ren'Py's own log is in
+the game's folder (`log.txt`). Please attach both, and say which game and
+version you ran and what happened. If the app crashed, the Vita may also have
+written a crash dump (`ux0:data/psp2core-*.psp2dmp`).
+
+## Building from source
+
+The app is built in Linux or WSL2 with [VitaSDK](https://vitasdk.org/). Ren'Py
+8 and 7, CPython 3.12 and 2.7, FFmpeg, VitaGL and the other libraries are
+built from pinned upstream sources by the scripts in `tests/device/`, into a
+`build-cpython/` folder next to this repository (about 6 GB, not in git):
+
+| Step | Guide |
+|---|---|
+| CPython 3.12 for the Vita | [docs/CPYTHON_VITA_PROBE.md](docs/CPYTHON_VITA_PROBE.md) |
+| Ren'Py 8 native modules and libraries | [docs/NATIVE_BUILD.md](docs/NATIVE_BUILD.md) |
+| Ren'Py 7 runtime (Python 2.7) | [docs/RENPY7_PLAN.md](docs/RENPY7_PLAN.md) |
+| Exact versions and commits | [docs/UPSTREAM_BASELINE.md](docs/UPSTREAM_BASELINE.md) |
+
+Then:
 
 ```bash
-python3 -m tools.asset_prep /path/to/game \
-  --cache-dir ~/.cache/renpy-vita/my-game
+export VITASDK=/usr/local/vitasdk PATH="$VITASDK/bin:$PATH"
+cmake -S . -B build-vita -DCMAKE_TOOLCHAIN_FILE="$VITASDK/share/vita.toolchain.cmake"
+cmake --build build-vita --parallel
+# -> build-vita/RenPyVita.vpk
 ```
 
-The tool reads `game/` by default, reports PNG/JPEG/GIF/WebP/BMP/AVIF headers,
-and writes `manifest.json` outside the game root. It performs no conversion.
-Use `--json` for machine-readable output and `--quiet` for scripted runs. It
-also reports whether the folder looks like a canonical Windows Ren'Py build;
-add `--require-windows-layout` to fail when it does not.
+Host tests (no VitaSDK needed; some are skipped without `build-cpython/`):
 
-## Repository layout
-
-```text
-app/                 Vita app shell and spike loop
-platform/vita/       VitaSDK logging, input, time, memory, file I/O
-renderer/            Renderer-independent 2D interface
-renderer/vitagl/     VitaGL backend
-assets/              Spike asset loader and generated test assets
-tools/asset_prep/    Host-only Python inventory tool
-tools/rpyc/          Read-only compiled-script (.rpyc) reader
-tools/rpa/           Read-only archive (.rpa) reader
-tools/vfs/           Read-only merged game filesystem
-tools/vita_icon.py   LiveArea icon converter (8-bit indexed PNG)
-tests/host/          Host unit tests and CMake target
-tests/device/        Vita-side probes and device tests
-docs/                Baseline, audit, architecture, matrix, tests
-third_party/         Vendored stb headers and notices
+```bash
+python3 -m unittest discover -s tests/host
 ```
 
-## Documentation
+## How it works
 
-- `docs/UPSTREAM_BASELINE.md` — pinned versions and environment.
-- `docs/UPSTREAM_AUDIT.md` — Ren'Py source audit and go/no-go gate.
-- `docs/EXECUTION_STRATEGY.md` — CPython-first plan and ordered fallback ladder.
-- `docs/architecture.md` — target architecture and current status.
-- `docs/feature_matrix.md` — per-feature status.
-- `docs/DECISIONS.md` — architecture decision log.
-- `docs/RPYC_VALIDATION.md` — RPYC2 format and 585-file validation.
-- `docs/RPA_FORMAT.md` — `.rpa` archive formats and reader.
-- `docs/VFS.md` — virtual game filesystem semantics.
-- `docs/CPYTHON_VITA_PROBE.md` — CPython 3.12 cross-build and embedding probe.
-- `docs/DEVICE_TEST_RUNBOOK.md` — how to run the probes on Vita3K and hardware.
-- `docs/TEST_REPORT.md` — exact commands and results.
-- `docs/VITAGL_CAPABILITY_MATRIX.md` — VitaGL feature status.
-- `docs/benchmarks/renderer-baseline.md` — benchmark plan (no results yet).
-- `third_party/THIRD_PARTY_NOTICES.md` — provenance and licences.
-
-## Honesty rules
-
-- Do not claim a game is supported until it passes a reproducible physical-Vita
-  test.
-- Vita3K results are emulator-only and must be labelled as such.
-- Do not enable VitaGL speedhacks by default.
-- Do not bundle `libshacccg.suprx`.
-- Preserve original game files; all caching is non-destructive and lives
-  outside the game folder.
+- `app/`: the Vita app (game library, launcher, movie conversion,
+  diagnostics) and `renpy7.bin`, the second executable for Ren'Py 7 games.
+- `platform/vita/`: memory, files, input, audio and crash diagnostics on the
+  Vita.
+- `renderer/vitagl/`: the bridge between Ren'Py's OpenGL renderer and
+  [VitaGL](https://github.com/Rinnegatamante/vitaGL).
+- `runtime/`: the embedded Python and the small, documented patches the
+  upstream Ren'Py engine needs on the Vita.
+- `tools/`: PC-side tools (movie converter, archive and script readers,
+  packaging).
+- `tests/`: host tests, device test scenes and the build scripts.
+- `docs/`: design decisions ([DECISIONS](docs/DECISIONS.md)), the
+  [feature matrix](docs/feature_matrix.md) and the detailed
+  [test report](docs/TEST_REPORT.md) with the device logs behind every result.
 
 ## Licence
 
-Project source licence: to be selected by the owner. Third-party components
-retain their own licences; see `third_party/THIRD_PARTY_NOTICES.md`.
+RenPy-Vita is free software, licensed under the
+**GNU General Public License v3.0 or later** (see [LICENSE](LICENSE)). The app
+links GPL components (FFmpeg built with x264) and LGPL-3.0 VitaGL, which
+together require the GPL, version 3.
+
+Third-party components keep their own licences; see
+[third_party/THIRD_PARTY_NOTICES.md](third_party/THIRD_PARTY_NOTICES.md).
+`libshacccg.suprx` is not part of this project and is never distributed.
+
+RenPy-Vita is not affiliated with or endorsed by the Ren'Py project or Sony
+Interactive Entertainment. Games are the property of their authors: only play
+games you own or that are freely distributed.
+
+## Credits
+
+RenPy-Vita stands on the work of:
+
+- [Ren'Py](https://www.renpy.org/) by Tom Rothamel and contributors (MIT).
+- [VitaGL](https://github.com/Rinnegatamante/vitaGL) by Rinnegatamante.
+- [VitaSDK](https://vitasdk.org/) and its contributors.
+- [CPython](https://www.python.org/), [SDL](https://www.libsdl.org/),
+  [FFmpeg](https://ffmpeg.org/), [x264](https://www.videolan.org/developers/x264.html),
+  [HarfBuzz](https://harfbuzz.github.io/), FreeType, FriBidi, libwebp,
+  libpng, libjpeg-turbo, libvorbis, Opus and
+  [stb](https://github.com/nothings/stb).
+- The [Montserrat](https://github.com/JulietaUla/Montserrat) font (SIL OFL 1.1).
+
+Thanks to [vita-flash-emulator](https://github.com/ibrahim-dogan/vita-flash-emulator)
+by ibrahim-dogan, which inspired the look of the game library.

@@ -32,6 +32,7 @@
 
 #include "app/game_library.h"
 #include "app/memory_budget.h"
+#include "app/movie_prep.h"
 #include "app/picker.h"
 #include "app/picker_backend.h"
 #include "app/picker_view.h"
@@ -85,9 +86,8 @@ static void picker_clocks(void)
  * first start can be minutes (TEST_REPORT 7cq). */
 static void draw_starting_screen(const char *folder, const char *extra)
 {
-    static const char k_note[] =
-        "The first start of a Ren'Py 7 game compiles its scripts for this engine: it can take several "
-        "minutes, once. Later starts are quick.";
+    const char *k_note = game_library_prepared_on_pc(MOVIE_CACHE_ROOT, folder) ? PICKER_RENPY7_PREPARED_NOTE
+                                                           : PICKER_RENPY7_FIRST_START_NOTE;
     PickerPaths paths = {"app0:fonts/Montserrat-ExtraBold.ttf", "app0:fonts/Montserrat-Bold.ttf",
                          "app0:renpy/common/DejaVuSans-Bold.ttf", PICKER_GAMES_ROOT};
     UiBackend be = picker_backend();
@@ -157,9 +157,16 @@ static int prepare_engine(const char *folder)
         return -1;
     }
     if (folder != NULL) {
+        char cache[GAME_PATH_MAX];
+
         draw_starting_screen(folder, NULL);
         g_folder = folder;
         pyhost2_set_note_callback(starting_note);
+        /* Converted movies of this game (app/movie_prep.c, D-059), as app.c
+         * does for Ren'Py 8; vita_launcher.py maps Ren'Py's movie files to
+         * them. Before Python starts: os.environ is read once. */
+        snprintf(cache, sizeof(cache), "%s/%s", MOVIE_CACHE_ROOT, folder);
+        setenv("RENPY_VITA_MOVIE_CACHE", cache, 1);
     }
     renderer_shutdown();
     {

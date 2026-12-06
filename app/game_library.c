@@ -1105,3 +1105,15 @@ const char *game_status_name(GameStatus status)
         return "?";
     }
 }
+
+int game_library_prepared_on_pc(const char *cache_root, const char *folder)
+{
+    char path[GAME_PATH_MAX];
+    struct stat st;
+
+    if (cache_root == NULL || folder == NULL || folder[0] == '\0' ||
+        snprintf(path, sizeof(path), "%s/%s/prepared/manifest.json", cache_root, folder) >= (int)sizeof(path)) {
+        return 0;
+    }
+    return stat(path, &st) == 0 && S_ISREG(st.st_mode);
+}

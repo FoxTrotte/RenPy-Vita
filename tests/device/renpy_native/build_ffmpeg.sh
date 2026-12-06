@@ -7,6 +7,10 @@
 #   - video decoders Ren'Py games use: vp8, vp9, theora, h264 (+ parsers);
 #     the SDK build has only mpeg4, cinepak and svq1, so WebM/OGV/MP4 movies
 #     could not play;
+#   - MPEG-1/2 movies (.mpg/.mpeg, D-070): the mpegps/mpegts/mpegvideo
+#     demuxers, mpeg1video/mpeg2video/mp2 decoders and the mpegvideo parser,
+#     as upstream renpy-build's tasks/ffmpeg.py enables them; without them
+#     such a movie could neither play nor be converted on the Vita;
 #   - no -ffast-math (it removed isfinite() from av_ts_make_time_string2,
 #     a 25-42 s stall per sound opened, TEST_REPORT 7bo);
 #   - no --enable-small (size over speed; video decoding needs the speed);
@@ -57,9 +61,9 @@ cp "$REPO/platform/vita/ffmpeg/vitaavcdec.c" libavcodec/vitaavcdec.c
     --disable-armv5te --disable-armv6t2 \
     --disable-programs --disable-doc --disable-network --disable-debug \
     --disable-everything \
-    --enable-decoder='aac,adpcm_ima_qt,alac,ape,ac3,cinepak,flac,mp3,mpeg4,opus,pcm_s16le,pcm_s24le,pcm_s32le,pcm_s8,pcm_u8,svq1,tta,vorbis,wmalossless,wavpack,vp8,vp9,theora,h264,h264_vita' \
-    --enable-demuxer='aac,ac3,aiff,ape,asf,avi,caf,cine,flac,matroska,mp3,mp4,m4a,pcm_s16le,pcm_s24le,pcm_s32le,pcm_s8,pcm_u8,ogg,opus,tta,wav,webm,wv,mov' \
-    --enable-parser='aac,ac3,flac,h263,mpeg4video,mpegaudio,opus,vorbis,vp8,vp9,h264' \
+    --enable-decoder='aac,adpcm_ima_qt,alac,ape,ac3,cinepak,flac,mp2,mp3,mpeg1video,mpeg2video,mpeg4,opus,pcm_s16le,pcm_s24le,pcm_s32le,pcm_s8,pcm_u8,svq1,tta,vorbis,wmalossless,wavpack,vp8,vp9,theora,h264,h264_vita' \
+    --enable-demuxer='aac,ac3,aiff,ape,asf,avi,caf,cine,flac,matroska,mp3,mp4,m4a,mpegps,mpegts,mpegvideo,pcm_s16le,pcm_s24le,pcm_s32le,pcm_s8,pcm_u8,ogg,opus,tta,wav,webm,wv,mov' \
+    --enable-parser='aac,ac3,flac,h263,mpeg4video,mpegaudio,mpegvideo,opus,vorbis,vp8,vp9,h264' \
     --enable-protocol=file \
     --enable-bsf=h264_mp4toannexb \
     --enable-gpl --enable-libx264 --enable-encoder=libx264 --enable-muxer=matroska \

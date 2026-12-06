@@ -159,7 +159,7 @@ static void movies_question(const MoviePlan *plan, char *body, size_t cap)
     snprintf(body, cap,
              "This game has %d movie%s (%s, %s), which the Vita cannot play smoothly. Converting them would make the "
              "game much smoother.\n"
-             "You can also use your PC to convert these videos much quicker, using tools/convert_movies.py.",
+             "You can also use your PC to convert these videos much quicker, with prepare-games.bat or prepare-games.sh.",
              plan->todo, plan->todo == 1 ? "" : "s", codecs, total);
 }
 
@@ -554,18 +554,23 @@ static int is_renpy7_game(const GameEntry *g)
     return g->python_major == 2 && g->engine_major == 7;
 }
 
-/* Starts a Ren'Py 7 game (R7-5): the starting screen, then renpy7.bin,
- * which does not return here when the switch works. The movie and
- * deep-file preparation of Ren'Py 8 games is skipped: the Ren'Py 7
- * launcher does not use their results yet (R7-4). */
+/* Starts a Ren'Py 7 game (R7-5): the movie question of Ren'Py 8 games
+ * (D-059; renpy7.bin plays the converted copies since TEST_REPORT 7dr), the
+ * starting screen, then renpy7.bin, which does not return here when the
+ * switch works. The deep-file preparation is still skipped: the Ren'Py 7
+ * launcher does not use it yet (R7-4). */
 static void start_renpy7(PickerView *view, const PickerStatus *status, const GameEntry *g)
 {
     char request[GAME_PATH_MAX + GAME_TEXT_MAX + 16];
     int i;
 
+    if (!movies_before_play(view, g, status)) {
+        return; /* "Back": stay in the list */
+    }
+
     platform_log("picker: chose %s (%s, Ren'Py %s): renpy7.bin", g->folder, g->base, g->engine_version);
-    picker_view_set_starting_note(view, "The first start of a Ren'Py 7 game compiles its scripts for this "
-                                        "engine: it can take several minutes, once. Later starts are quick.");
+    picker_view_set_starting_note(view, game_library_prepared_on_pc(MOVIE_CACHE_ROOT, g->folder) ? PICKER_RENPY7_PREPARED_NOTE
+                                                                             : PICKER_RENPY7_FIRST_START_NOTE);
     for (i = 0; i < 2; i++) {
         renderer_begin_frame(RENPYVITA_RGBA(0x4F, 0x70, 0x7F, 255));
         picker_view_draw_starting(view);
@@ -647,7 +652,8 @@ static int big_heap_requested_game(const GameEntry *games, int n)
 void picker_autostart_renpy7(void)
 {
     FILE *f = fopen(PICKER_AUTOSTART_FILE, "r");
-    char want[GAME_PATH_MAX] = "", request[GAME_PATH_MAX + 2];
+    char want[GAME_PATH_MAX] = "", more[2 * GAME_PATH_MAX] = "", line[GAME_PATH_MAX];
+    char request[3 * GAME_PATH_MAX + 2];
 
     if (f == NULL) {
         return;
@@ -655,11 +661,20 @@ void picker_autostart_renpy7(void)
     if (fgets(want, sizeof(want), f) != NULL) {
         want[strcspn(want, "\r\n")] = '\0';
     }
+    /* Further lines go with a request as they are (e.g. "folder <name>":
+     * the game's cache folder, D-073). */
+    while (fgets(line, sizeof(line), f) != NULL) {
+        line[strcspn(line, "\r\n")] = '\0';
+        if (line[0] != '\0' && strlen(more) + strlen(line) + 2 < sizeof(more)) {
+            strcat(more, line);
+            strcat(more, "\n");
+        }
+    }
     fclose(f);
     if (strcmp(want, "renpy7-selftest") == 0) {
         snprintf(request, sizeof(request), "selftest fixture\n");
     } else if (strncmp(want, "renpy7-request:", 15) == 0) {
-        snprintf(request, sizeof(request), "%s\n", want + 15);
+        snprintf(request, sizeof(request), "%s\n%s", want + 15, more);
     } else {
         return; /* a Ren'Py 8 game: picker_run() starts it */
     }

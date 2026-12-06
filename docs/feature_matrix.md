@@ -44,14 +44,14 @@ until a reproducible device run is recorded in `docs/TEST_REPORT.md`.
 | State | Rollback | P2 | known limitation | Upstream rollback; on the Vita a game's `config.rollback_length` above Ren'Py's default 128 is capped to 128 (Summertime Saga 21.0 asks for 512; §7dm, `RENPY_VITA_ROLLBACK_LENGTH`). |
 | Rendering | Basic shaders / blend modes | P1 | prototype | Upstream GL2 shaders compile and draw on device (§7af, §7aq): solid, texture, dissolve paths. Other shader parts untested. |
 | Rendering | Ren'Py model-based rendering | P2 | not investigated | Meshes, shader parts, uniforms and render-to-texture absent. |
-| Platform | Gamepad-to-action mapping | P0 | prototype | Ren'Py's own controller bindings via SDL's game controller (d-pad focus, Cross select, Circle game menu, L rollback; Methods played with it on device, §7bp). Select opens the RenPy-Vita overlay (D-051; device pending, §7bq). |
-| Platform | Touchscreen as mouse (tap, hold-and-drag, drag & drop) | P1 | implemented | SDL touch-to-mouse enabled by setting SDL_HINT_VITA_TOUCH_MOUSE_DEVICE (SDL 2.32.8 default bug, §7bq). Vita3K: tap and drag & drop pass on `tests/fixtures/touch_game`; device pending. |
+| Platform | Gamepad-to-action mapping | P0 | prototype | Ren'Py's own controller bindings via SDL's game controller (d-pad focus, Cross select, Circle game menu, L rollback; Methods played with it on device, §7bp). The d-pad reaches buttons a hovered one makes insensitive (D-071, §7du; twins). Select opens the RenPy-Vita overlay (D-051; device pending, §7bq). |
+| Platform | Touchscreen as mouse (tap, hold-and-drag, drag & drop) | P1 | implemented | SDL touch-to-mouse enabled by setting SDL_HINT_VITA_TOUCH_MOUSE_DEVICE (SDL 2.32.8 default bug, §7bq). Vita3K: tap and drag & drop pass on `tests/fixtures/touch_game`; device pending. Hover transitions no longer swallow taps (D-071, §7du; twins). |
 | Platform | RenPy-Vita overlay (Select): Continue / Restart / Exit to menu | P1 | implemented | Vita3K self-test passes for all three (§7bq); relaunch into the picker needs the device (Vita3K does not implement sceAppMgrLoadExec). |
 | Platform | Keyboard/text input | P2 | implemented | Vita system keyboard (sceImeDialog), pre-filled, opened with Triangle or by tapping the hint shown while an input is on screen; Cross submits (D-054). Keyboard opens on device (§7bx); Triangle-only + hint: twin and Vita3K pass, device pending. |
 | Engine | Ren'Py 7 games (Python 2) | P1 | prototype | D-068: Ren'Py 7.8.7 under CPython 2.7.18 in a second executable (`renpy7.bin`). R7-1 tested on Vita: the hand-off works both ways and the Python 2 runtime passes its 15-check self-test, after a GIL fix (§7cm); R7-2: all 63 native modules of 7.8.7 and pygame_sdl2 build for the Vita and link into renpy7.bin, and the whole engine imports on the static host twin (§7cn); R7-3: the boot fixture and Echo (7.2.2) run on the twin through the device's entry points, offered on the Vita as a test (§7co); on the device Echo (7.2.2) plays from the picker, smoothly (§7cr: R7-3 exit met); Summertime Saga is too large for the Vita's memory (§7cq); the Select menu and keyboard work on Ren'Py 7 on the twin (§7cr); the engine itself follows (docs/RENPY7_PLAN.md). Ren'Py 7 games are still listed as unsupported. |
-| Advanced | Movie/FFmpeg | P3 | prototype | VP8/VP9/Theora/H.264 decoders built in (D-055); hardware H.264 (D-058); other movies converted to H.264 on the Vita or a PC before the first start (D-059; device: conversion works, §7ca). Converted copies are drawn at their original's size (D-062, Vita3K pass; on the device they showed in a small window, §7cd). Movies inside .rpa archives, or among files nested too deep (D-061), are not converted yet. |
+| Advanced | Movie/FFmpeg | P3 | prototype | VP8/VP9/Theora/H.264 decoders built in (D-055); hardware H.264 (D-058); other movies converted to H.264 on the Vita or a PC before the first start (D-059; device: conversion works, §7ca). Converted copies are drawn at their original's size (D-062, Vita3K pass; on the device they showed in a small window, §7cd). Movies inside .rpa archives, or among files nested too deep (D-061), are not converted yet. Ren'Py 7 games too since §7dr (host twin; device pending). MPEG-1/2 `.mpg` movies (South Scrimshaw) could not be opened at all until D-070: now decoded and convertible (host check with the Vita's codec list, §7ds; device pending). |
 | Advanced | Live2D Cubism | P3 | not investigated | Deferred. |
-| Advanced | 3D stage | P3 | not investigated | Deferred. |
+| Advanced | 3D stage | P3 | prototype | `camera` with `perspective`, `zpos`, `zzoom` drawn on the twins (Twofold's intro, `perspective_check`, §7dt; the 7dh screen clip had cropped such layers away). `gl_depth` unsupported (no depth buffer, D-045). Device pending. |
 | Advanced | Creator-defined statements/displayables | P3 | prototype | Run through upstream Ren'Py unchanged; WaniGame's drawing game (a `renpy.Displayable` drawing on `Render.canvas()`) ran on the device but uploaded an 8 MB canvas texture per stroke (1-4 s per frame, §7cj). D-067: canvases uploaded at half size in half-size games (patch 0008; host twin and Vita3K pass, device pending). No systematic coverage. |
 | Advanced | Achievements, network, store integrations | P3 | not investigated | Likely unsupported initially. Python's `socket` module exists (CPython `_socket` over SceNet; offline answers for gethostname/gethostbyname of the own host, §7bu); desktop file dialogs (`_renpytfd`) answer as closed. |
 
@@ -65,16 +65,18 @@ fit in memory (§7cq). Ren'Py 6 games: not supported.
 |---|---|---|
 | Listed as playable, started from the picker, back to the picker | implemented | R7-5 (§7cs); device: Echo via the test entry (§7cr) |
 | Boot, `.rpyc` from 7.0-7.8 compilers, `.rpy` recompiled when out of date | tested on Vita | Echo; first start compiles once (minutes), later starts quick |
+| First start prepared on a PC (`prepare-games.bat` / `.sh`: recompiled `.rpyc`, start caches) | prototype | D-073, §7dw: Echo and Summertime Saga 0.20 prepared and started on the Ren'Py 7 PC twin; renpy.org SDK run, Windows and device pending |
 | Loose files and `.rpa` archives | tested on Vita | Echo (loose); RPA read by Summertime Saga before it ran out of memory |
 | Images, text, say screen, transitions | tested on Vita | Echo |
 | Music, sound | tested on Vita | Echo |
-| Movies (VP8/VP9 software, Echo's intro) | tested on Vita | converted movies / hardware H.264 not yet for Ren'Py 7 (R7-4) |
+| Movies (VP8/VP9 software, Echo's intro) | tested on Vita | Echo |
+| Converted movies, hardware H.264 | prototype | §7dr: the picker's movie question and the converted copies, drawn at their original's size; host twin pass. renpy7.bin has had eboot.bin's hardware decoder wrap since D-068. Device pending |
 | Save, load | tested on Vita | Echo |
 | Rollback, long sessions | not investigated | R7-6; Echo's heap reached 159 of 173 MiB |
 | Select menu, system keyboard | prototype | twin (§7cr); device pending |
 | Half-size images and canvases, deep files, presplash throttle, FontGroup ranges | not investigated | R7-4 |
 | Games whose scripts cannot fit in memory | implemented | refused at start with the reason (§7cs) |
-| Per-game Options (images, movies) | known limitation | no effect on Ren'Py 7 games until R7-4 |
+| Per-game Options (images, movies) | known limitation | Convert movies applies to Ren'Py 7 games since §7dr; Images has no effect on them until R7-4 |
 
 ## Phase 2 renderer spike
 

@@ -118,7 +118,7 @@ int main(int argc, char **argv) {
                 picker_view_open_dialog(v, "Convert movies?",
                     "This game has 9 movies (VP9, MPEG-4, 40 s), which the Vita cannot play smoothly. Converting them "
                     "would make the game much smoother.\n"
-                    "You can also use your PC to convert these videos much quicker, using tools/convert_movies.py.",
+                    "You can also use your PC to convert these videos much quicker, with prepare-games.bat or prepare-games.sh.",
                     opts, 3);
                 picker_view_draw(v, &st); continue; }
             if (*k == 'F') { /* Options > Images: full size chosen for the selected game (D-064) */
@@ -153,7 +153,8 @@ int main(int argc, char **argv) {
         if (argc > 7) { /* renpy7.bin's note (R7-3) */
             memset(screen->px, 0, 960 * 544 * 4);
             picker_view_set_starting_note(v, "The first start of a Ren'Py 7 game compiles its scripts for this engine: "
-                                             "it can take several minutes, once. Later starts are quick.");
+                                             "it can take several minutes, once. Later starts are quick. "
+                                             "(prepare-games on a PC does it in seconds.)");
             picker_view_draw_starting(v);
             stbi_write_png(argv[7], 960, 544, 4, screen->px, 960 * 4);
         }

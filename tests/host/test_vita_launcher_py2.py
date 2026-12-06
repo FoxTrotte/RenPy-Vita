@@ -146,6 +146,38 @@ ns["live"] = lambda msg: None
 ns["install_low_memory_save"](rp)
 out["low_memory_save"] = [ex.save("1-1", u"name"), len(lg.log), ex.save is ls.save,
                           pickle.loads(pickle.dumps(ls.save, 2)) is ls.save]
+
+# Converted movies on Ren'Py 7 (TEST_REPORT 7dr): the cache names match
+# Python 3's, movies.txt is read, the file callback opens the copy without
+# renpy.loader.open_file (7.8.7 has none), and the Movie.render wrapper
+# compiles and pickles by reference.
+import io
+cache = tempfile.mkdtemp()
+os.makedirs(os.path.join(cache, "movies"))
+name = ns["movie_cache_name"](u"videos/Caf\u00e9 Intro.webm")
+open(os.path.join(cache, "movies", name), "wb").write(b"converted")
+cols = [u"sz", u"mt", u"0" * 16]
+with io.open(os.path.join(cache, "movies.txt"), "w", encoding="utf-8") as f:
+    f.write(u"# RenPy-Vita movie cache 1\n# path...\n")
+    f.write(u"\t".join([u"videos/Caf\u00e9 Intro.webm"] + cols + [u"conv", u"vp9", u"1920x1080", u"3.0", u"s",
+                                                                  u"960x540", u"vita"]) + u"\n")
+os.environ["RENPY_VITA_MOVIE_CACHE"] = cache
+rp = types.ModuleType("renpy"); sys.modules["renpy"] = rp
+rp.config = types.ModuleType("config"); rp.config.file_open_callback = None; rp.config.pad_bindings = {}
+rp.loader = types.ModuleType("loader")  # no open_file, as 7.8.7
+ns["overlay_register_module"]()
+installed = ns["movie_cache_install"]()
+opened = rp.config.file_open_callback("videos/caf\xc3\xa9 intro.webm")  # a byte string, as Python 2 may pass
+video = types.ModuleType("renpy.display.video"); sys.modules["renpy.display.video"] = video
+exec("class Movie(object):\n    def render(self, width, height, st, at):\n        return None\ntexture = {}\n",
+     video.__dict__)
+rp.display = types.ModuleType("renpy.display"); rp.display.video = video; sys.modules["renpy.display"] = rp.display
+scaled = ns["install_movie_scale"](rp, cache)
+out["movies7"] = [name, installed, opened.read() if opened else None, scaled,
+                  video._renpyvita_movie_scale.values(),
+                  pickle.loads(pickle.dumps(video._renpyvita_movie_render, 2)) is video._renpyvita_movie_render]
+opened.close()
+shutil.rmtree(cache)
 sys.stdout.write("JSON " + json.dumps(out) + "\n")
 '''
 
@@ -192,6 +224,13 @@ class TestVitaLauncherPython2(unittest.TestCase):
 
     def test_socket_fallbacks_catch_socket_error(self):
         self.assertEqual(self.out["socket"], ["localhost", "127.0.0.1"])
+
+    def test_converted_movies_on_renpy7(self):
+        name, installed, data, scaled, scales, pickles = self.out["movies7"]
+        ns = {}
+        exec(compile(LAUNCHER.read_text(), "vita_launcher.py", "exec"), ns)
+        self.assertEqual(name, ns["movie_cache_name"]("videos/Caf\u00e9 Intro.webm"))  # same name as Python 3
+        self.assertEqual((installed, data, scaled, scales, pickles), (1, "converted", 1, [0.5], True))
 
     def test_walkdir_7_lists_what_upstream_lists(self):
         same, names = self.out["walkdir"]

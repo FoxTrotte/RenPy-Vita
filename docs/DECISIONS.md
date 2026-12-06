@@ -1721,3 +1721,145 @@ reason.
   (`RENPYVITA_ENGINE_PLATFORM_SOURCES`, `RENPYVITA_ENGINE_LIBS`) and the
   same link wraps: `renpy7.bin` gets the VitaGL renderer, SDL GL bridge,
   freeze diagnostics, hardware video decoder and file wraps `eboot.bin` has.
+
+## D-069 — Converted movies on Ren'Py 7 games (2026-12-06)
+
+Ren'Py 7 games get the movie conversion of Ren'Py 8 games (D-059): the same
+question before the first start, the same cache folder, the same converted
+copies. Ren'Py 7.8.7 has no `find_oversampled`/`playing_oversample` (D-062),
+so the copy's size is restored by wrapping `Movie.render` instead: a frame
+from a converted copy is put in a Render enlarged by original/converted width,
+with the forward/reverse matrices upstream's `resize_movie` uses. Movies with
+`size=` are already fitted and are left alone. Hardware H.264 needed no
+change: `renpy7.bin` has shared `eboot.bin`'s link wraps since D-068. Host and
+twin results in TEST_REPORT §7dr; device pending.
+
+## D-070 — MPEG-1/2 movies in the Vita's FFmpeg (2026-12-06)
+
+Games can ship MPEG program-stream movies (`.mpg`, MPEG-2 video, MP2 audio):
+South Scrimshaw does. Our FFmpeg allow-list did not have them, so such a
+movie could not be opened, played or converted on the Vita. Added as upstream
+renpy-build enables them: demuxers `mpegps`, `mpegts`, `mpegvideo`; decoders
+`mpeg1video`, `mpeg2video`, `mp2`; parser `mpegvideo`. Software playback of
+large MPEG-2 movies will likely be slow; the movie question converts them to
+H.264 for the hardware decoder as other formats (D-059). TEST_REPORT §7ds.
+
+## D-071 — Touch and d-pad focus where a game assumes a mouse (2026-12-06)
+
+Two upstream behaviours only hurt without a mouse, and both stopped
+Twofold's first-run setup menu (buttons that dissolve on hover and are
+insensitive while another one is hovered) on the Vita:
+
+- A tap is a mouse move then a press, so it hovers the button and starts
+  the hover transition; a running transition passes no events on, so the
+  release is dropped. Hover and unhover actions run for a touch event now
+  start no transition (`Button.focus`/`unfocus` wrapped; the rest of the
+  actions runs). Only the hover feedback loses its dissolve, and only for
+  touch.
+- `focus_nearest` only sees sensitive buttons. When a d-pad move finds
+  nothing and the focused button has an `unhovered` action, the button is
+  unfocused and the move is tried again from the same place on the next
+  interaction's layout; with still nothing that way, the button nearest the
+  old one is focused again. Buttons without `unhovered` behave as upstream.
+
+Both engines, `RENPY_VITA_FOCUS_FIX=0` for upstream. TEST_REPORT §7du.
+
+## D-072 — Image prediction while frames are late (2026-12-06)
+
+Ren'Py looks ahead for the images of the next statements only in idle
+frames, and stops whenever an event is waiting. In a scene that animates, a
+REDRAW is queued for the next frame; on the Vita a frame takes longer than
+that interval, so the REDRAW is always waiting and the look-ahead never ran.
+Nothing was preloaded: every new image was decoded on the main thread when
+shown (Twofold: about 1 s per 1600x3300 sprite layer or 2560x1440 picture,
+freezes of 2-17 s, 1-8 fps when expressions changed often).
+
+After upstream's `idle_frame`, the statement part of the look-ahead now gets
+a slice (4 ms, at least one step; `RENPY_VITA_PREDICT_SLICE_MS`) even with an
+event waiting. That part only queues images for Ren'Py's preload thread,
+which decodes outside the GIL. Screen prediction still waits for a real idle
+frame, as upstream. Both engines; `RENPY_VITA_PREDICT_SLICE=0` for upstream.
+
+Not changed: decoding itself (full-size, then halved, D-063), and the image
+cache's budget (D-062): Ren'Py's preloader still stops when the images of
+the current scene fill the cache. TEST_REPORT §7dv.
+
+## D-073 — Game preparation on a PC: one script for movies and Ren'Py 7 first starts (2026-12-06)
+
+**Status:** Implemented. Checked end to end on Linux with the real downloads
+(renpy.org's Ren'Py 7.8.7, FFmpeg), the output started on the Ren'Py 7 PC
+twin; the `.bat` checked on Windows without downloads (TEST_REPORT §7dw). Not
+yet run on macOS or on the Vita.
+
+The owner asked for one plug-and-play script, at the top of the repository,
+that converts movies and prepares big games so that their first start on the
+Vita is short, downloading what is missing.
+
+- **Entry points:** `prepare-games.bat` (Windows) and `prepare-games.sh`
+  (Linux, macOS) find or download Python 3 and run `tools/prepare_games.py`.
+  Games are given as arguments (drag and drop) or typed or dropped into the
+  window. A folder that holds several games is accepted.
+- **Output:** everything goes to `RenPy-Vita-cache/<game folder>/`, which is
+  the layout `tools/convert_movies.py` already used (D-059). The owner copies
+  its contents to `ux0:data/RenPy-Vita/cache/`.
+- **Movies:** `convert_movies.convert_game`, the same rules as before.
+  Movies converted by an earlier run, from the same file and with the same
+  settings, are reused.
+- **Ren'Py 7 first starts:** `tools/renpy7_prepare.py` runs under Ren'Py
+  7.8.7's own Python 2.7, from renpy.org's SDK. That SDK's Python sources are
+  identical to our pinned tree (`diff -r`: only `vc_version.py` and `angle/`
+  differ), and the tool applies our engine patches
+  (`runtime/renpy/python_patches_7`) to its copy, in Python, as
+  `pack_renpy7_zip.sh` does for `renpy7.zip`: without patch 0001, Summertime
+  Saga's init code stops on renpy.org's Ren'Py. Each patched file is rebuilt
+  from the shipped one (kept as `<file>.renpyvita-orig`), so changed or new
+  patches are picked up. The script uses RenPy-Vita's launcher (`boot_game`,
+  the Vita's own hooks) with Ren'Py's `quit` command:
+  - It loads the scripts and recompiles the `.rpyc` that don't match their
+    source. It does not use `compile`, which recompiles every script, and
+    7.8.7's parser rejects lines that older releases accepted (Echo's
+    `extras.rpy`).
+  - It runs the init code and prepares the screens (`RENPY_VITA_PREPARE`,
+    `install_prepare_pass`).
+  - It writes Ren'Py's caches and ours: the start index, the init cache and
+    the screen expression cache.
+- **The game folder is only read:**
+  - Loose script files are copied to a scratch `game/`.
+  - Ren'Py searches the scratch copy first and the real `game/` second
+    (`RENPY_SEARCHPATH`), so every write lands in the scratch copy.
+  - The real folder's sizes and times are compared before and after the run.
+- **The Vita's side (`install_prepared_files`):** before Ren'Py starts, the
+  launcher copies `prepared/files/<sha256>` into the game:
+  - Files are stored flat, because the Vita opens nothing more than 10
+    folders below `ux0:` (D-060).
+  - Allowed: a known cache file under `game/cache/`, or a script's `.rpyc`
+    whose source is present. A `.rpyc` replaces only the one the PC started
+    from.
+  - Each file's size and SHA-256 are checked first.
+  - Each manifest is installed once (`game/cache/renpyvita-prepared.txt`).
+- **Cache headers:**
+  - The headers now name the Ren'Py release without the build tag
+    (`engine_release`). The Vita's engine reports `+unofficial` and renpy.org's
+    does not.
+  - The screen cache's header names Python `2.7.18` rather than `sys.version`
+    (format 4); format 3 files are still read.
+  - Its digest is the Vita's 32-bit `hash`, which is the low 32 bits of a
+    64-bit PC's value.
+  - Start-index entries of loose script files are left out of the PC's
+    index, because they are keyed by a PC path and file times.
+- **Ren'Py 8 games:** only their movies are prepared. The Vita has no start
+  caches for Ren'Py 8 (Summertime Saga 21.0's slow start is a Vita-side task
+  first).
+- **Downloads:** each is pinned to a fixed version and checked against its
+  SHA-256 before use:
+  - Python 3.12.10 embeddable for Windows, from python.org.
+  - python-build-standalone CPython 3.12.16 for Linux and macOS, from release
+    20261201.
+  - FFmpeg 7.1.1 essentials for Windows (gyan.dev), and FFmpeg 6.0.1 static
+    for Linux (John Van Sickle). macOS uses Homebrew.
+  - The Ren'Py 7.8.7 SDK `.tar.bz2`, of which only `renpy.py`, `renpy/`,
+    `lib/python2.7` and the platform's `lib/py2-*` are unpacked.
+- **Known difference:** the SDK's standard library is `.pyo` only, so its
+  Python runs with `-O`, as Ren'Py runs it on a PC. Python blocks compiled on
+  the PC therefore have no `assert` statements, as on a PC, while the Vita's
+  own compiles keep them.

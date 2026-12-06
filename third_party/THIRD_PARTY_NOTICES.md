@@ -3,6 +3,9 @@
 This file records third-party components referenced or vendored by RenPy-Vita.
 It is not legal advice. Preserve upstream licence files when redistributing.
 
+RenPy-Vita itself is licensed under the GNU General Public License v3.0 or
+later (`LICENSE`): the app links GPL x264/FFmpeg and LGPL-3.0 VitaGL.
+
 ## Vendored source
 
 ### stb headers
@@ -95,7 +98,7 @@ before release). The pure-Python package ships in `renpy.zip`.
 |---|---|---|---|
 | SDL2 | vdpm `sdl2` | zlib | |
 | SDL2_image | vdpm 2.8.12-1 | zlib | |
-| FFmpeg (avformat, avcodec, avutil, swscale, swresample) | 9.0.2 release tarball (https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz, sha256 `8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e`), built by us (`tests/device/renpy_native/build_ffmpeg.sh`, D-055): the vdpm configure base plus the VP8/VP9/Theora/H.264 decoders and our hardware decoder `h264_vita` (`platform/vita/ffmpeg/vitaavcdec.c`, LGPL-2.1+ like FFmpeg; registration patch `third_party/patches/ffmpeg-9.0.2-vita-avcdec.patch`), without `-ffast-math`, `--enable-small`, encoders or LAME; headers identical to vdpm 9.0.2-1 | **GPL-2.0+** since D-059 (`--enable-gpl --enable-libx264` for converting movies; owner's decision D-057); LGPL-2.1+ before | static link: LGPL relinking obligations apply to a distributed VPK |
+| FFmpeg (avformat, avcodec, avutil, swscale, swresample) | 9.0.2 release tarball (https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz, sha256 `8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e`), built by us (`tests/device/renpy_native/build_ffmpeg.sh`, D-055): the vdpm configure base plus the VP8/VP9/Theora/H.264 decoders, MPEG-1/2 video, MP2 audio and the MPEG-PS/TS demuxers (D-070), and our hardware decoder `h264_vita` (`platform/vita/ffmpeg/vitaavcdec.c`, LGPL-2.1+ like FFmpeg; registration patch `third_party/patches/ffmpeg-9.0.2-vita-avcdec.patch`), without `-ffast-math`, `--enable-small`, encoders or LAME; headers identical to vdpm 9.0.2-1 | **GPL-2.0+** since D-059 (`--enable-gpl --enable-libx264` for converting movies; owner's decision D-057); LGPL-2.1+ before | static link: LGPL relinking obligations apply to a distributed VPK |
 | harfbuzz | 14.5.0 release tarball + upstream fix `cb995b5754` (`third_party/patches/harfbuzz-14.5.0-ft-stream-deadlock.patch`), built by us (`tests/device/renpy_native/build_harfbuzz.sh`); headers from vdpm 14.5.0-1 | MIT ("Old MIT") | the vdpm archive deadlocks on Ren'Py's stream fonts (TEST_REPORT 7an) |
 | freetype | vdpm | FTL or GPL-2 (choose FTL) | FTL requires a credit in the documentation |
 | fribidi | 1.0.16 release tarball, built by us | **LGPL-2.1+** | static link: same obligation as FFmpeg |

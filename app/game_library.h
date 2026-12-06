@@ -90,4 +90,10 @@ int game_path_depth(const char *path);
  * and sorts out[0..*n) again. Returns how many were added. */
 int game_library_scan_root(const char *device_root, GameEntry *out, int *n, int max);
 
+/* Files a PC prepared for this game's first start (prepare-games.bat / .sh,
+ * D-073): <cache_root>/<folder>/prepared/manifest.json exists (cache_root:
+ * MOVIE_CACHE_ROOT). The game's launcher (vita_launcher.py) checks and
+ * copies them. */
+int game_library_prepared_on_pc(const char *cache_root, const char *folder);
+
 #endif

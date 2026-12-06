@@ -17,6 +17,14 @@
 /* Returns PICKER_ACTION_PLAY (with *chosen filled) or
  * PICKER_ACTION_DIAGNOSTICS. Leaves the "Starting" screen on display when a
  * game was chosen; frees every texture it made. */
+/* The note under a Ren'Py 7 game's starting screen (R7-3; D-073 when a PC
+ * prepared its first start). */
+#define PICKER_RENPY7_FIRST_START_NOTE                                                                         \
+    "The first start of a Ren'Py 7 game compiles its scripts for this engine: it can take several minutes, "   \
+    "once. Later starts are quick. (prepare-games on a PC does it in seconds.)"
+#define PICKER_RENPY7_PREPARED_NOTE                                                                            \
+    "This game's first start was prepared on a PC: its scripts are already compiled for this engine."
+
 PickerAction picker_run(GameEntry *chosen);
 
 /* Unattended Ren'Py 7 runs (Vita3K, D-068): when autostart.txt says
